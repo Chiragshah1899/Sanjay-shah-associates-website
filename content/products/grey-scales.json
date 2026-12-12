@@ -1,0 +1,18 @@
+{
+  "order": 800,
+  "code": null,
+  "name": "Grey scales for change in colour and staining",
+  "family": "standards",
+  "form": "Scale",
+  "uses": [
+    "Visual assessment"
+  ],
+  "standards": [
+    "ISO 105-A02",
+    "ISO 105-A03"
+  ],
+  "tint": "#8D9096",
+  "confirm": [
+    "Origin of the grey scales supplied (ISO/SDC)."
+  ]
+}

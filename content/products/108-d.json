@@ -1,0 +1,20 @@
+{
+  "order": 240,
+  "code": "108/D",
+  "name": "Cotton dyed single jersey knit fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Knitted",
+  "state": "Dyed",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#5B6B8A",
+  "confirm": [
+    "Printed only as 'Cotton Dyed Knit fabric'; construction inferred from base code 108."
+  ]
+}

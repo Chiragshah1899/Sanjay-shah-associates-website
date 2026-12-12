@@ -1,0 +1,20 @@
+{
+  "order": 760,
+  "code": null,
+  "name": "Multifibre fabric",
+  "family": "standards",
+  "form": "Woven strip",
+  "uses": [
+    "Colour fastness staining assessment"
+  ],
+  "standards": [
+    "ISO 105 (multifibre DW / TV)",
+    "AATCC (multifibre No. 1 / No. 10)"
+  ],
+  "description": "Strip fabric with bands of different fibres woven side by side, used to assess staining in colour fastness tests.",
+  "tint": "#EDEBE4",
+  "confirm": [
+    "Which multifibre types are supplied (ISO DW, ISO TV, AATCC No. 1, No. 10)?",
+    "Supplied or manufactured in-house?"
+  ]
+}

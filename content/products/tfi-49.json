@@ -1,0 +1,16 @@
+{
+  "order": 1370,
+  "code": "TFI-49",
+  "name": "Salad dressing with natural black",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "fat",
+  "tint": "#5A5446",
+  "confirm": [
+    "Base fabric for TFI-49 not stated in the list."
+  ]
+}

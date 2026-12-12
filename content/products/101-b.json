@@ -1,0 +1,17 @@
+{
+  "order": 230,
+  "code": "101/B",
+  "name": "Cotton black dyed fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Woven",
+  "state": "Dyed",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#26282B"
+}

@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { SITE } from "@/lib/site";
+import { DEFAULT_LOCALE, dirOf } from "@/i18n/config";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
@@ -29,8 +27,8 @@ const lightBoot = `try{var l=JSON.parse(localStorage.getItem('ssa-light'));if(l=
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="en"
-      dir="ltr"
+      lang={DEFAULT_LOCALE}
+      dir={dirOf(DEFAULT_LOCALE)}
       data-light="d65"
       suppressHydrationWarning
       className={`${archivo.variable} ${plex.variable} ${plexMono.variable}`}
@@ -38,15 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: lightBoot }} />
       </head>
-      <body className="min-h-dvh antialiased">
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <WhatsAppButton />
-      </body>
+      <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );
 }

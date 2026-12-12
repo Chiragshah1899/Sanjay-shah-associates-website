@@ -1,0 +1,17 @@
+{
+  "order": 1920,
+  "code": "TFI-104",
+  "name": "Maize starch with methylene blue",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "starch",
+  "tint": "#6A9AC4",
+  "sourceName": "Maize Starch+Methylene",
+  "confirm": [
+    "Base fabric for TFI-104 not stated in the list."
+  ]
+}

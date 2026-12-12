@@ -1,0 +1,22 @@
+{
+  "order": 850,
+  "code": null,
+  "name": "Starch with açaí",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "stainType": "starch",
+  "uses": [
+    "Enzyme testing",
+    "Bleach testing"
+  ],
+  "inHouse": true,
+  "tint": "#5A2E4E",
+  "photo": "/photos/stain-berry.jpg",
+  "description": "Developed in-house: starch coloured with açaí berry, so both amylase action and bleach response show as a visible change.",
+  "confirm": [
+    "TFI code for Starch with açaí.",
+    "Base fabric for Starch with açaí.",
+    "Is the photo 'berry.JPG' from the old site this stain?"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "order": 880,
+  "code": null,
+  "name": "Multi-stain monitor",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Monitor",
+  "uses": [
+    "Detergency testing",
+    "Raw material screening"
+  ],
+  "tint": "#C9A85C",
+  "photo": "/photos/stain-multistain.jpg",
+  "description": "Several stains on one carrier fabric, so protein, starch, oil, bleachable and particulate soils are measured in a single wash. Stain choice, swatch size and quantity are set to your design.",
+  "confirm": [
+    "Standard monitor layouts on offer (if any).",
+    "Minimum order for custom monitors."
+  ]
+}

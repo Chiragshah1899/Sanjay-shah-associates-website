@@ -1,0 +1,17 @@
+{
+  "order": 1650,
+  "code": "TFI-77",
+  "name": "Forest fruit jam",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#7A2848",
+  "sourceName": "Jam, forest fruit",
+  "confirm": [
+    "Base fabric for TFI-77 not stated in the list."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "order": 1320,
+  "code": "TFI-44",
+  "name": "Chocolate pudding",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#634231",
+  "confirm": [
+    "Base fabric for TFI-44 not stated in the list."
+  ]
+}

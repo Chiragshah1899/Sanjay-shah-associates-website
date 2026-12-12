@@ -1,0 +1,18 @@
+{
+  "order": 1360,
+  "code": "TFI-48",
+  "name": "Olive oil with carbon black",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "fat",
+  "tint": "#4E4A3C",
+  "sourceName": "Olive oil with carbon black with TA",
+  "confirm": [
+    "Meaning of 'TA' in TFI-48.",
+    "Base fabric for TFI-48 not stated in the list."
+  ]
+}

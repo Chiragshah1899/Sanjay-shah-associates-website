@@ -1,0 +1,18 @@
+{
+  "order": 1130,
+  "code": "TFI-25",
+  "name": "Red palm oil",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "fat",
+  "baseFabric": "Polycotton",
+  "tint": "#D9701E",
+  "sourceName": "Red pam oil on polycotton",
+  "confirm": [
+    "TFI-25 printed 'Red pam oil'; read as red palm oil."
+  ]
+}

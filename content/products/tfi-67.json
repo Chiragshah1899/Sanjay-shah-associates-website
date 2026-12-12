@@ -1,0 +1,16 @@
+{
+  "order": 1550,
+  "code": "TFI-67",
+  "name": "Peach juice, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#DFA06A",
+  "confirm": [
+    "Base fabric for TFI-67 not stated in the list."
+  ]
+}

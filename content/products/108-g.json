@@ -1,0 +1,17 @@
+{
+  "order": 330,
+  "code": "108/G",
+  "name": "Cotton greige single jersey knit fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Knitted",
+  "state": "Greige",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#E3DAC6"
+}

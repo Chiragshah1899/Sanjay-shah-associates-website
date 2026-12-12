@@ -1,0 +1,15 @@
+{
+  "order": 1060,
+  "code": "TFI-18",
+  "name": "Fluid make-up",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "cosmetic",
+  "baseFabric": "Cotton",
+  "tint": "#D7A587",
+  "sourceName": "Fluid make-up on Cotton"
+}

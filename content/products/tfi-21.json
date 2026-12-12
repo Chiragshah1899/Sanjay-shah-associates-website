@@ -1,0 +1,17 @@
+{
+  "order": 1090,
+  "code": "TFI-21",
+  "name": "Asian food stain (soy sauce, soy oil)",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "fat",
+  "asian": true,
+  "tint": "#8A5B2D",
+  "confirm": [
+    "Base fabric for TFI-21 not stated in the list."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "order": 400,
+  "code": "251",
+  "name": "Wool 2-ply fine skeins",
+  "family": "fabrics",
+  "fibre": "Wool",
+  "form": "Skein",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Yarn / skeins",
+    "Ready-made skeins of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Guide: 251 = 2-ply fine skeins, 252 = 4-ply yarn. List has them the other way round."
+  ]
+}

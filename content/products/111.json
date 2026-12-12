@@ -1,0 +1,17 @@
+{
+  "order": 140,
+  "code": "111",
+  "name": "Cotton pique knit fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Knitted",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

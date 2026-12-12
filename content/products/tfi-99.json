@@ -1,0 +1,18 @@
+{
+  "order": 1870,
+  "code": "TFI-99",
+  "name": "Cola drink (Indian style)",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "asian": true,
+  "tint": "#6A3C20",
+  "confirm": [
+    "Generic name for TFI-99 (an Indian cola brand).",
+    "Base fabric for TFI-99 not stated in the list."
+  ]
+}

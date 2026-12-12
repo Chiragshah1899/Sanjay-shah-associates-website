@@ -1,0 +1,20 @@
+{
+  "order": 860,
+  "code": null,
+  "name": "Red soil",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "stainType": "particulate",
+  "uses": [
+    "Detergency testing"
+  ],
+  "asian": true,
+  "tint": "#A9472B",
+  "description": "Clay and mineral soil of the kind common across South Asia, applied to fabric as a particulate test soil.",
+  "confirm": [
+    "TFI code for Red soil stain (separate from the composite with motor oil?).",
+    "Base fabric for Red soil stain.",
+    "The old-site photo 'redsoil.JPG' shows a yellow swatch. Is it really red soil? Not used until confirmed."
+  ]
+}

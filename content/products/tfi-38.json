@@ -1,0 +1,17 @@
+{
+  "order": 1260,
+  "code": "TFI-38",
+  "name": "Whole egg with carbon black",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "protein",
+  "tint": "#7B7158",
+  "sourceName": "Full egg with carbon black",
+  "confirm": [
+    "Base fabric for TFI-38 not stated in the list."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "order": 1400,
+  "code": "TFI-52",
+  "name": "Black laboratory clay",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "particulate",
+  "tint": "#4A4642",
+  "confirm": [
+    "Base fabric for TFI-52 not stated in the list."
+  ]
+}

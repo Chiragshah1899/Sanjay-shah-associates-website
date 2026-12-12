@@ -1,0 +1,20 @@
+{
+  "order": 590,
+  "code": "303",
+  "name": "Polyester textured tussar fabric",
+  "family": "fabrics",
+  "fibre": "Polyester",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Printing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Printed 'Tex Tsr', uses 'Printing / Printing'."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "order": 970,
+  "code": "TFI-9",
+  "name": "Dal rice",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "asian": true,
+  "tint": "#DDB43C",
+  "confirm": [
+    "Base fabric for TFI-9 not stated in the list."
+  ]
+}

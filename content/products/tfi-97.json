@@ -1,0 +1,17 @@
+{
+  "order": 1850,
+  "code": "TFI-97",
+  "name": "Brown chutney",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "asian": true,
+  "tint": "#6A3E22",
+  "confirm": [
+    "Base fabric for TFI-97 not stated in the list."
+  ]
+}

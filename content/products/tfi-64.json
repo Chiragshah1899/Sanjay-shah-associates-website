@@ -1,0 +1,16 @@
+{
+  "order": 1520,
+  "code": "TFI-64",
+  "name": "Apple juice, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#C99A4A",
+  "confirm": [
+    "Base fabric for TFI-64 not stated in the list."
+  ]
+}

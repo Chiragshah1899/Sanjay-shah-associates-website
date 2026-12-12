@@ -1,0 +1,17 @@
+{
+  "order": 10,
+  "code": "151",
+  "name": "Cotton skeins",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Skein",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Yarn / skeins",
+    "Ready-made skeins of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

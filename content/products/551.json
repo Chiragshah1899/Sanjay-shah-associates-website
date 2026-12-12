@@ -1,0 +1,20 @@
+{
+  "order": 720,
+  "code": "551",
+  "name": "Acetate fabric",
+  "family": "fabrics",
+  "fibre": "Acetate",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Staining"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Guide: Acetate fabric. List: Acetate yarn."
+  ]
+}

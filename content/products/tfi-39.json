@@ -1,0 +1,16 @@
+{
+  "order": 1270,
+  "code": "TFI-39",
+  "name": "Chocolate mousse",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#5E3E2C",
+  "confirm": [
+    "Base fabric for TFI-39 not stated in the list."
+  ]
+}

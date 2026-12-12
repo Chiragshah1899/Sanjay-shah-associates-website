@@ -1,0 +1,16 @@
+{
+  "order": 1250,
+  "code": "TFI-37",
+  "name": "Chocolate drink, pure",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#6A4630",
+  "confirm": [
+    "Base fabric for TFI-37 not stated in the list."
+  ]
+}

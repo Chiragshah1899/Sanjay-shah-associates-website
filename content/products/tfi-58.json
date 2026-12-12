@@ -1,0 +1,16 @@
+{
+  "order": 1460,
+  "code": "TFI-58",
+  "name": "Coffee, for bleach",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#6E4528",
+  "confirm": [
+    "Base fabric for TFI-58 not stated in the list."
+  ]
+}

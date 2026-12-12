@@ -1,0 +1,22 @@
+{
+  "order": 830,
+  "code": null,
+  "name": "Gutka stain",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "stainType": "bleachable",
+  "uses": [
+    "Detergency testing",
+    "Bleach testing"
+  ],
+  "asian": true,
+  "inHouse": true,
+  "tint": "#B0702E",
+  "photo": "/photos/stain-gutka.jpg",
+  "description": "Developed in-house to test detergents made for South Asian markets. Gutka is a chewed tobacco and areca-nut product; its stain is a familiar laundry problem across the region.",
+  "confirm": [
+    "TFI code for the Gutka stain.",
+    "Base fabric for Gutka stain."
+  ]
+}

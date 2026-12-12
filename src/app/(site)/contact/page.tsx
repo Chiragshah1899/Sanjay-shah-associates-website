@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { SITE, whatsappHref } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Contact Sanjay Shah & Associates and Test Fab India, GIDC Vapi, Gujarat, India. Phone +91 70169 27135, WhatsApp +91 97143 35596.",
+  alternates: { canonical: "/contact" },
+};
+
+async function NoJsError({ searchParams }: { searchParams: PageProps<"/contact">["searchParams"] }) {
+  const error = (await searchParams).error;
+  return typeof error === "string" ? <p role="alert" className="mt-4 border-l-4 border-[#b42318] bg-panel p-3 font-semibold">{error}</p> : null;
+}
+
+export default function Page({ searchParams }: PageProps<"/contact">) {
+  return (
+    <div className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6 lg:px-10">
+      <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">Contact</h1>
+      <div className="mt-10 grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <dl className="border-t-2 border-ink">
+            <div className="border-b border-line py-4">
+              <dt className="text-sm text-muted">Phone</dt>
+              <dd className="tnum text-lg"><a className="underline" href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a></dd>
+            </div>
+            <div className="border-b border-line py-4">
+              <dt className="text-sm text-muted">WhatsApp</dt>
+              <dd className="tnum text-lg"><a className="underline" href={whatsappHref()} data-track="whatsapp">{SITE.whatsapp.display}</a></dd>
+            </div>
+            <div className="border-b border-line py-4">
+              <dt className="text-sm text-muted">Email</dt>
+              {SITE.emails.map((e) => (
+                <dd key={e}><a className="underline" href={`mailto:${e}`}>{e}</a></dd>
+              ))}
+            </div>
+            <div className="border-b border-line py-4">
+              <dt className="text-sm text-muted">Address</dt>
+              <dd>
+                <address className="not-italic">
+                  {SITE.address.lines.map((l) => <span key={l} className="block">{l}</span>)}
+                </address>
+                <a className="mt-2 inline-block text-sm underline" href="https://www.google.com/maps/search/?api=1&query=GIDC+Vapi+Degam+Road+A1%2F47">Open in maps</a>
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-4 text-sm text-muted">India Standard Time (UTC+5:30).</p>
+        </div>
+        <div className="lg:col-span-8">
+          <h2 className="font-display text-2xl font-semibold">Send a message</h2>
+          <Suspense>
+            <NoJsError searchParams={searchParams} />
+          </Suspense>
+          <div className="mt-6">
+            <EnquiryForm form="contact" fields={["company", "phone", "country", "application", "message"]} required={["country", "message"]} submitLabel="Send message" event="contact-sent" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

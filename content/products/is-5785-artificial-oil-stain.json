@@ -1,0 +1,22 @@
+{
+  "order": 870,
+  "code": null,
+  "name": "Artificial oil stain, formulated as per IS 5785",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "stainType": "fat",
+  "uses": [
+    "Detergency testing"
+  ],
+  "standards": [
+    "IS 5785"
+  ],
+  "tint": "#6E6A62",
+  "photo": "/photos/stain-is5785.jpg",
+  "description": "Artificially soiled fabric formulated as per IS 5785, for comparing the detergency of laundry detergents.",
+  "confirm": [
+    "TFI code for IS 5785 soiled fabric.",
+    "Which part of IS 5785 applies?"
+  ]
+}

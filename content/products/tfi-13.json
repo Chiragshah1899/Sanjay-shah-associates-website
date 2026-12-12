@@ -1,0 +1,16 @@
+{
+  "order": 1010,
+  "code": "TFI-13",
+  "name": "Chocolate porridge oats",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#7E5A40",
+  "confirm": [
+    "Base fabric for TFI-13 not stated in the list."
+  ]
+}

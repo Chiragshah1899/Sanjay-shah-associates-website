@@ -1,0 +1,15 @@
+{
+  "order": 1040,
+  "code": "TFI-16",
+  "name": "Pigment and sebum",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "sebum",
+  "baseFabric": "Cotton",
+  "tint": "#6B6256",
+  "sourceName": "Pigment sebum on cotton"
+}

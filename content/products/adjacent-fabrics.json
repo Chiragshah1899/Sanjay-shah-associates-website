@@ -1,0 +1,20 @@
+{
+  "order": 770,
+  "code": null,
+  "name": "Standard adjacent fabrics",
+  "family": "standards",
+  "form": "Woven",
+  "uses": [
+    "Colour fastness staining assessment"
+  ],
+  "standards": [
+    "ISO 105-F series",
+    "AATCC test methods"
+  ],
+  "description": "Single-fibre undyed fabrics placed next to the specimen in colour fastness tests. See also our coded adjacent fabrics: 104 cotton, 130 viscose, 301 polyester, 412 acrylic.",
+  "tint": "#F2F0EA",
+  "confirm": [
+    "Do the coded adjacent fabrics (104, 130, 301, 412) meet ISO 105-F specifications?",
+    "Wool adjacent fabric: code?"
+  ]
+}

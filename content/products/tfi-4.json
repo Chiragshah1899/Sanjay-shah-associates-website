@@ -1,0 +1,16 @@
+{
+  "order": 920,
+  "code": "TFI-4",
+  "name": "Tapioca starch, coloured",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "starch",
+  "tint": "#CFB06A",
+  "confirm": [
+    "Base fabric for TFI-4 not stated in the list."
+  ]
+}

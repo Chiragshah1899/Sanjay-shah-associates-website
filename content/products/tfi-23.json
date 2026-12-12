@@ -1,0 +1,15 @@
+{
+  "order": 1110,
+  "code": "TFI-23",
+  "name": "Pigment and vegetable fat",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "fat",
+  "baseFabric": "Cotton",
+  "tint": "#736B5F",
+  "sourceName": "Pigment Vegetable fat on cotton"
+}

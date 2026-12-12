@@ -1,0 +1,18 @@
+{
+  "order": 70,
+  "code": "1061",
+  "name": "Cotton twill fine fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing",
+    "Presentation"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

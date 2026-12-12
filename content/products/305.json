@@ -1,0 +1,17 @@
+{
+  "order": 620,
+  "code": "305",
+  "name": "Polyester / cotton 67:33 plain fabric",
+  "family": "fabrics",
+  "fibre": "Polyester / cotton",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

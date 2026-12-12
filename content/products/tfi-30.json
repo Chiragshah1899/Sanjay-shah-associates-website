@@ -1,0 +1,16 @@
+{
+  "order": 1180,
+  "code": "TFI-30",
+  "name": "Gravy",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#7B5432",
+  "confirm": [
+    "Base fabric for TFI-30 not stated in the list."
+  ]
+}

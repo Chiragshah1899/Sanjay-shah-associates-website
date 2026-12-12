@@ -1,0 +1,17 @@
+{
+  "order": 150,
+  "code": "112",
+  "name": "Cotton towel fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Towel",
+  "state": "RFD",
+  "uses": [
+    "Terry towel"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

@@ -1,0 +1,16 @@
+{
+  "order": 1900,
+  "code": "TFI-102",
+  "name": "Methylene blue (light)",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "dye",
+  "tint": "#3A7CB8",
+  "confirm": [
+    "Base fabric for TFI-102 not stated in the list."
+  ]
+}

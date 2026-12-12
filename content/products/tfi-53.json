@@ -1,0 +1,16 @@
+{
+  "order": 1410,
+  "code": "TFI-53",
+  "name": "Standard clay",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "particulate",
+  "tint": "#9C8466",
+  "confirm": [
+    "Base fabric for TFI-53 not stated in the list."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "order": 270,
+  "code": "112/D",
+  "name": "Cotton dyed towel fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Towel",
+  "state": "Dyed",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#5B6B8A",
+  "confirm": [
+    "Guide prints '112D'; List prints '112/D'."
+  ]
+}

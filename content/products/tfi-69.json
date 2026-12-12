@@ -1,0 +1,16 @@
+{
+  "order": 1570,
+  "code": "TFI-69",
+  "name": "Kiwi juice, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#9AA048",
+  "confirm": [
+    "Base fabric for TFI-69 not stated in the list."
+  ]
+}

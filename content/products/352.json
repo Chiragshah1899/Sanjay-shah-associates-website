@@ -1,0 +1,20 @@
+{
+  "order": 560,
+  "code": "352",
+  "name": "Polyester textured skeins",
+  "family": "fabrics",
+  "fibre": "Polyester",
+  "form": "Skein",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Yarn / skeins",
+    "Ready-made skeins of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Printed as 'Tex'; read as textured filament."
+  ]
+}

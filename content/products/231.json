@@ -1,0 +1,20 @@
+{
+  "order": 710,
+  "code": "231",
+  "name": "Cationic dyeable fabric",
+  "family": "fabrics",
+  "fibre": "Cationic polyester",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Base polymer of 'cationic' (polyester?) to confirm."
+  ]
+}

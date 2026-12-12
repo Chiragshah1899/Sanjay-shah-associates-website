@@ -1,0 +1,18 @@
+{
+  "order": 550,
+  "code": "351",
+  "name": "Polyester spun skeins",
+  "family": "fabrics",
+  "fibre": "Polyester",
+  "form": "Skein",
+  "state": "RFD",
+  "uses": [
+    "Dyeing",
+    "Shade card"
+  ],
+  "formats": [
+    "Yarn / skeins",
+    "Ready-made skeins of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

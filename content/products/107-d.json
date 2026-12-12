@@ -1,0 +1,17 @@
+{
+  "order": 210,
+  "code": "107/D",
+  "name": "Cotton dyed drill fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Woven",
+  "state": "Dyed",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#5B6B8A"
+}

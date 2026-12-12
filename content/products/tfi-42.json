@@ -1,0 +1,16 @@
+{
+  "order": 1300,
+  "code": "TFI-42",
+  "name": "Mayonnaise with carbon black",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "fat",
+  "tint": "#7D776A",
+  "confirm": [
+    "Base fabric for TFI-42 not stated in the list."
+  ]
+}

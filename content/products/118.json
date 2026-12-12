@@ -1,0 +1,17 @@
+{
+  "order": 190,
+  "code": "118",
+  "name": "Cotton denim, indigo blue",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Woven",
+  "state": "Dyed",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#2C3F6B"
+}

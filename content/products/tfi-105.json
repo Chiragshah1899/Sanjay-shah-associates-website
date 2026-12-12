@@ -1,0 +1,17 @@
+{
+  "order": 1930,
+  "code": "TFI-105",
+  "name": "Maize starch with Congo red",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "starch",
+  "tint": "#D47070",
+  "sourceName": "Maize Starch+Congo red",
+  "confirm": [
+    "Base fabric for TFI-105 not stated in the list."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "order": 1310,
+  "code": "TFI-43",
+  "name": "Chocolate ice cream, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#6B4A36",
+  "confirm": [
+    "Base fabric for TFI-43 not stated in the list."
+  ]
+}

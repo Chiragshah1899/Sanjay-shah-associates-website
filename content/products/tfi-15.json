@@ -1,0 +1,15 @@
+{
+  "order": 1030,
+  "code": "TFI-15",
+  "name": "Pigment and vegetable fat",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "fat",
+  "baseFabric": "Polycotton",
+  "tint": "#6E675C",
+  "sourceName": "Pigment Vegetable fat on Pe/cotton"
+}

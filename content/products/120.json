@@ -1,0 +1,20 @@
+{
+  "order": 100,
+  "code": "120",
+  "name": "Cotton / elastane woven fabric",
+  "family": "fabrics",
+  "fibre": "Cotton / elastane",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Printed as 'Cotton/Lycra'. Lycra is a trademark; shown as elastane."
+  ]
+}

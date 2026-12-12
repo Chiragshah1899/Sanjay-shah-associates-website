@@ -1,0 +1,15 @@
+{
+  "order": 930,
+  "code": "TFI-5",
+  "name": "Baby food, carrot and potato",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "starch",
+  "baseFabric": "Cotton",
+  "tint": "#E0A25A",
+  "sourceName": "Baby food carrot potato on Cotton"
+}

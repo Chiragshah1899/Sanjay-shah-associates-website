@@ -1,0 +1,20 @@
+{
+  "order": 740,
+  "code": "412",
+  "name": "Acrylic adjacent fabric",
+  "family": "fabrics",
+  "fibre": "Acrylic",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Guide: 412 = acrylic adjacent. List: 412 = polypropylene and 452 = acrylic adjacent."
+  ]
+}

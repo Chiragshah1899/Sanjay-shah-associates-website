@@ -1,0 +1,17 @@
+{
+  "order": 300,
+  "code": "113",
+  "name": "Cotton greige drill fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Woven",
+  "state": "Greige",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#E3DAC6"
+}

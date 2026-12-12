@@ -1,0 +1,17 @@
+{
+  "order": 1430,
+  "code": "TFI-55",
+  "name": "Dirty motor oil",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "fat",
+  "tint": "#2E2B27",
+  "sourceName": "Dirty Motor Oil (DMO)",
+  "confirm": [
+    "Base fabric for TFI-55 not stated in the list."
+  ]
+}

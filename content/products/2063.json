@@ -1,0 +1,21 @@
+{
+  "order": 530,
+  "code": "2063",
+  "name": "Nylon 6 knitted thick fabric",
+  "family": "fabrics",
+  "fibre": "Nylon 6",
+  "form": "Knitted",
+  "state": "RFD",
+  "uses": [
+    "Dyeing",
+    "Shade card"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Only in the List. Is 2063 still offered, or replaced by 2068?"
+  ]
+}

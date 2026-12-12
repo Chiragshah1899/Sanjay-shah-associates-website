@@ -1,0 +1,17 @@
+{
+  "order": 1150,
+  "code": "TFI-27",
+  "name": "Paneer makhani",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "asian": true,
+  "tint": "#D2702E",
+  "confirm": [
+    "Base fabric for TFI-27 not stated in the list."
+  ]
+}

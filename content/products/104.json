@@ -1,0 +1,17 @@
+{
+  "order": 40,
+  "code": "104",
+  "name": "Cotton adjacent fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Staining"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

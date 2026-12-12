@@ -1,0 +1,16 @@
+{
+  "order": 1820,
+  "code": "TFI-94",
+  "name": "Dark chocolate",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#4A3024",
+  "confirm": [
+    "Base fabric for TFI-94 not stated in the list."
+  ]
+}

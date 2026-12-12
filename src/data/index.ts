@@ -1,20 +1,22 @@
-import { fabrics } from "./fabrics";
-import { stains, inHouseStains } from "./stains";
-import { standardMaterials, plates } from "./standards-plates";
+import generated from "./products.generated.json";
 import type { Product } from "./types";
 
 export * from "./types";
 
-export const products: Product[] = [...fabrics, ...standardMaterials, ...inHouseStains, ...stains, ...plates];
+/**
+ * All products, in catalogue order. Source of truth: content/products/*.json
+ * (edit at /keystatic). Compiled by scripts/build-data.ts before dev/build.
+ */
+export const products = generated as unknown as Product[];
 
 const bySlug = new Map(products.map((p) => [p.slug, p]));
-if (bySlug.size !== products.length) throw new Error("Duplicate product slug in src/data");
 
 export const getProduct = (slug: string) => bySlug.get(slug.toLowerCase());
 
 export const displayCode = (p: Product) => p.code ?? (p.inHouse ? "In-house" : "—");
+export const productTitle = (p: Product) => (p.code ? `${p.code} ${p.name}` : p.name);
 
-/** Related products: same family and same fibre / stain type, then same family. */
+/** Related products: same family and same fibre / stain type first. */
 export function related(p: Product, n = 4): Product[] {
   const same = products.filter(
     (q) =>
@@ -26,5 +28,9 @@ export function related(p: Product, n = 4): Product[] {
   return [...same, ...fill].slice(0, n);
 }
 
+export const fabrics = products.filter((p) => p.family === "fabrics");
+export const standardMaterials = products.filter((p) => p.family === "standards");
+export const plates = products.filter((p) => p.family === "plates");
+export const stains = products.filter((p) => p.family === "stains" && p.code);
+export const inHouseStains = products.filter((p) => p.family === "stains" && !p.code);
 export const allStains = [...inHouseStains, ...stains];
-export { inHouseStains, stains, fabrics, standardMaterials, plates };

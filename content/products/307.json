@@ -1,0 +1,17 @@
+{
+  "order": 660,
+  "code": "307",
+  "name": "Polyester / viscose 67:33 fabric",
+  "family": "fabrics",
+  "fibre": "Polyester / viscose",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

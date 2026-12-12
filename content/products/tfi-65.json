@@ -1,0 +1,16 @@
+{
+  "order": 1530,
+  "code": "TFI-65",
+  "name": "Cherry juice, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#8C2438",
+  "confirm": [
+    "Base fabric for TFI-65 not stated in the list."
+  ]
+}

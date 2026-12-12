@@ -1,0 +1,16 @@
+{
+  "order": 1480,
+  "code": "TFI-60",
+  "name": "Red beet, for bleach",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#8E1F4A",
+  "confirm": [
+    "Base fabric for TFI-60 not stated in the list."
+  ]
+}

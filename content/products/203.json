@@ -1,0 +1,18 @@
+{
+  "order": 450,
+  "code": "203",
+  "name": "Silk plain fabric",
+  "family": "fabrics",
+  "fibre": "Silk",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing",
+    "Shade card"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

@@ -1,0 +1,18 @@
+{
+  "order": 1070,
+  "code": "TFI-19",
+  "name": "Sebum with carbon black",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "sebum",
+  "baseFabric": "Cotton",
+  "tint": "#55504A",
+  "sourceName": "Sebum BEY with carbon black on Cotton",
+  "confirm": [
+    "Meaning of 'BEY' in TFI-19."
+  ]
+}

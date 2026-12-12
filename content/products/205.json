@@ -1,0 +1,17 @@
+{
+  "order": 480,
+  "code": "205",
+  "name": "Silk degummed yarn / hank",
+  "family": "fabrics",
+  "fibre": "Silk",
+  "form": "Yarn",
+  "state": "RFD",
+  "uses": [
+    "Shade card"
+  ],
+  "formats": [
+    "Yarn / skeins",
+    "Ready-made skeins of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

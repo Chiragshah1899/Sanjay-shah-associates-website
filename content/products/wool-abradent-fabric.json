@@ -1,0 +1,17 @@
+{
+  "order": 820,
+  "code": null,
+  "name": "Wool abradent fabric",
+  "family": "standards",
+  "form": "Woven",
+  "uses": [
+    "Abrasion testing"
+  ],
+  "standards": [
+    "ISO 12947 (Martindale)"
+  ],
+  "tint": "#D9D2C3",
+  "confirm": [
+    "Supplied or manufactured in-house?"
+  ]
+}

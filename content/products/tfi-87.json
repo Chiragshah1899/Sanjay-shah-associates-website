@@ -1,0 +1,17 @@
+{
+  "order": 1750,
+  "code": "TFI-87",
+  "name": "Jaggery lemon juice",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "asian": true,
+  "tint": "#B9823A",
+  "confirm": [
+    "Base fabric for TFI-87 not stated in the list."
+  ]
+}

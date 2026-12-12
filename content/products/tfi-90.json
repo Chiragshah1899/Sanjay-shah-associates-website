@@ -1,0 +1,16 @@
+{
+  "order": 1780,
+  "code": "TFI-90",
+  "name": "Hair dye, dark brown",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "dye",
+  "tint": "#3E2A20",
+  "confirm": [
+    "Base fabric for TFI-90 not stated in the list."
+  ]
+}

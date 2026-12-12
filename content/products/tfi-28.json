@@ -1,0 +1,17 @@
+{
+  "order": 1160,
+  "code": "TFI-28",
+  "name": "Palak paneer",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "asian": true,
+  "tint": "#5F7A2C",
+  "confirm": [
+    "Base fabric for TFI-28 not stated in the list."
+  ]
+}

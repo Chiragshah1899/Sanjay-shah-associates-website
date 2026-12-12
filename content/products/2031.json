@@ -1,0 +1,21 @@
+{
+  "order": 470,
+  "code": "2031",
+  "name": "Silk satin fabric",
+  "family": "fabrics",
+  "fibre": "Silk",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Shade card",
+    "Presentation"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "List adds 'Dyeing' as a use."
+  ]
+}

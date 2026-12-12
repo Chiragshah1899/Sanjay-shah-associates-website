@@ -1,0 +1,15 @@
+{
+  "order": 940,
+  "code": "TFI-6",
+  "name": "Starch",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "starch",
+  "baseFabric": "Cotton",
+  "tint": "#D7CCA8",
+  "sourceName": "Starch on Cotton"
+}

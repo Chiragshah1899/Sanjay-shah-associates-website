@@ -1,0 +1,16 @@
+{
+  "order": 1330,
+  "code": "TFI-45",
+  "name": "Forest fruit ice cream",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#9A4C70",
+  "confirm": [
+    "Base fabric for TFI-45 not stated in the list."
+  ]
+}

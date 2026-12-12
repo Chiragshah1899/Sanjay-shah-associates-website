@@ -1,0 +1,16 @@
+{
+  "order": 1230,
+  "code": "TFI-35",
+  "name": "Pigment, oil, milk",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "protein",
+  "tint": "#7C746A",
+  "confirm": [
+    "Base fabric for TFI-35 not stated in the list."
+  ]
+}

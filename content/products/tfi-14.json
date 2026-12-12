@@ -1,0 +1,16 @@
+{
+  "order": 1020,
+  "code": "TFI-14",
+  "name": "Butterfat with colorant",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "fat",
+  "tint": "#D9B24C",
+  "confirm": [
+    "Base fabric for TFI-14 not stated in the list."
+  ]
+}

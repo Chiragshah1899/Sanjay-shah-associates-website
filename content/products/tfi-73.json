@@ -1,0 +1,16 @@
+{
+  "order": 1610,
+  "code": "TFI-73",
+  "name": "Coffee with milk, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#9A7050",
+  "confirm": [
+    "Base fabric for TFI-73 not stated in the list."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "order": 180,
+  "code": "1085",
+  "name": "Cotton / elastane knit fabric",
+  "family": "fabrics",
+  "fibre": "Cotton / elastane",
+  "form": "Knitted",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Printed as 'Cotton/Lycra'."
+  ]
+}

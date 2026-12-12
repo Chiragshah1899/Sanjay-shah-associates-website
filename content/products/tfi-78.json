@@ -1,0 +1,16 @@
+{
+  "order": 1660,
+  "code": "TFI-78",
+  "name": "Grape juice",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#5C2A4C",
+  "confirm": [
+    "Base fabric for TFI-78 not stated in the list."
+  ]
+}

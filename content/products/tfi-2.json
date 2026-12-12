@@ -1,0 +1,15 @@
+{
+  "order": 900,
+  "code": "TFI-2",
+  "name": "Potato starch",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "starch",
+  "baseFabric": "Cotton",
+  "tint": "#D8CBA0",
+  "sourceName": "Potato starch on cotton"
+}

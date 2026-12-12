@@ -1,0 +1,16 @@
+{
+  "order": 960,
+  "code": "TFI-8",
+  "name": "Fresh baby food",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "starch",
+  "tint": "#D9A866",
+  "confirm": [
+    "Base fabric for TFI-8 not stated in the list."
+  ]
+}

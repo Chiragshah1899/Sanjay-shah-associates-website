@@ -1,0 +1,16 @@
+{
+  "order": 990,
+  "code": "TFI-11",
+  "name": "Tomato sauce",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#C0442C",
+  "confirm": [
+    "Base fabric for TFI-11 not stated in the list."
+  ]
+}

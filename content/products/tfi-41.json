@@ -1,0 +1,17 @@
+{
+  "order": 1290,
+  "code": "TFI-41",
+  "name": "Sebum, high discrimination",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "sebum",
+  "tint": "#A68C62",
+  "sourceName": "High Discriminative Sebum",
+  "confirm": [
+    "Base fabric for TFI-41 not stated in the list."
+  ]
+}

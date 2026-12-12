@@ -1,0 +1,17 @@
+{
+  "order": 950,
+  "code": "TFI-7",
+  "name": "Potato sabji",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "asian": true,
+  "tint": "#D6A63A",
+  "confirm": [
+    "Base fabric for TFI-7 not stated in the list."
+  ]
+}

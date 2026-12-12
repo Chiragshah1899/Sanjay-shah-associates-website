@@ -1,0 +1,17 @@
+{
+  "order": 1890,
+  "code": "TFI-101",
+  "name": "Ballpoint pen ink",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "dye",
+  "tint": "#2A3A8A",
+  "sourceName": "Ball point ink",
+  "confirm": [
+    "Base fabric for TFI-101 not stated in the list."
+  ]
+}

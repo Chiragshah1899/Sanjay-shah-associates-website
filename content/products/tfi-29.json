@@ -1,0 +1,15 @@
+{
+  "order": 1170,
+  "code": "TFI-29",
+  "name": "Sebum",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "sebum",
+  "baseFabric": "Cotton",
+  "tint": "#B59A6C",
+  "sourceName": "Sebum on Cotton"
+}

@@ -1,0 +1,20 @@
+{
+  "order": 370,
+  "code": "1121/G",
+  "name": "Cotton greige heavy towel fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Towel",
+  "state": "Greige",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#E3DAC6",
+  "confirm": [
+    "Only in the Product Guide."
+  ]
+}

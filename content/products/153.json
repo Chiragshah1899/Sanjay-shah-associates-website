@@ -1,0 +1,17 @@
+{
+  "order": 290,
+  "code": "153",
+  "name": "Cotton greige yarn / weighed skeins",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Yarn",
+  "state": "Greige",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Yarn / skeins",
+    "Ready-made skeins of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#E3DAC6"
+}

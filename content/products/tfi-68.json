@@ -1,0 +1,16 @@
+{
+  "order": 1560,
+  "code": "TFI-68",
+  "name": "Blackberry juice, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#4E2238",
+  "confirm": [
+    "Base fabric for TFI-68 not stated in the list."
+  ]
+}

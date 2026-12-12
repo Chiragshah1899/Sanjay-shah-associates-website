@@ -1,0 +1,17 @@
+{
+  "order": 440,
+  "code": "320",
+  "name": "Wool / polyester 45:55 fabric",
+  "family": "fabrics",
+  "fibre": "Wool / polyester",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

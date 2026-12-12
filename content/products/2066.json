@@ -1,0 +1,21 @@
+{
+  "order": 490,
+  "code": "2066",
+  "name": "Nylon 6 knitted thin fabric",
+  "family": "fabrics",
+  "fibre": "Nylon 6",
+  "form": "Knitted",
+  "state": "RFD",
+  "uses": [
+    "Dyeing",
+    "Shade card"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Guide: 2066 = thin. List: 2066 = thick."
+  ]
+}

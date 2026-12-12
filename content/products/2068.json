@@ -1,0 +1,18 @@
+{
+  "order": 520,
+  "code": "2068",
+  "name": "Nylon 6 knitted thick fabric",
+  "family": "fabrics",
+  "fibre": "Nylon 6",
+  "form": "Knitted",
+  "state": "RFD",
+  "uses": [],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Guide gives no use. Only in the Product Guide."
+  ]
+}

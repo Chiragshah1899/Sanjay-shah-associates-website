@@ -1,0 +1,15 @@
+{
+  "order": 1190,
+  "code": "TFI-31",
+  "name": "Egg",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "protein",
+  "baseFabric": "Cotton",
+  "tint": "#E0C46A",
+  "sourceName": "Egg on cotton"
+}

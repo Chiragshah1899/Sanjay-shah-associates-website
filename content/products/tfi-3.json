@@ -1,0 +1,15 @@
+{
+  "order": 910,
+  "code": "TFI-3",
+  "name": "Rice starch",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "starch",
+  "baseFabric": "Cotton",
+  "tint": "#DCD3B4",
+  "sourceName": "Rice starch on cotton"
+}

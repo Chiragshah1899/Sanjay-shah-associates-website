@@ -1,0 +1,17 @@
+{
+  "order": 980,
+  "code": "TFI-10",
+  "name": "Soy sauce with starch",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "starch",
+  "asian": true,
+  "tint": "#8C5A2E",
+  "confirm": [
+    "Base fabric for TFI-10 not stated in the list."
+  ]
+}

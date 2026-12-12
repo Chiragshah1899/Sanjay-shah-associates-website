@@ -1,0 +1,16 @@
+{
+  "order": 1500,
+  "code": "TFI-62",
+  "name": "Redcurrant juice, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#B23A4E",
+  "confirm": [
+    "Base fabric for TFI-62 not stated in the list."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "order": 700,
+  "code": "232",
+  "name": "Cationic dyeable yarn",
+  "family": "fabrics",
+  "fibre": "Cationic polyester",
+  "form": "Yarn",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Yarn / skeins",
+    "Ready-made skeins of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Base polymer of 'cationic' (polyester?) to confirm."
+  ]
+}

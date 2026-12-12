@@ -1,0 +1,17 @@
+{
+  "order": 340,
+  "code": "109/G",
+  "name": "Cotton greige double jersey knit fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Knitted",
+  "state": "Greige",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#E3DAC6"
+}

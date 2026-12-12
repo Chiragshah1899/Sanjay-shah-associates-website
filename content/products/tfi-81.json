@@ -1,0 +1,15 @@
+{
+  "order": 1690,
+  "code": "TFI-81",
+  "name": "Lipstick, dark pink, on polycotton",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "cosmetic",
+  "baseFabric": "Polycotton",
+  "tint": "#B03A68",
+  "sourceName": "Lipstick dark pink P/C"
+}

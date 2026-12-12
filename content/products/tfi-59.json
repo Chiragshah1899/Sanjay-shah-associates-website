@@ -1,0 +1,18 @@
+{
+  "order": 1470,
+  "code": "TFI-59",
+  "name": "Red wine",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#7A2A44",
+  "sourceName": "Wine",
+  "confirm": [
+    "TFI-59 printed as 'Wine'; red wine assumed.",
+    "Base fabric for TFI-59 not stated in the list."
+  ]
+}

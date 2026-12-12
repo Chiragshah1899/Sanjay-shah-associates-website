@@ -1,0 +1,18 @@
+{
+  "order": 120,
+  "code": "109",
+  "name": "Cotton thick double jersey knit fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Knitted",
+  "state": "RFD",
+  "uses": [
+    "Dyeing",
+    "Shade card"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

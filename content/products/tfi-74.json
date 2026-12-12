@@ -1,0 +1,16 @@
+{
+  "order": 1620,
+  "code": "TFI-74",
+  "name": "Coffee with cream, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#A47E5C",
+  "confirm": [
+    "Base fabric for TFI-74 not stated in the list."
+  ]
+}

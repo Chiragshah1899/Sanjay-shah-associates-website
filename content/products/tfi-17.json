@@ -1,0 +1,15 @@
+{
+  "order": 1050,
+  "code": "TFI-17",
+  "name": "Lipstick, diluted, pink",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "cosmetic",
+  "baseFabric": "Cotton",
+  "tint": "#D98AA0",
+  "sourceName": "Lipstick, diluted, pink on cotton"
+}

@@ -1,0 +1,16 @@
+{
+  "order": 1390,
+  "code": "TFI-51",
+  "name": "Spinach concentrate",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#3F6A2A",
+  "confirm": [
+    "Base fabric for TFI-51 not stated in the list."
+  ]
+}

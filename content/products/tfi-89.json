@@ -1,0 +1,16 @@
+{
+  "order": 1770,
+  "code": "TFI-89",
+  "name": "Hair dye, light black",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "dye",
+  "tint": "#3A383C",
+  "confirm": [
+    "Base fabric for TFI-89 not stated in the list."
+  ]
+}

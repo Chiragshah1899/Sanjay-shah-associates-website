@@ -1,0 +1,15 @@
+{
+  "order": 1200,
+  "code": "TFI-32",
+  "name": "Grass",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "baseFabric": "Cotton",
+  "tint": "#557A2E",
+  "sourceName": "Grass on cotton"
+}

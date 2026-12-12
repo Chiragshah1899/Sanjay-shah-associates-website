@@ -1,0 +1,16 @@
+{
+  "order": 1280,
+  "code": "TFI-40",
+  "name": "Strawberry ice cream",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#E09AA4",
+  "confirm": [
+    "Base fabric for TFI-40 not stated in the list."
+  ]
+}

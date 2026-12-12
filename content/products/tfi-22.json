@@ -1,0 +1,17 @@
+{
+  "order": 1100,
+  "code": "TFI-22",
+  "name": "Indian curry",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "asian": true,
+  "tint": "#D69A12",
+  "confirm": [
+    "Base fabric for TFI-22 not stated in the list."
+  ]
+}

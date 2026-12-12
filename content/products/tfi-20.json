@@ -1,0 +1,15 @@
+{
+  "order": 1080,
+  "code": "TFI-20",
+  "name": "Lipstick",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "cosmetic",
+  "baseFabric": "Cotton",
+  "tint": "#B8304F",
+  "sourceName": "Lipstick on cotton"
+}

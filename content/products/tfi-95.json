@@ -1,0 +1,17 @@
+{
+  "order": 1830,
+  "code": "TFI-95",
+  "name": "Green chutney",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "asian": true,
+  "tint": "#4E7A28",
+  "confirm": [
+    "Base fabric for TFI-95 not stated in the list."
+  ]
+}

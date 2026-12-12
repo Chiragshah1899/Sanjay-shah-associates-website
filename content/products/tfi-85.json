@@ -1,0 +1,17 @@
+{
+  "order": 1730,
+  "code": "TFI-85",
+  "name": "Instant coffee, without milk (A)",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#5C3A22",
+  "confirm": [
+    "Generic names for TFI-85 / TFI-86 (two coffee brands).",
+    "Base fabric for TFI-85 not stated in the list."
+  ]
+}

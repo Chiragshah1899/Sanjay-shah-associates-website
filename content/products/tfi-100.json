@@ -1,0 +1,18 @@
+{
+  "order": 1880,
+  "code": "TFI-100",
+  "name": "Kokum juice",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "asian": true,
+  "tint": "#7A1F4A",
+  "sourceName": "Cocum juice",
+  "confirm": [
+    "Base fabric for TFI-100 not stated in the list."
+  ]
+}

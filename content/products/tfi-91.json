@@ -1,0 +1,16 @@
+{
+  "order": 1790,
+  "code": "TFI-91",
+  "name": "Hair dye, light brown",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "dye",
+  "tint": "#5E4230",
+  "confirm": [
+    "Base fabric for TFI-91 not stated in the list."
+  ]
+}

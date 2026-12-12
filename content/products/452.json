@@ -1,0 +1,21 @@
+{
+  "order": 730,
+  "code": "452",
+  "name": "Acrylic 2-ply yarn",
+  "family": "fabrics",
+  "fibre": "Acrylic",
+  "form": "Yarn",
+  "state": "RFD",
+  "uses": [
+    "Dyeing",
+    "Shade card"
+  ],
+  "formats": [
+    "Yarn / skeins",
+    "Ready-made skeins of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "List uses 452 for both the yarn and the adjacent fabric."
+  ]
+}

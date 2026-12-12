@@ -1,0 +1,19 @@
+{
+  "order": 790,
+  "code": null,
+  "name": "Blue Wool light fastness standards",
+  "family": "standards",
+  "form": "Reference set",
+  "uses": [
+    "Colour fastness to light"
+  ],
+  "standards": [
+    "ISO 105-B01 / B02",
+    "AATCC 16"
+  ],
+  "tint": "#3A4E8C",
+  "confirm": [
+    "ISO references 1–8 or AATCC L2–L9?",
+    "Supplied or manufactured in-house?"
+  ]
+}

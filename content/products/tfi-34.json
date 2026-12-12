@@ -1,0 +1,16 @@
+{
+  "order": 1220,
+  "code": "TFI-34",
+  "name": "Cocoa with milk",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "protein",
+  "tint": "#8C6A50",
+  "confirm": [
+    "Base fabric for TFI-34 not stated in the list."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "order": 1380,
+  "code": "TFI-50",
+  "name": "Tomato",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#C4482E",
+  "confirm": [
+    "Base fabric for TFI-50 not stated in the list."
+  ]
+}

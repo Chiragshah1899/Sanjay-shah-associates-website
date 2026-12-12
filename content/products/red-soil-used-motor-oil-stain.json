@@ -1,0 +1,21 @@
+{
+  "order": 840,
+  "code": null,
+  "name": "Red soil with used motor oil",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "stainType": "particulate",
+  "uses": [
+    "Detergency testing",
+    "Surfactant testing"
+  ],
+  "asian": true,
+  "inHouse": true,
+  "tint": "#7A3A22",
+  "description": "A composite stain developed in-house: red soil combined with used motor oil, to reproduce the mixed mineral and oily soiling found on work wear.",
+  "confirm": [
+    "TFI code for Red soil with used motor oil.",
+    "Base fabric for Red soil with used motor oil."
+  ]
+}

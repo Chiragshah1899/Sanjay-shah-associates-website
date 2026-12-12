@@ -1,0 +1,16 @@
+{
+  "order": 1910,
+  "code": "TFI-103",
+  "name": "Congo red (light)",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "dye",
+  "tint": "#C23A3A",
+  "confirm": [
+    "Base fabric for TFI-103 not stated in the list."
+  ]
+}

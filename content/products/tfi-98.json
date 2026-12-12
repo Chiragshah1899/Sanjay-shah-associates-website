@@ -1,0 +1,17 @@
+{
+  "order": 1860,
+  "code": "TFI-98",
+  "name": "Fountain pen ink",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "dye",
+  "tint": "#26386E",
+  "sourceName": "Fountain ink",
+  "confirm": [
+    "Base fabric for TFI-98 not stated in the list."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "order": 510,
+  "code": "2065",
+  "name": "Nylon 6 woven fabric",
+  "family": "fabrics",
+  "fibre": "Nylon 6",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing",
+    "Printing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

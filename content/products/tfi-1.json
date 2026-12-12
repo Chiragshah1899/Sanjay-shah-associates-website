@@ -1,0 +1,16 @@
+{
+  "order": 890,
+  "code": "TFI-1",
+  "name": "Corn starch, coloured",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "starch",
+  "tint": "#D9C27A",
+  "confirm": [
+    "Base fabric for TFI-1 not stated in the list."
+  ]
+}

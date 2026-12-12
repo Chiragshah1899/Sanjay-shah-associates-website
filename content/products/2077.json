@@ -1,0 +1,21 @@
+{
+  "order": 500,
+  "code": "2077",
+  "name": "Polyamide 6.6 knitted fabric",
+  "family": "fabrics",
+  "fibre": "Polyamide 6.6",
+  "form": "Knitted",
+  "state": "RFD",
+  "uses": [
+    "Dyeing",
+    "Shade card"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Only in the Product Guide."
+  ]
+}

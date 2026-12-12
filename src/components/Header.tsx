@@ -25,7 +25,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="ml-6 hidden flex-1 lg:block">
+        <nav aria-label="Main" className="ms-6 hidden flex-1 lg:block">
           <ul className="flex flex-wrap items-center gap-x-5 text-[14px]">
             {NAV.slice(0, 6).map((n) => {
               const active = pathname === n.href || pathname.startsWith(n.href + "/");
@@ -44,7 +44,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <div className="ms-auto flex items-center gap-2 sm:gap-3">
           <div className="hidden sm:block">
             <LightSwitch />
           </div>

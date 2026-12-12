@@ -1,0 +1,16 @@
+{
+  "order": 1580,
+  "code": "TFI-70",
+  "name": "Mango juice, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#E3A42A",
+  "confirm": [
+    "Base fabric for TFI-70 not stated in the list."
+  ]
+}

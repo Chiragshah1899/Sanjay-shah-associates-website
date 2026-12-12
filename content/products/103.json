@@ -1,0 +1,18 @@
+{
+  "order": 30,
+  "code": "103",
+  "name": "Cotton unmercerized fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Exporters",
+    "Substitute for knitted fabric"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

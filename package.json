@@ -3,24 +3,38 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "tsx scripts/build-data.ts",
     "dev": "next dev",
+    "prebuild": "tsx scripts/build-data.ts",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "confirm": "tsx scripts/confirm-list.ts"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@keystatic/core": "^0.6.10",
+    "@keystatic/next": "^5.0.5",
+    "@neondatabase/serverless": "^1.2.2",
     "next": "16.5.1",
+    "nodemailer": "^10.6.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/smtp-server": "^3.5.13",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "smtp-server": "^3.21.11",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

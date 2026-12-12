@@ -1,0 +1,20 @@
+{
+  "order": 780,
+  "code": null,
+  "name": "Crocking (rubbing) cloth and squares",
+  "family": "standards",
+  "form": "Squares",
+  "uses": [
+    "Colour fastness to rubbing"
+  ],
+  "standards": [
+    "ISO 105-X12",
+    "AATCC 8",
+    "AATCC 116"
+  ],
+  "tint": "#F3F1EB",
+  "confirm": [
+    "Square sizes and pack sizes.",
+    "Supplied or manufactured in-house?"
+  ]
+}

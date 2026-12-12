@@ -1,0 +1,16 @@
+{
+  "order": 1450,
+  "code": "TFI-57",
+  "name": "Tea, for bleach (medium/high temperature)",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#8A4F22",
+  "confirm": [
+    "Base fabric for TFI-57 not stated in the list."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "order": 320,
+  "code": "1133",
+  "name": "Cotton greige sized fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Woven",
+  "state": "Greige",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#E3DAC6",
+  "confirm": [
+    "1131 and 1133 have the same name. What is the difference?"
+  ]
+}

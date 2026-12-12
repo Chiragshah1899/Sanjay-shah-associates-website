@@ -1,7 +1,10 @@
 // Regenerates docs/CONFIRM_WITH_OWNER.md from the product data plus site-wide items.
 // Run: npx tsx scripts/confirm-list.ts
 import { writeFileSync } from "node:fs";
-import { products, displayCode } from "../src/data";
+import { readdirSync, readFileSync } from "node:fs";
+type P = { code: string | null; name: string; inHouse?: boolean; order: number; confirm?: string[] };
+const products: P[] = readdirSync("content/products").map((f) => JSON.parse(readFileSync(`content/products/${f}`, "utf8")) as P).sort((a, b) => a.order - b.order);
+const displayCode = (p: P) => p.code ?? (p.inHouse ? "In-house" : "—");
 
 const general = [
   "Address: brief and PDF say '100 Shed Area'; the current website says '100, Degam Rd, 40 Shed Area'. Which is right?",
@@ -10,7 +13,8 @@ const general = [
   "Find by Standard: every standard-to-product mapping must be checked by the technical head before the [CONFIRM WITH OWNER] marks come off.",
   "Stain type grouping (starch, fat, sebum, protein, bleachable, particulate, cosmetic, dye, mixed food) is a first draft by the web team.",
   "Swatch colours on the Stain Library are illustrative. Photographs of every stain would be better; which can you supply?",
-  "Old-site photos: is 'lab.JPG' (woman at an embroidery machine) and 'machine.JPG' from your own premises? Not used until confirmed.",
+  "Photos: are 'lab.JPG' (glassware on a heating mantle), 'machine.JPG' (reeling yarn into skeins) and 'yarn.JPG' (white cones) taken at your premises? Used on the Quality and About pages until you say otherwise.",
+  "Photos: 'intro2.jpg' (woman at an embroidery machine), 'industry-parallax.jpg' and 'products-banner.jpg' look like stock photos and are not used.",
   "Old-site photo 'wine.JPG' shows a beige swatch and 'redsoil.JPG' a yellow one. Do they show those stains? Not used until confirmed.",
   "New brochure: the old Product Guide PDF prints a Gmail address and the stain list uses brand names, so neither is published. We will generate clean PDFs from the site data; please approve.",
   "Phone numbers: the brief lists +91 70169 27135 (phone) and +91 97143 35596 (WhatsApp). The old PDF also lists +91 94277 06456. Should that one be published?",

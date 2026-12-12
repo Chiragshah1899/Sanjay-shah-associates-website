@@ -1,0 +1,16 @@
+{
+  "order": 1240,
+  "code": "TFI-36",
+  "name": "Cocoa",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#6E4A33",
+  "confirm": [
+    "Base fabric for TFI-36 not stated in the list."
+  ]
+}

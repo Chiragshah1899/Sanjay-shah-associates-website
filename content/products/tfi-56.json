@@ -1,0 +1,16 @@
+{
+  "order": 1440,
+  "code": "TFI-56",
+  "name": "Mustard",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#D9B21E",
+  "confirm": [
+    "Base fabric for TFI-56 not stated in the list."
+  ]
+}

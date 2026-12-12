@@ -1,0 +1,17 @@
+{
+  "order": 640,
+  "code": "3055",
+  "name": "Polyester / cotton 50:50 fabric",
+  "family": "fabrics",
+  "fibre": "Polyester / cotton",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

@@ -40,3 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 review/
+
+# generated from content/products
+src/data/products.generated.json
+# local database + email outbox
+.data/

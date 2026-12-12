@@ -1,0 +1,16 @@
+{
+  "order": 1420,
+  "code": "TFI-54",
+  "name": "Cola drink, aged",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "tint": "#7A4A26",
+  "confirm": [
+    "Base fabric for TFI-54 not stated in the list."
+  ]
+}

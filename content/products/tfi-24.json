@@ -1,0 +1,16 @@
+{
+  "order": 1120,
+  "code": "TFI-24",
+  "name": "Collar stain",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "sebum",
+  "tint": "#A89070",
+  "confirm": [
+    "Base fabric for TFI-24 not stated in the list."
+  ]
+}

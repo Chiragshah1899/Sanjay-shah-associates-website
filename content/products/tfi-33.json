@@ -1,0 +1,15 @@
+{
+  "order": 1210,
+  "code": "TFI-33",
+  "name": "Scrubbed grass",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "baseFabric": "Polycotton",
+  "tint": "#62803A",
+  "sourceName": "Scrubbed grass on polycotton"
+}

@@ -1,0 +1,16 @@
+{
+  "order": 1680,
+  "code": "TFI-80",
+  "name": "Lipstick, light pink",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "cosmetic",
+  "tint": "#D47C98",
+  "confirm": [
+    "Base fabric for TFI-80 not stated in the list."
+  ]
+}

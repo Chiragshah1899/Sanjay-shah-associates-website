@@ -1,0 +1,20 @@
+{
+  "order": 750,
+  "code": "401",
+  "name": "Polypropylene fabric",
+  "family": "fabrics",
+  "fibre": "Polypropylene",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Undyeable reference"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Guide: 401. List: 412."
+  ]
+}

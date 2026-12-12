@@ -1,0 +1,18 @@
+{
+  "order": 600,
+  "code": "304",
+  "name": "Polyester crepe fabric",
+  "family": "fabrics",
+  "fibre": "Polyester",
+  "form": "Woven",
+  "state": "RFD",
+  "uses": [
+    "Dyeing",
+    "Shade card"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC"
+}

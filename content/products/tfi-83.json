@@ -1,0 +1,18 @@
+{
+  "order": 1710,
+  "code": "TFI-83",
+  "name": "Black tea, without milk (Indian blend A)",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "bleachable",
+  "asian": true,
+  "tint": "#7E4320",
+  "confirm": [
+    "Generic names for TFI-83 / TFI-84 (two Indian tea brands).",
+    "Base fabric for TFI-83 not stated in the list."
+  ]
+}

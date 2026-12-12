@@ -1,0 +1,21 @@
+{
+  "order": 540,
+  "code": "2060",
+  "name": "Nylon narrow tape",
+  "family": "fabrics",
+  "fibre": "Nylon 6",
+  "form": "Tape",
+  "state": "RFD",
+  "uses": [
+    "Shade card",
+    "Presentation"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#F4F2EC",
+  "confirm": [
+    "Only in the List. Still offered?"
+  ]
+}

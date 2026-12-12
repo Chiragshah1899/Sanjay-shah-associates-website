@@ -1,0 +1,16 @@
+{
+  "order": 1340,
+  "code": "TFI-46",
+  "name": "Household dust",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "particulate",
+  "tint": "#8C8478",
+  "confirm": [
+    "Base fabric for TFI-46 not stated in the list."
+  ]
+}

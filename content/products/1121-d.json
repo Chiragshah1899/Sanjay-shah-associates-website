@@ -1,0 +1,20 @@
+{
+  "order": 280,
+  "code": "1121/D",
+  "name": "Cotton dyed thick towel fabric",
+  "family": "fabrics",
+  "fibre": "Cotton",
+  "form": "Towel",
+  "state": "Dyed",
+  "uses": [
+    "Auxiliaries"
+  ],
+  "formats": [
+    "Fabric",
+    "Ready-made pieces of 2, 2.5, 5 or 10 g"
+  ],
+  "tint": "#5B6B8A",
+  "confirm": [
+    "Guide prints '1121D'. Only in the Product Guide."
+  ]
+}

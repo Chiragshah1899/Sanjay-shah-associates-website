@@ -1,0 +1,16 @@
+{
+  "order": 1350,
+  "code": "TFI-47",
+  "name": "Mineral oil with carbon black",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "fat",
+  "tint": "#45423E",
+  "confirm": [
+    "Base fabric for TFI-47 not stated in the list."
+  ]
+}

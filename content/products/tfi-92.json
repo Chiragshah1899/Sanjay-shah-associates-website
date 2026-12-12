@@ -1,0 +1,16 @@
+{
+  "order": 1800,
+  "code": "TFI-92",
+  "name": "Milk chocolate",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#7A5238",
+  "confirm": [
+    "Base fabric for TFI-92 not stated in the list."
+  ]
+}

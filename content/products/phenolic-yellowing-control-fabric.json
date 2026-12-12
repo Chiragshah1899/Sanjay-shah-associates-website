@@ -1,0 +1,17 @@
+{
+  "order": 810,
+  "code": null,
+  "name": "Phenolic yellowing control fabric",
+  "family": "standards",
+  "form": "Woven",
+  "uses": [
+    "Phenolic yellowing test"
+  ],
+  "standards": [
+    "ISO 105-X18"
+  ],
+  "tint": "#EFE9D2",
+  "confirm": [
+    "Supplied or manufactured in-house?"
+  ]
+}

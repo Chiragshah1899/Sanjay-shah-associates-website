@@ -1,0 +1,18 @@
+{
+  "order": 1590,
+  "code": "TFI-71",
+  "name": "Curry",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "asian": true,
+  "tint": "#C98A1A",
+  "confirm": [
+    "How does TFI-71 'Curry' differ from TFI-22 'Indian Curry'?",
+    "Base fabric for TFI-71 not stated in the list."
+  ]
+}

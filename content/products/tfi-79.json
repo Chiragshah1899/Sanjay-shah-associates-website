@@ -1,0 +1,16 @@
+{
+  "order": 1670,
+  "code": "TFI-79",
+  "name": "Lipstick, dark pink",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "cosmetic",
+  "tint": "#B23866",
+  "confirm": [
+    "Base fabric for TFI-79 not stated in the list."
+  ]
+}

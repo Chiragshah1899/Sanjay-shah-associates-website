@@ -1,0 +1,15 @@
+{
+  "order": 1000,
+  "code": "TFI-12",
+  "name": "Cocoa oatmeal",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "baseFabric": "Knitted cotton",
+  "tint": "#8E6A4E",
+  "sourceName": "Cocoa Oatmeal on knitted cotton"
+}

@@ -1,0 +1,16 @@
+{
+  "order": 1760,
+  "code": "TFI-88",
+  "name": "Hair dye, dark black",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "dye",
+  "tint": "#1F1E22",
+  "confirm": [
+    "Base fabric for TFI-88 not stated in the list."
+  ]
+}

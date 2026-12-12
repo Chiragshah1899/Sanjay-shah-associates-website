@@ -1,0 +1,15 @@
+{
+  "order": 1140,
+  "code": "TFI-26",
+  "name": "Chocolate milk with carbon black",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "protein",
+  "baseFabric": "Polycotton",
+  "tint": "#6A5444",
+  "sourceName": "Chocolate milk with carbon black on P/Co"
+}

@@ -1,0 +1,16 @@
+{
+  "order": 1810,
+  "code": "TFI-93",
+  "name": "White chocolate",
+  "family": "stains",
+  "state": "Stained",
+  "form": "Swatch / sheet",
+  "uses": [
+    "Detergency testing"
+  ],
+  "stainType": "food",
+  "tint": "#E6D8B8",
+  "confirm": [
+    "Base fabric for TFI-93 not stated in the list."
+  ]
+}

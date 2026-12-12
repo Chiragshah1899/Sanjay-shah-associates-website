@@ -18,7 +18,7 @@ export function StoryStills({ from = 2 }: { from?: number }) {
             <div className={`md:col-span-5 ${flip ? "md:order-2 md:col-start-8" : ""}`}>
               <p className="tnum text-xs uppercase tracking-[0.16em] text-muted">
                 {String(s.n).padStart(2, "0")} / 08 · {s.title}
-                {s.illustration && <span className="ml-2 border border-line-strong px-1.5 py-0.5 normal-case tracking-normal">Illustration</span>}
+                {s.illustration && <span className="ms-2 border border-line-strong px-1.5 py-0.5 normal-case tracking-normal">Illustration</span>}
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.08] sm:text-4xl">{s.heading}</h2>
               <p className="mt-4 max-w-md text-lg text-muted">{s.body}</p>

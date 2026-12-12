@@ -23,7 +23,7 @@ export const SCENES: Scene[] = [
     title: "Thread",
     heading: "It starts with the yarn.",
     body: "Cotton, viscose, wool, silk, nylon 6, polyamide 6.6, polyester, acrylic and acetate. As yarn, skeins and pre-weighed hanks.",
-    link: { href: "/products?form=Yarn,Skein", label: "Yarns and skeins" },
+    link: { href: "/products?form=Yarn+and+skeins", label: "Yarns and skeins" },
   },
   {
     id: "weave",
@@ -46,7 +46,7 @@ export const SCENES: Scene[] = [
     n: 5,
     title: "Stain",
     heading: "Every stain behaves differently.",
-    body: "Oil spreads. Soil sits on the surface. Tea leaves a ring. We apply each one the same way, batch after batch.",
+    body: "Oil spreads. Soil sits on the surface. Tea leaves a ring. Each stain has a code, so you can order the same one again.",
     link: { href: "/stain-library", label: "Open the Stain Library" },
   },
   {
