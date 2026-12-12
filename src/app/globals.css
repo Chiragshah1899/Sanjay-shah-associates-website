@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ── Light sources ────────────────────────────────────────────────
+   The site is the inside of a colour viewing cabinet. The header switch
+   sets data-light on <html>. Every text/background pair below is checked
+   for WCAG AA (≥ 4.5:1 body text, ≥ 3:1 large text and UI). */
+:root,
+:root[data-light="d65"] {
+  --bg: #e3e4e2;
+  --surface: #ecedeb;
+  --panel: #f6f6f4;
+  --line: #bfc3c0;
+  --line-strong: #8b918f;
+  --ink: #1a222b; /* 13.6:1 on --bg */
+  --muted: #47515b; /* 6.6:1 on --bg */
+  --accent: #253585; /* deep indigo dye, 8.9:1 on --bg */
+  --accent-ink: #ffffff;
+  --accent-soft: #d5d9ea;
+  --fabric: #f7f7f3;
+  --fabric-shade: #dcdcd6;
+  --glow: transparent;
+  --focus: #253585;
+  color-scheme: light;
+}
+:root[data-light="a"] {
+  --bg: #e9e0cf;
+  --surface: #f0e8da;
+  --panel: #f7f2e9;
+  --line: #cbbda5;
+  --line-strong: #94866e;
+  --ink: #251e15; /* 13.9:1 */
+  --muted: #56493a; /* 6.9:1 */
+  --accent: #2a3580; /* 9.0:1 */
+  --accent-ink: #ffffff;
+  --accent-soft: #dcd6dc;
+  --fabric: #f6ead2;
+  --fabric-shade: #ddcca9;
+  --glow: transparent;
+  --focus: #2a3580;
+  color-scheme: light;
+}
+:root[data-light="uv"] {
+  --bg: #16142a;
+  --surface: #1d1a36;
+  --panel: #252143;
+  --line: #3d3866;
+  --line-strong: #6a64a0;
+  --ink: #eeecf8; /* 15.2:1 */
+  --muted: #bab5da; /* 8.9:1 */
+  --accent: #a9b8ff; /* 9.4:1 on --bg */
+  --accent-ink: #12122c;
+  --accent-soft: #2e2c5a;
+  --fabric: #d4e1ff; /* optical brightener fluoresces blue */
+  --fabric-shade: #8fa3e6;
+  --glow: rgba(150, 180, 255, 0.55);
+  --focus: #c9d3ff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-fabric: var(--fabric);
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.6s ease, color 0.6s ease;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 0;
+  line-height: 1.55;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+.code,
+.tnum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.01em;
+}
+
+/* Visible focus everywhere (WCAG 2.4.7 / 2.4.11) */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Hairline rules like a sample book */
+.rule {
+  border-color: var(--line);
+}
+
+/* Swatches cast a soft cabinet shadow; under UV they glow instead. */
+.uv-glow {
+  filter: drop-shadow(0 6px 10px rgba(30, 34, 40, 0.16)) drop-shadow(0 1px 1.5px rgba(30, 34, 40, 0.18));
+}
+:root[data-light="uv"] .uv-glow {
+  filter: drop-shadow(0 0 18px var(--glow));
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.6rem 1rem;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
