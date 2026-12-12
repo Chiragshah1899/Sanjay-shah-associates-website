@@ -32,7 +32,7 @@ export function Footer() {
         </div>
         <div>
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Contact</h2>
-          <ul className="mt-4 grid gap-2 text-sm">
+          <ul className="mt-4 grid gap-2 text-sm [overflow-wrap:anywhere]">
             <li>
               Phone <a className="tnum underline" href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>
             </li>

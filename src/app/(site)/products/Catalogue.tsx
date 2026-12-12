@@ -62,7 +62,7 @@ export function CatalogueView({ query, interactive = false }: { query: string; i
                 const on = sel[k]?.includes(v) ?? false;
                 return (
                   <li key={v}>
-                    <label className={`flex min-h-9 cursor-pointer items-center gap-2.5 text-sm ${n === 0 && !on ? "opacity-45" : ""}`}>
+                    <label className={`flex min-h-9 cursor-pointer items-center gap-2.5 text-sm ${n === 0 && !on ? "text-muted" : ""}`}>
                       <input type="checkbox" checked={on} onChange={() => toggle(k, v)} className="h-4 w-4 accent-[var(--accent)]" />
                       {k === "stain" && (
                         <span aria-hidden className="h-3 w-3" style={{ background: Object.values(STAIN_TYPE).find((s) => s.label === v)?.color }} />

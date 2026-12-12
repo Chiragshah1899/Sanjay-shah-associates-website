@@ -55,7 +55,7 @@ export default function Page() {
             <div key={n} className="bg-panel p-6">
               <dt className="font-display text-xl font-semibold">{n}</dt>
               <dd className="mt-1 text-muted">{r}</dd>
-              <dd className="mt-3"><a className="underline" href={`mailto:${e}`}>{e}</a></dd>
+              <dd className="mt-3"><a className="underline [overflow-wrap:anywhere]" href={`mailto:${e}`}>{e}</a></dd>
             </div>
           ))}
         </dl>
