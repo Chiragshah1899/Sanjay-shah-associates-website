@@ -17,13 +17,14 @@ The setting throughout is the inside of a colour viewing cabinet: neutral grey w
 
 ## Three versions, one text (as built)
 
-- **Desktop 3D.** The canvas is pinned in the right column beside the scrolling captions. It loads after first paint, when the browser is idle (`src/components/story/StoryStage.tsx`), so text and buttons appear first. Rendering stops when the stage is off screen and when the tab is hidden. All geometry and textures are generated in code: nothing is downloaded except the script, about 250 KB gzipped.
-- **Phone 3D (lighter, not shrunk).** The canvas is pinned across the top of the screen and the captions scroll beneath it. It uses lower pixel density (max 1.5×), no antialiasing, fewer yarns in the weave, fewer tube segments and fewer spray particles. The swatch has an idle sway instead of following the cursor. Vertical swipes over the canvas scroll the page.
-- **Stills.** Server-rendered captions with the eight SVG frames. Shown with reduced motion, without WebGL, with Data Saver, without JavaScript, if the 3D scene fails, and to anyone who presses "Show still images" (remembered on that device; "Show the 3D version of this story" switches back).
-- **Light switch.** D65 / A tint the scene. Under UV, white cloth and yarn glow blue (optical brightener) while stains, dye and the ceramic plate go dark.
-- **Honesty.** Scenes 6 and 8 carry an "Illustration" label in both the caption and the stage. The reflectance curves are illustrative shapes, not measurements. Scene 5 swatches link to the real product codes (TFI-57, red soil, TFI-22, TFI-60, TFI-29, TFI-55).
+- **Cinematic 3D (desktop).** A full-screen canvas is pinned behind the story and the captions scroll over it like title cards. It is one continuous world: the camera opens with a slow push-in on the swatch, then dives through the cloth into the yarn with a widening lens. It crane-arcs over the weave, across to the dye strip and stain tiles, down to the plate and on to the measuring ring. Dust drifts in the lamp's light beams over a faint measuring grid, with haze, a vignette and film grain. Subjects are framed to the right of the captions.
+- **Overlay.** Viewfinder corners, a timeline bar under the header, scene name and number, jump links to each scene (large screens), and the light source as a lab would label it: D65 · 6504 K, A · 2856 K, UV · 365 nm. While you are inside the story the header turns dark.
+- **Phone 3D.** The same film, framed with the subject in the upper half and captions at the bottom. Lower pixel density, no antialiasing, fewer particles, thinner haze. Vertical swipes scroll the page. On slow devices the pixel density drops to 1× automatically.
+- **Stills.** Server-rendered captions with the eight SVG frames, in the same dark setting. Shown with reduced motion, without WebGL, with Data Saver, without JavaScript, if the 3D scene fails, and to anyone who presses "Show still images" (remembered on that device).
+- **Light switch.** D65 / A tint the scene and the room. Under UV, white cloth and yarn glow blue while stains, dye and ceramic go dark.
+- **Honesty.** Scenes 6 and 8 carry an "Illustration" label in the caption and the overlay. The reflectance curves are illustrative shapes, not measurements. Scene 5 swatches link to real product codes.
 
-Code: `src/components/story/three/` (StoryCanvas, scenes, materials, tiles).
+Code: `src/components/story/three/` (StoryCanvas, cinema = camera path and atmosphere, scenes, materials, tiles).
 
 ## Direction summary
 

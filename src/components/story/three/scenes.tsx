@@ -58,7 +58,8 @@ export function SwatchScene({ S }: P) {
   useFrame(() => {
     const { p, t } = S;
     const g = root.current!;
-    const fade = 1 - win(p, 0.6, 0.95);
+    // The camera dives through the cloth; it clears just before the lens arrives.
+    const fade = 1 - win(p, 0.44, 0.6);
     setOpacity(g, fade);
     if (!g.visible) return;
     lightFabric(mat, S);
@@ -73,12 +74,6 @@ export function SwatchScene({ S }: P) {
     // Sway: cursor on desktop, idle on phones.
     const sx = S.tier === "phone" ? Math.sin(t * 0.7) * 0.6 : S.pointer.x;
     pivot.current!.rotation.set(-0.06 * S.pointer.y, 0.14 * sx, 0.035 * sx + Math.sin(t * 0.8) * 0.012);
-    // Into the stain edge.
-    const z = win(p, 0.3, 0.95);
-    const s = 1 + 5.5 * z * z;
-    g.scale.setScalar(s);
-    const edge = new THREE.Vector2(0.24, -0.06);
-    g.position.set(-edge.x * (s - 1), -edge.y * (s - 1), 0);
   });
 
   return (
@@ -462,14 +457,14 @@ export function MeasureScene({ S }: P) {
     m.uniforms.uAmt.value = 1;
     return m;
   }, [S.weave]);
-  const ringMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#3d55c9", transparent: true }), []);
-  const axisMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#8b918f", transparent: true }), []);
+  const ringMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#b3c0ff", transparent: true }), []);
+  const axisMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#56636f", transparent: true }), []);
   const [beforeGeo, afterGeo] = useMemo(
     () => [new THREE.TubeGeometry(curvePoints(before, W, H), 120, 0.011, 6, false), new THREE.TubeGeometry(curvePoints(after, W, H), 120, 0.013, 6, false)],
     [],
   );
-  const beforeMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#8b918f", transparent: true }), []);
-  const afterMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#253585", transparent: true }), []);
+  const beforeMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#8a96a2", transparent: true }), []);
+  const afterMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#b3c0ff", transparent: true }), []);
 
   useFrame(() => {
     const { p } = S;
@@ -479,8 +474,8 @@ export function MeasureScene({ S }: P) {
     if (!g.visible) return;
     lightFabric(swatchMat, S);
     const uv = S.light === "uv";
-    ringMat.color.set(uv ? "#c9d3ff" : "#3d55c9");
-    afterMat.color.set(uv ? "#a9b8ff" : "#253585");
+    ringMat.color.set(uv ? "#d4dbff" : "#c9d3ff");
+    afterMat.color.set(uv ? "#c9d3ff" : "#b3c0ff");
     // Ring of light passes down over the swatch.
     const pass = clamp01((p - 6.5) / 0.45);
     ring.current!.position.y = lerp(0.75, -0.75, pass);
@@ -511,11 +506,11 @@ export function MeasureScene({ S }: P) {
         </mesh>
         <mesh geometry={beforeGeo} material={beforeMat} />
         <mesh geometry={afterGeo} material={afterMat} />
-        <Label text="400" position={[-0.04, -0.07, 0]} />
-        <Label text="700 nm" position={[W - 0.2, -0.07, 0]} />
-        <Label text="reflectance" position={[-0.02, H + 0.08, 0]} />
-        <Label text="before" position={[W + 0.04, before(700) * H - 0.02, 0]} />
-        <Label text="after" position={[W + 0.04, after(700) * H + 0.04, 0]} color="#253585" />
+        <Label color="#a3adb8" text="400" position={[-0.04, -0.07, 0]} />
+        <Label color="#a3adb8" text="700 nm" position={[W - 0.2, -0.07, 0]} />
+        <Label color="#a3adb8" text="reflectance" position={[-0.02, H + 0.08, 0]} />
+        <Label color="#a3adb8" text="before" position={[W + 0.04, before(700) * H - 0.02, 0]} />
+        <Label text="after" position={[W + 0.04, after(700) * H + 0.04, 0]} color="#b3c0ff" />
       </group>
     </group>
   );

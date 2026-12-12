@@ -20,19 +20,11 @@ export const story = {
   },
 };
 
-/** Piecewise-linear progress between neighbouring block centres. */
-export function progressFor(section: HTMLElement, stage: HTMLElement | null) {
+/** Piecewise-linear progress between neighbouring caption-block centres, read at mid-screen. */
+export function progressFor(section: HTMLElement) {
   const blocks = Array.from(section.querySelectorAll<HTMLElement>("[data-scene-block]"));
   if (!blocks.length) return 0;
-  const vh = window.innerHeight;
-  let focus = vh * 0.5;
-  if (stage) {
-    const r = stage.getBoundingClientRect();
-    if (r.width > window.innerWidth * 0.7) {
-      const bottom = Math.max(r.bottom, 0);
-      focus = bottom + (vh - bottom) * 0.5;
-    }
-  }
+  const focus = window.innerHeight * 0.5;
   const c = blocks.map((b) => {
     const r = b.getBoundingClientRect();
     return r.top + r.height / 2;

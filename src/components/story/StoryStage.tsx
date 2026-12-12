@@ -5,6 +5,7 @@ import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, us
 import { progressFor, story } from "./progress";
 import { SCENES } from "./scenes";
 import { TILES } from "./three/tiles";
+import { useLight } from "@/lib/stores";
 
 /* three.js and the scenes load only on capable devices, after first paint. */
 const StoryCanvas = lazy(() => import("./three/StoryCanvas"));
@@ -148,7 +149,7 @@ export function StoryStage() {
     let raf = 0;
     const update = () => {
       raf = 0;
-      story.p = progressFor(s, stageRef.current);
+      story.p = progressFor(s);
       story.listeners.forEach((f) => f(story.p));
     };
     const on = () => {
@@ -164,6 +165,27 @@ export function StoryStage() {
     };
   }, [want]);
 
+  // Dark header while it overlaps the story (in every mode).
+  useEffect(() => {
+    const sec = sectionOf(stageRef.current);
+    if (!sec) return;
+    const root = document.documentElement;
+    const on = () => {
+      const r = sec.getBoundingClientRect();
+      const over = r.top <= 65 && r.bottom > 64;
+      if (over) root.dataset.overStory = "";
+      else delete root.dataset.overStory;
+    };
+    on();
+    addEventListener("scroll", on, { passive: true });
+    addEventListener("resize", on);
+    return () => {
+      removeEventListener("scroll", on);
+      removeEventListener("resize", on);
+      delete root.dataset.overStory;
+    };
+  }, []);
+
   // Stop rendering when the stage is off screen.
   useEffect(() => {
     const el = stageRef.current;
@@ -174,46 +196,100 @@ export function StoryStage() {
   }, [load]);
 
   return (
-    <div ref={stageRef} className="sticky top-16 z-10 -mx-4 h-[46svh] border-b border-line bg-surface sm:-mx-6 md:mx-0 md:h-[calc(100svh-4rem)] md:border-0 md:bg-transparent md:py-6">
-      <div className="relative h-full w-full overflow-hidden bg-surface md:border md:border-line">
-        {load && want && !failed && (
-          <Boundary
-            onError={() => {
-              setFailed(true);
-              setMode("stills");
-            }}
-          >
-            <Suspense fallback={null}>
-              <StoryCanvas onReady={onReady} active={active} tier={tier} />
-            </Suspense>
-          </Boundary>
-        )}
-        <StageOverlay onStills={() => writePref("stills")} />
+    <div ref={stageRef} className="relative h-full w-full overflow-hidden">
+      {load && want && !failed && (
+        <Boundary
+          onError={() => {
+            setFailed(true);
+            setMode("stills");
+          }}
+        >
+          <Suspense fallback={null}>
+            <StoryCanvas onReady={onReady} active={active} tier={tier} />
+          </Suspense>
+        </Boundary>
+      )}
+      <div aria-hidden className="story-scrim pointer-events-none absolute inset-0" />
+      <div aria-hidden className="pointer-events-none absolute -inset-[10%] overflow-hidden">
+        <div className="story-grain absolute inset-0" />
       </div>
+      <StageOverlay onStills={() => writePref("stills")} />
     </div>
   );
 }
 
+/* Light sources as a lab would label them. */
+const READOUT: Record<string, string> = { d65: "D65 · 6504 K daylight", a: "A · 2856 K tungsten", uv: "UV · 365 nm" };
+
 function StageOverlay({ onStills }: { onStills: () => void }) {
   const n = useProgressRound();
   const picked = usePicked();
+  const light = useLight();
+  const bar = useRef<HTMLDivElement>(null);
   const scene = SCENES[Math.min(Math.max(n, 0), 7)];
   const tile = n === 4 && picked >= 0 ? TILES[picked] : null;
+
+  // Timeline bar follows scroll without re-rendering.
+  useEffect(() => {
+    const on = (p: number) => {
+      if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, Math.max(0, p / 7))})`;
+    };
+    on(story.p);
+    story.listeners.add(on);
+    return () => void story.listeners.delete(on);
+  }, []);
+
+  const corner = "pointer-events-none absolute h-5 w-5 border-line-strong";
   return (
     <>
-      <p aria-hidden className="tnum pointer-events-none absolute start-3 top-3 text-xs uppercase tracking-[0.16em] text-muted">
-        {String(scene.n).padStart(2, "0")} / 08 · {scene.title}
-        {scene.illustration && <span className="ms-2 border border-line-strong bg-panel px-1.5 py-0.5 normal-case tracking-normal">Illustration</span>}
+      {/* Viewfinder */}
+      <span aria-hidden className={`${corner} start-4 top-20 border-s border-t md:start-6`} />
+      <span aria-hidden className={`${corner} end-4 top-20 border-e border-t md:end-6`} />
+      <span aria-hidden className={`${corner} bottom-4 start-4 border-b border-s md:bottom-6 md:start-6`} />
+      <span aria-hidden className={`${corner} bottom-4 end-4 border-b border-e md:bottom-6 md:end-6`} />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-16 h-px bg-line">
+        <div ref={bar} className="h-full origin-left bg-accent rtl:origin-right" style={{ transform: "scaleX(0)" }} />
+      </div>
+
+      <p aria-hidden className={`tnum pointer-events-none absolute start-7 top-[5.6rem] text-[11px] uppercase tracking-[0.2em] text-muted md:start-10 ${n === 0 ? "max-md:hidden" : ""}`}>
+        Scene {String(scene.n).padStart(2, "0")} / 08 — {scene.title}
+        {scene.illustration && <span className="ms-2 border border-line-strong px-1.5 py-0.5 normal-case tracking-normal">Illustration</span>}
       </p>
+
+      {/* Scene index: jump links */}
+      <nav aria-label="Story scenes" className="absolute end-6 top-1/2 hidden -translate-y-1/2 lg:block">
+        <ol className="grid gap-3">
+          {SCENES.map((s, i) => (
+            <li key={s.id}>
+              <a
+                href={i === 0 ? "#hero-h" : `#scene-${s.id}`}
+                aria-label={`Scene ${s.n}: ${s.title}`}
+                aria-current={i === n ? "step" : undefined}
+                className="group flex items-center justify-end gap-3"
+              >
+                <span className={`tnum text-[11px] uppercase tracking-[0.18em] transition-opacity ${i === n ? "text-ink opacity-100" : "text-muted opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>
+                  {s.title}
+                </span>
+                <span className={`block h-px transition-all ${i === n ? "w-8 bg-accent" : "w-4 bg-line-strong group-hover:w-6"}`} />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <p aria-hidden className="tnum pointer-events-none absolute bottom-7 start-10 hidden text-[11px] uppercase tracking-[0.2em] text-muted md:block">
+        Light {READOUT[light]}
+      </p>
+
       {n === 4 && (
-        <div className="absolute inset-x-3 bottom-3 flex justify-start">
+        <div className="absolute inset-x-0 top-[7.5rem] flex justify-center md:top-auto md:bottom-8">
           {tile ? (
-            <Link href={`/products/${tile.slug}`} className="border border-line-strong bg-panel px-3 py-2 text-sm shadow-sm hover:underline">
+            <Link href={`/products/${tile.slug}`} className="border border-line-strong bg-panel px-3 py-2 text-sm hover:underline">
               <span className="code me-2">{tile.code}</span>
               {tile.name} →
             </Link>
           ) : (
-            <p aria-hidden className="bg-panel/90 px-2 py-1 text-xs text-muted">
+            <p aria-hidden className="bg-panel/80 px-2 py-1 text-xs text-muted">
               Tap a swatch for its name and code
             </p>
           )}
@@ -222,9 +298,12 @@ function StageOverlay({ onStills }: { onStills: () => void }) {
       <button
         type="button"
         onClick={onStills}
-        className="absolute end-2 top-2 min-h-9 border border-line bg-panel/90 px-2.5 text-xs font-semibold hover:bg-panel"
+        className="absolute end-7 top-[5.1rem] min-h-9 border border-line-strong bg-panel/80 px-2.5 text-xs font-semibold hover:bg-panel md:end-10"
       >
-        Show still images
+        <span className="md:hidden" aria-hidden>
+          Stills
+        </span>
+        <span className="sr-only md:not-sr-only">Show still images</span>
       </button>
     </>
   );
