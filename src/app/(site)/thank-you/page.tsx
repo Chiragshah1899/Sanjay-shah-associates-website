@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = { title: "Message received", robots: { index: false } };
 
@@ -18,6 +19,7 @@ export default function Page(props: PageProps<"/thank-you">) {
       </Suspense>
       <p className="mt-3 text-muted">We will reply to you by email.</p>
       <p className="mt-6"><Link href="/products" className="underline">Back to products</Link></p>
+      <PageStory story="thanks" className="mt-8 h-64" />
     </div>
   );
 }

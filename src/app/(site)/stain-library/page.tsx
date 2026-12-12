@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { allStains, inHouseStains } from "@/data";
 import { pinkedClip } from "@/lib/pinked";
 import { StainWallInteractive, StainWallView } from "./StainWall";
+import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
   title: "Stain Library: 105 coded test stains",
@@ -41,6 +42,7 @@ export default function StainLibraryPage() {
           </p>
         </div>
         <div className="flex flex-col justify-end gap-3 md:col-span-5 md:items-end">
+          <PageStory story="wall" className="h-56 w-full md:h-[280px]" />
           <Link href="/custom-stain-monitor" className="inline-flex min-h-12 items-center bg-accent px-6 font-semibold text-accent-ink">
             Build a custom stain monitor
           </Link>

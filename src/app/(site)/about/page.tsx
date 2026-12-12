@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
   title: "About: a family business in Vapi since 1982",
@@ -26,6 +27,7 @@ export default function Page() {
             Sanjay Shah &amp; Associates is a family business in GIDC Vapi, Gujarat. We have supplied fabrics to testing laboratories since 1982.
             Test Fab India is our brand for stained materials.
           </p>
+          <PageStory story="timeline" className="mt-8 h-56 md:h-64" />
         </div>
         <figure className="md:col-span-5">
           <div className="relative aspect-[4/3] overflow-hidden border border-line">

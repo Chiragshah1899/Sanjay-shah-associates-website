@@ -8,7 +8,7 @@ const eslintConfig = defineConfig([
   {
     // three.js objects are created once and changed every frame inside
     // useFrame; that is the intended React Three Fiber pattern.
-    files: ["src/components/story/three/**"],
+    files: ["src/components/story/three/**", "src/components/pagestory/**"],
     rules: { "react-hooks/immutability": "off" },
   },
   // Override default ignores of eslint-config-next.

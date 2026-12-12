@@ -17,24 +17,24 @@ import { TILES } from "./tiles";
 type P = { S: Shared };
 
 /** Update the light-dependent uniforms of a fabric shader. */
-function lightFabric(m: THREE.ShaderMaterial, S: Shared) {
+export function lightFabric(m: THREE.ShaderMaterial, S: Shared) {
   const L = LIGHT[S.light];
   m.uniforms.uUV.value = S.light === "uv" ? 1 : 0;
   (m.uniforms.uLight.value as THREE.Color).setRGB(...L.tint);
   m.uniforms.uTime.value = S.t;
 }
 /** White textile: tinted by the light source; under UV the optical brightener glows blue. */
-function lightYarn(m: THREE.MeshMatcapMaterial, S: Shared, shade = 1) {
+export function lightYarn(m: THREE.MeshMatcapMaterial, S: Shared, shade = 1) {
   const [r, g, b] = LIGHT[S.light].textile;
   m.color.setRGB(r * shade, g * shade, b * shade);
 }
 /** Anything that does not fluoresce (metal, ceramic). */
-function lightSolid(m: THREE.MeshMatcapMaterial, S: Shared, base: [number, number, number] = [1, 1, 1]) {
+export function lightSolid(m: THREE.MeshMatcapMaterial, S: Shared, base: [number, number, number] = [1, 1, 1]) {
   const [r, g, b] = LIGHT[S.light].tint;
   m.color.setRGB(r * base[0], g * base[1], b * base[2]);
 }
 
-function yarnMaterial(S: Shared) {
+export function yarnMaterial(S: Shared) {
   return new THREE.MeshMatcapMaterial({ matcap: S.matte, side: THREE.DoubleSide });
 }
 
@@ -95,7 +95,7 @@ export function SwatchScene({ S }: P) {
 }
 
 /* ── 02 Thread ────────────────────────────────────────────────────────── */
-function plyYarnGeometries(length: number, segs: number, radial: number) {
+export function plyYarnGeometries(length: number, segs: number, radial: number) {
   const plies: THREE.TubeGeometry[] = [];
   const turns = length * 2.2;
   for (let k = 0; k < 3; k++) {
@@ -221,8 +221,8 @@ export function WeaveScene({ S }: P) {
 }
 
 /* ── 04 Dye · 05 Stain · 06 Wash: six tiles ───────────────────────────── */
-const waterVert = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const waterFrag = /* glsl */ `
+export const waterVert = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+export const waterFrag = /* glsl */ `
   uniform float uTime; uniform float uOpacity; uniform float uUV; varying vec2 vUv;
   void main(){
     float ripple = 0.5 + 0.5 * sin(vUv.y * 40.0 + uTime * 3.0 + sin(vUv.x * 9.0) * 2.0);
@@ -258,6 +258,22 @@ export function TilesScene({ S }: P) {
     () => new THREE.ShaderMaterial({ vertexShader: waterVert, fragmentShader: waterFrag, transparent: true, depthWrite: false, uniforms: { uTime: { value: 0 }, uOpacity: { value: 1 }, uUV: { value: 0 } } }),
     [],
   );
+  // A splash ring as each stain lands, and foam riding the wash.
+  const rings = useRef<(THREE.Mesh | null)[]>([]);
+  const ringMats = useMemo(() => TILES.map((d) => new THREE.MeshBasicMaterial({ color: d.stain, transparent: true, depthWrite: false })), []);
+  const foam = useMemo(() => {
+    const n = 140;
+    const h = (x: number) => {
+      const v = Math.sin(x * 127.1) * 43758.5453;
+      return v - Math.floor(v);
+    };
+    const seed = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) seed.set([h(i + 0.1), h(i + 7.7), h(i + 3.3)], i * 3);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    const mat = new THREE.PointsMaterial({ color: "#ffffff", size: 0.035, transparent: true, depthWrite: false, opacity: 0 });
+    return { n, seed, geo, mat };
+  }, []);
   const BW = 0.95;
   const BH = 0.31;
   const G = 0.62;
@@ -294,6 +310,15 @@ export function TilesScene({ S }: P) {
       m.uniforms.uDye.value = dye;
       m.uniforms.uBandY.value.set((5 - k) / 6, (6 - k) / 6);
       m.uniforms.uAmt.value = win(p, 3.45 + k * 0.04, 3.88 + k * 0.04);
+      const ring = rings.current[k];
+      if (ring) {
+        const a = clamp01((p - 3.45 - k * 0.04) / 0.3);
+        ring.visible = a > 0 && a < 1;
+        ring.position.set(gx, gy, 0.03);
+        ring.scale.setScalar(0.06 + smooth(a) * 0.42);
+        ringMats[k].color.set(S.light === "uv" ? "#b9b2ff" : d.stain);
+        ringMats[k].opacity = (1 - a) * 0.75 * enter;
+      }
       m.uniforms.uWash.value = clamp01((sheetX - gx + 0.35) / 0.7);
     });
     const w = water.current!;
@@ -303,6 +328,16 @@ export function TilesScene({ S }: P) {
     const wv = p > 4.3 && p < 5.1 ? 1 : 0;
     waterMat.uniforms.uOpacity.value = wv * enter * (1 - exit);
     w.visible = wv > 0;
+    const pos = foam.geo.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < foam.n; i++) {
+      const [a, b, c] = [foam.seed[i * 3], foam.seed[i * 3 + 1], foam.seed[i * 3 + 2]];
+      const x = sheetX + (a - 0.5) * 0.7 * (0.6 + 0.4 * Math.sin(S.t * 1.3 + c * 9));
+      const y = ((b + S.t * 0.08 * (0.5 + c)) % 1) * 1.75 - 0.875;
+      pos.setXYZ(i, x, y, 0.16 + c * 0.06);
+    }
+    pos.needsUpdate = true;
+    foam.mat.opacity = wv * enter * (1 - exit) * 0.85;
+    foam.mat.color.set(S.light === "uv" ? "#d9d4ff" : "#ffffff");
   });
 
   const pick = (k: number) => (e: ThreeEvent<MouseEvent>) => {
@@ -327,13 +362,19 @@ export function TilesScene({ S }: P) {
       <mesh ref={water} material={waterMat}>
         <planeGeometry args={[0.9, 1.75]} />
       </mesh>
+      <points geometry={foam.geo} material={foam.mat} />
+      {TILES.map((d, k) => (
+        <mesh key={d.band} ref={(el) => void (rings.current[k] = el)} material={ringMats[k]} visible={false}>
+          <ringGeometry args={[0.9, 1, 48]} />
+        </mesh>
+      ))}
     </group>
   );
 }
 
 /* ── 07 Plate ─────────────────────────────────────────────────────────── */
 const soilVert = waterVert;
-const soilFrag = /* glsl */ `
+export const soilFrag = /* glsl */ `
   uniform sampler2D uMap; uniform float uClean; uniform float uOpacity; uniform float uUV; uniform vec3 uLight; varying vec2 vUv;
   void main(){
     vec4 c = texture2D(uMap, vUv);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getProduct, productTitle } from "@/data";
+import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
   title: "Find test materials by standard: ISO 105, AATCC, IS 5785, dishwashing",
@@ -70,18 +71,23 @@ const GROUPS: { id: string; title: string; intro: string; rows: Row[] }[] = [
 export default function Page() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6 lg:px-10">
-      <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl">Find by standard</h1>
-      <p className="mt-4 max-w-3xl text-lg text-muted">
-        Which of our materials are used with which test methods. This table shows use only. It is not a claim of certification, accreditation or
-        equivalence to any other supplier&apos;s material. Every row is being checked by our technical head.
-      </p>
-      <nav aria-label="Sections" className="mt-6">
-        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {GROUPS.map((g) => (
-            <li key={g.id}><a href={`#${g.id}`} className="underline underline-offset-4">{g.title}</a></li>
-          ))}
-        </ul>
-      </nav>
+      <div className="grid gap-6 md:grid-cols-12">
+        <div className="md:col-span-7">
+          <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl">Find by standard</h1>
+          <p className="mt-4 max-w-3xl text-lg text-muted">
+            Which of our materials are used with which test methods. This table shows use only. It is not a claim of certification, accreditation or
+            equivalence to any other supplier&apos;s material. Every row is being checked by our technical head.
+          </p>
+          <nav aria-label="Sections" className="mt-6">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {GROUPS.map((g) => (
+                <li key={g.id}><a href={`#${g.id}`} className="underline underline-offset-4">{g.title}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <PageStory story="greyscale" className="h-64 md:h-[360px] md:col-span-5" />
+      </div>
       {GROUPS.map((g) => (
         <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="mt-14 scroll-mt-24">
           <h2 id={`${g.id}-h`} className="border-b-2 border-ink pb-2 font-display text-2xl font-semibold">{g.title}</h2>

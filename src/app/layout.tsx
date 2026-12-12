@@ -23,6 +23,8 @@ export const viewport: Viewport = { themeColor: "#e3e4e2" };
 
 // Runs before paint so the chosen light source never flashes.
 const lightBoot = `try{var l=JSON.parse(localStorage.getItem('ssa-light'));if(l==='a'||l==='uv'||l==='d65')document.documentElement.dataset.light=l}catch(e){}`;
+// Same test as useCapable: page 3D slots take space only when 3D will run.
+const storyBoot = `try{var c=document.createElement('canvas'),n=navigator.connection;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(n&&n.saveData)&&localStorage.getItem('ssa-story')!=='stills'&&(c.getContext('webgl2')||c.getContext('webgl')))document.documentElement.dataset.threeD='on'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -30,11 +32,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang={DEFAULT_LOCALE}
       dir={dirOf(DEFAULT_LOCALE)}
       data-light="d65"
+      data-three-d="off"
       suppressHydrationWarning
       className={`${archivo.variable} ${plex.variable} ${plexMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: lightBoot }} />
+        <script dangerouslySetInnerHTML={{ __html: lightBoot + storyBoot }} />
       </head>
       <body className="min-h-dvh antialiased">{children}</body>
     </html>

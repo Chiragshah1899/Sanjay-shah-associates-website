@@ -2,6 +2,8 @@ import Link from "next/link";
 import { AddToEnquiry } from "@/components/EnquiryButtons";
 import { Swatch } from "@/components/Swatch";
 import { displayCode, productTitle, type Product } from "@/data";
+import { PageStory } from "@/components/pagestory/PageStory";
+import type { StoryId } from "@/components/pagestory/registry";
 
 /** Specification-row list, used on family pages. */
 export function FamilyList({ title, items, note }: { title: string; items: Product[]; note?: string }) {
@@ -27,7 +29,7 @@ export function FamilyList({ title, items, note }: { title: string; items: Produ
   );
 }
 
-export function FamilyHeader({ kicker, title, intro, children }: { kicker: string; title: string; intro: React.ReactNode; children?: React.ReactNode }) {
+export function FamilyHeader({ kicker, title, intro, story, children }: { kicker: string; title: string; intro: React.ReactNode; story?: StoryId; children?: React.ReactNode }) {
   return (
     <header className="grid gap-8 md:grid-cols-12">
       <div className="md:col-span-7">
@@ -37,8 +39,9 @@ export function FamilyHeader({ kicker, title, intro, children }: { kicker: strin
         <p className="mt-6 text-xs uppercase tracking-[0.16em] text-muted">{kicker}</p>
         <h1 className="mt-2 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl">{title}</h1>
         <div className="mt-5 max-w-2xl text-lg text-muted">{intro}</div>
+        {story && children && <PageStory story={story} className="mt-8 h-56 md:h-64" />}
       </div>
-      <div className="md:col-span-5">{children}</div>
+      <div className="md:col-span-5">{children ?? (story && <PageStory story={story} className="h-64 md:h-[360px]" />)}</div>
     </header>
   );
 }

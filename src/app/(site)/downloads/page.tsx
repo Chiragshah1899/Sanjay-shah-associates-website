@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
   title: "Downloads: product guide and stain list",
@@ -16,8 +17,13 @@ const FILES = [
 export default function Page() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6 lg:px-10">
-      <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">Downloads</h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted">Free to download. No email needed. Generated from the same data as this website, so they match.</p>
+      <div className="grid gap-6 md:grid-cols-12">
+        <div className="md:col-span-7">
+          <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">Downloads</h1>
+          <p className="mt-4 max-w-2xl text-lg text-muted">Free to download. No email needed. Generated from the same data as this website, so they match.</p>
+        </div>
+        <PageStory story="book" className="h-64 md:h-[360px] md:col-span-5" />
+      </div>
       <ul className="mt-10 border-t-2 border-ink">
         {FILES.map((f) => (
           <li key={f.href} className="grid items-center gap-3 border-b border-line py-5 md:grid-cols-12">

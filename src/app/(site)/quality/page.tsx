@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import certificates from "../../../../content/certificates.json";
+import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
   title: "Quality: how batches are made, checked and traced",
@@ -27,6 +28,7 @@ export default function Page() {
           <p className="mt-4 max-w-2xl text-lg text-muted">
             A test material is only useful if the next batch behaves like the last one. This is how we make, check and trace ours.
           </p>
+          <PageStory story="lab" className="mt-8 h-56 md:h-64" />
         </div>
         <figure className="md:col-span-5">
           <div className="relative aspect-[4/3] overflow-hidden border border-line">

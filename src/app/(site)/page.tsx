@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Scene7 } from "@/components/story/SceneArt";
+import { SceneStill } from "@/components/story/SceneStill";
 import { Story } from "@/components/story/Story";
 import { Swatch } from "@/components/Swatch";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
@@ -65,9 +65,8 @@ export default function Home() {
                   {FAMILY_COPY[f].photo ? (
                     <Image src={FAMILY_COPY[f].photo} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                   ) : (
-                    <div className="absolute inset-0 bg-surface">
-                      <Scene7 />
-                      <span className="absolute end-2 bottom-2 bg-panel px-1.5 text-[11px] text-muted">Illustration</span>
+                    <div className="absolute inset-0">
+                      <SceneStill n={7} className="transition-transform duration-500 group-hover:scale-[1.03]" />
                     </div>
                   )}
                 </div>

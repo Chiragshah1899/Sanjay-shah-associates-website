@@ -61,8 +61,10 @@ export function CameraRig({ S }: { S: Shared }) {
   const a = useMemo(() => ({ pos: V(0, 0, 0), target: V(0, 0, 0), fov: 32 }), []);
   const b = useMemo(() => ({ pos: V(0, 0, 0), target: V(0, 0, 0), fov: 32 }), []);
   const look = useMemo(() => V(0, 0, 0), []);
+  // The camera chases its mark with a little weight, and banks into turns.
+  const rig = useMemo(() => ({ pos: V(0, 0, 0), look: V(0, 0, 0), fov: 32, vx: 0, init: false }), []);
 
-  useFrame(() => {
+  useFrame((_, dt) => {
     const aspect = size.width / size.height;
     const wide = size.width >= 768 && aspect > 0.9;
     const p = Math.min(Math.max(S.p, 0), 7);
@@ -89,8 +91,24 @@ export function CameraRig({ S }: { S: Shared }) {
     // Breathing camera and a touch of cursor parallax.
     camera.position.x += Math.sin(S.t * 0.31) * 0.05 + S.pointer.x * 0.12;
     camera.position.y += Math.cos(S.t * 0.23) * 0.04 - S.pointer.y * 0.08;
-    camera.up.set(Math.sin(Math.PI * t) * (i % 2 ? 0.05 : -0.05), 1, 0).normalize();
-    camera.lookAt(look);
+    const d = Math.min(dt, 0.05);
+    if (!rig.init) {
+      rig.pos.copy(camera.position);
+      rig.look.copy(look);
+      rig.fov = camera.fov;
+      rig.init = true;
+    }
+    const k = 1 - Math.exp(-d * 5.5);
+    const prevX = rig.pos.x;
+    rig.pos.lerp(camera.position, k);
+    rig.look.lerp(look, 1 - Math.exp(-d * 7));
+    rig.fov += (camera.fov - rig.fov) * k;
+    rig.vx += ((d > 0 ? (rig.pos.x - prevX) / d : 0) - rig.vx) * (1 - Math.exp(-d * 4));
+    camera.position.copy(rig.pos);
+    camera.fov = rig.fov;
+    const bank = THREE.MathUtils.clamp(-rig.vx * 0.025, -0.06, 0.06);
+    camera.up.set(Math.sin(Math.PI * t) * (i % 2 ? 0.05 : -0.05) + bank, 1, 0).normalize();
+    camera.lookAt(rig.look);
     camera.near = 0.03;
     camera.far = 60;
     camera.updateProjectionMatrix();

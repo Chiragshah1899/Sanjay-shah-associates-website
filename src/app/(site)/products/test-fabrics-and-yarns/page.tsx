@@ -29,6 +29,7 @@ export default function Page() {
       <FamilyHeader
         kicker="Sanjay Shah & Associates"
         title="Test fabrics and yarns"
+        story="yarn"
         intro={
           <>
             <p>

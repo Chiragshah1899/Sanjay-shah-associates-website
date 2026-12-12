@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EnquiryWorkspace } from "./EnquiryList";
+import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
   title: "Your enquiry",
@@ -11,8 +12,13 @@ export const metadata: Metadata = {
 export default function EnquiryPage() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6 lg:px-10">
-      <h1 className="font-display text-5xl font-bold tracking-tight">Your enquiry</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted">Add quantities if you know them, then send everything as one request. We reply by email.</p>
+      <div className="grid gap-6 md:grid-cols-12">
+        <div className="md:col-span-7">
+          <h1 className="font-display text-5xl font-bold tracking-tight">Your enquiry</h1>
+          <p className="mt-3 max-w-2xl text-lg text-muted">Add quantities if you know them, then send everything as one request. We reply by email.</p>
+        </div>
+        <PageStory story="ambient" className="h-48 md:h-[240px] md:col-span-5" />
+      </div>
       <div className="mt-10">
         <Suspense fallback={<p>Loading your list…</p>}>
           <EnquiryWorkspace />

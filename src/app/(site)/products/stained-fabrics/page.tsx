@@ -18,6 +18,7 @@ export default function Page() {
       <FamilyHeader
         kicker="Test Fab India"
         title="Stained fabrics"
+        story="stains"
         intro={
           <>
             <p>

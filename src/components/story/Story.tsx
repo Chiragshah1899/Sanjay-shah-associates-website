@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SCENES, CHOICES } from "./scenes";
-import { SCENE_ART } from "./SceneArt";
+import { SceneStill } from "./SceneStill";
 import { StoryStage, StoryModeButton } from "./StoryStage";
 
 /**
@@ -11,7 +11,6 @@ import { StoryStage, StoryModeButton } from "./StoryStage";
  * cards over a full-screen canvas pinned behind them.
  */
 export function Story() {
-  const Scene1 = SCENE_ART[0];
   return (
     <section
       data-story
@@ -73,10 +72,8 @@ export function Story() {
             </div>
             <div className="story-inline md:col-span-5 md:col-start-8 md:pt-6">
               <div className="relative mx-auto aspect-[4/3] max-w-xl md:aspect-[4/5]">
-                <div className="absolute inset-0 overflow-hidden border border-line bg-surface">
-                  <div className="absolute inset-0 scale-[1.25] md:scale-[1.45]">
-                    <Scene1 />
-                  </div>
+                <div className="absolute inset-0 overflow-hidden border border-line">
+                  <SceneStill n={1} />
                 </div>
                 <p className="absolute -bottom-7 start-0 text-xs text-muted">
                   <span className="code">TFI-22</span> Indian curry on cotton
@@ -87,7 +84,6 @@ export function Story() {
 
           {/* ── 02–08 ─────────────────────────────────────────────── */}
           {SCENES.slice(1).map((s) => {
-            const Art = SCENE_ART[s.n - 1];
             const flip = s.n % 2 === 0;
             return (
               <div
@@ -124,8 +120,8 @@ export function Story() {
                   <div
                     className={`story-inline md:col-span-7 ${flip ? "md:order-1 md:col-start-1" : ""}`}
                   >
-                    <div className="aspect-[4/3] border border-line bg-surface">
-                      <Art />
+                    <div className="aspect-[4/3] border border-line">
+                      <SceneStill n={s.n} />
                     </div>
                   </div>
                 </div>

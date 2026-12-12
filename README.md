@@ -15,7 +15,8 @@ npm run build && npm start
 - `content/products/*.json`: **the single product source**, one file per product, edited at `/keystatic`. `scripts/build-data.ts` validates them before every dev/build run. See `docs/EDITING.md`.
 - `content/articles/`: Knowledge articles. `content/certificates.json`: certificates (section hidden while empty).
 - `src/lib/server/`: enquiry handling (database, email, spam checks, CRM webhook).
-- `src/components/story/`: homepage story text (`scenes.ts`) and still frames (`SceneArt.tsx`).
+- `src/components/story/`: homepage story text (`scenes.ts`), the 3D film (`three/`) and its rendered stills (`SceneStill.tsx`, images in `public/story/`).
+- `src/components/pagestory/`: the 3D storyline each other page places with `<PageStory story="…" />` (see `docs/STORYBOARD.md`).
 - `docs/STORYBOARD.md`: the eight-scene storyboard and design direction.
 - `docs/CONFIRM_WITH_OWNER.md`: every unverified fact. Regenerate with `npm run confirm`.
 - `docs/EDITING.md`: editing guide and every environment variable.

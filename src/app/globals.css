@@ -279,3 +279,23 @@ body {
 [data-story][data-mode="3d"] .story-end {
   pointer-events: auto;
 }
+
+/* Page 3D slots: take space only when the 3D will run (set before paint). */
+html[data-three-d="off"] .page-story-slot {
+  display: none;
+}
+html[data-three-d="on"] .page-story-fallback {
+  display: none;
+}
+
+/* Rendered story stills: show the one lit like the current light source. */
+.still-a,
+.still-uv,
+:root[data-light="a"] .still-d65,
+:root[data-light="uv"] .still-d65 {
+  display: none;
+}
+:root[data-light="a"] .still-a,
+:root[data-light="uv"] .still-uv {
+  display: block;
+}

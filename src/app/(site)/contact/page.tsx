@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { SITE, whatsappHref } from "@/lib/site";
+import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,7 +18,12 @@ async function NoJsError({ searchParams }: { searchParams: PageProps<"/contact">
 export default function Page({ searchParams }: PageProps<"/contact">) {
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6 lg:px-10">
-      <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">Contact</h1>
+      <div className="grid gap-6 md:grid-cols-12">
+        <div className="md:col-span-7">
+          <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">Contact</h1>
+        </div>
+        <PageStory story="vapi" className="h-56 md:h-[260px] md:col-span-5" />
+      </div>
       <div className="mt-10 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <dl className="border-t-2 border-ink">

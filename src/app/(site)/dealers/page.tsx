@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Confirm } from "@/components/Confirm";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
   title: "Become a dealer: test fabrics and stained materials",
@@ -26,6 +27,7 @@ export default function Page() {
             We make test fabrics and stained materials in Vapi, India, and supply laboratories across India. We now want partners who know the dye,
             textile and detergent laboratories in their own market.
           </p>
+          <PageStory story="routes" className="mt-8 h-56 md:h-64" />
         </div>
         <div className="md:col-span-5">
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Target markets</h2>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToEnquiry, WhatsAppContext } from "@/components/EnquiryButtons";
 import { Swatch } from "@/components/Swatch";
+import { ProductViewer } from "@/components/pagestory/ProductViewer";
 import {
   FAMILY_LABEL,
   FAMILY_PATH,
@@ -18,6 +19,9 @@ import { SITE, whatsappHref } from "@/lib/site";
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
+
+/** How each stain type sits on cloth in the illustration: 0 soaks in, 1 ring, 2 particles, 3 sheen, 4 spreads. */
+const KIND: Record<string, number> = { bleachable: 1, particulate: 2, fat: 3, sebum: 3, dye: 4 };
 
 const title = (p: Product) => (p.code ? `${p.code} ${p.name}` : p.name);
 
@@ -110,9 +114,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </nav>
 
       <div className="mt-6 grid gap-10 md:grid-cols-12">
-        <div className="md:col-span-5">
+        <div className="md:sticky md:top-24 md:col-span-5 md:self-start">
           <div className="border border-line bg-surface p-[12%]">
-            <Swatch product={p} size="lg" priority className="uv-glow" />
+            {p.photo ? (
+              <Swatch product={p} size="lg" priority className="uv-glow" />
+            ) : (
+              <ProductViewer look={{ family: p.family, tint: p.tint, stain: st?.color, kind: KIND[p.stainType ?? ""] ?? 0, code: p.code ?? undefined }}>
+                <Swatch product={p} size="lg" priority className="uv-glow" />
+              </ProductViewer>
+            )}
           </div>
           <p className="mt-2 text-xs text-muted">
             {p.photo ? "Photograph of a production swatch." : "Illustration. Colour is indicative, not a measured value. Photograph to follow."}

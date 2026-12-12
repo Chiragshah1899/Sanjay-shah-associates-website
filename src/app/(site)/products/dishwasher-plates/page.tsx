@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Confirm } from "@/components/Confirm";
 import { FamilyHeader } from "@/components/FamilyList";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { Scene7 } from "@/components/story/SceneArt";
+import { SceneStill } from "@/components/story/SceneStill";
+import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
   title: "Stained plates for dishwasher and dishwasher-detergent testing",
@@ -34,9 +35,16 @@ export default function Page() {
         }
       >
         <figure>
-          <div className="aspect-[4/3] border border-line bg-surface">
-            <Scene7 />
-          </div>
+          <PageStory
+            story="plate"
+            label={false}
+            className="aspect-[4/3] border border-line bg-surface"
+            fallback={
+              <div className="aspect-[4/3] border border-line">
+                <SceneStill n={7} />
+              </div>
+            }
+          />
           <figcaption className="mt-2 text-xs text-muted">Illustration. Photographs of the plates to follow.</figcaption>
         </figure>
       </FamilyHeader>
