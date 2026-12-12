@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Scene1, Scene7 } from "@/components/story/SceneArt";
-import { StoryStills } from "@/components/story/StoryStills";
+import { Scene7 } from "@/components/story/SceneArt";
+import { Story } from "@/components/story/Story";
 import { Swatch } from "@/components/Swatch";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { allStains, products, FAMILY_LABEL, FAMILY_PATH, type Family } from "@/data";
@@ -36,57 +36,7 @@ export default function Home() {
           }),
         }}
       />
-      {/* ── Scene 1: opening screen ─────────────────────────────── */}
-      <section aria-labelledby="hero-h" className="relative">
-        <div className="mx-auto grid max-w-[1440px] gap-6 px-4 pt-6 pb-10 sm:px-6 md:grid-cols-12 md:pt-10 lg:px-10">
-          <div className="flex items-center justify-between md:col-span-12">
-            <p className="tnum text-xs uppercase tracking-[0.16em] text-muted">01 / 08 · Swatch</p>
-            <a href="#products" className="text-sm font-semibold underline underline-offset-4">
-              Skip to products ↓
-            </a>
-          </div>
-          <div className="md:col-span-7 md:pt-8 lg:pt-14">
-            <h1 id="hero-h" className="font-display text-[clamp(3.2rem,8.4vw,7.6rem)] font-bold leading-[0.88] tracking-[-0.045em]">
-              Stained
-              <br />
-              on purpose.
-            </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed sm:text-xl">
-              Test fabrics, stain swatches and dishwasher plates for labs that develop dyes, pigments, auxiliaries and detergents. From Vapi, India, since 1982.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products" className="inline-flex min-h-12 items-center bg-accent px-6 font-semibold text-accent-ink hover:opacity-90">
-                Find a test material
-              </Link>
-              <Link
-                href="/enquiry?type=samples"
-                data-track="sample-request"
-                className="inline-flex min-h-12 items-center border-2 border-ink px-6 font-semibold hover:bg-ink hover:text-bg"
-              >
-                Request samples
-              </Link>
-            </div>
-          </div>
-          <div className="md:col-span-5">
-            <div className="relative mx-auto aspect-[4/3] max-w-xl md:mt-6 md:aspect-[4/5]">
-              {/* Phase 3: the 3D canvas mounts here and replaces this still. */}
-              <div className="absolute inset-0 overflow-hidden border border-line bg-surface">
-                <div className="absolute inset-0 scale-[1.25] md:scale-[1.45]">
-                  <Scene1 />
-                </div>
-              </div>
-              <p className="absolute -bottom-7 start-0 text-xs text-muted">
-                <span className="code">TFI-22</span> Indian curry on cotton
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Scenes 2–8 (still version; 3D replaces in phase 3) ───── */}
-      <section aria-label="The story" className="mt-12">
-        <StoryStills />
-      </section>
+      <Story />
 
       {/* ── Product finder ────────────────────────────────────────── */}
       <section id="products" aria-labelledby="finder-h" className="mx-auto mt-16 max-w-[1440px] scroll-mt-20 px-4 sm:px-6 lg:px-10">

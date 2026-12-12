@@ -141,3 +141,43 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Homepage story modes (see src/components/story/Story.tsx) ─────────
+   stills: server-rendered captions with still images (reduced motion,
+   no WebGL, no JavaScript). 3d: captions beside a pinned canvas. */
+[data-story][data-mode="stills"] .story-stage-col {
+  display: none;
+}
+[data-story][data-mode="3d"] .story-inline {
+  display: none;
+}
+[data-story][data-mode="3d"] .story-block-inner {
+  min-height: 66svh;
+  align-content: center;
+}
+@media (max-width: 767px) {
+  [data-story][data-mode="3d"] .story-stage-col {
+    display: contents;
+  }
+}
+@media (min-width: 768px) {
+  [data-story][data-mode="3d"] .story-block-inner {
+    min-height: 92svh;
+  }
+  [data-story][data-mode="3d"] .story-flip {
+    order: 0;
+    grid-column: 1 / span 5;
+  }
+  [data-story][data-mode="3d"] .story-hero {
+    min-height: calc(100svh - 4rem);
+  }
+}
+/* While three.js starts, the stage renders off screen at a real size. */
+[data-story][data-mode="loading"] .story-stage-col {
+  position: absolute;
+  top: 0;
+  left: -400vw;
+  width: min(100vw, 760px);
+  height: 90vh;
+  visibility: hidden;
+}

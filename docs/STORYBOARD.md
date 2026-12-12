@@ -1,6 +1,6 @@
 # Homepage story: "Stained on purpose"
 
-One continuous 3D scene, driven by scroll position (GSAP ScrollTrigger scrubbing a single timeline into React Three Fiber). Scroll position maps to timeline progress, so scrolling up plays every transition in reverse exactly. The page scrolls normally the whole time: no scroll-jacking. Captions are real HTML beside the canvas.
+One continuous 3D scene in React Three Fiber, driven by scroll position. Each caption block's centre is a keyframe: progress is a pure function of scroll, so scrolling up plays every transition in reverse exactly. The page scrolls normally the whole time: no scroll-jacking. Captions are real HTML beside the canvas.
 
 The setting throughout is the inside of a colour viewing cabinet: neutral grey walls, even top light, the sample as the only strong colour. The header light switch (D65 / A / UV) changes the scene's light colour and the page background. Under UV, white fabric glows blue (optical brightener).
 
@@ -15,11 +15,15 @@ The setting throughout is the inside of a colour viewing cabinet: neutral grey w
 | 7 | **Plate** | A white ceramic plate turns into view with dried egg, spinach and oat residue. Spray jets clean the left half. | Plate tilts flat; a measuring ring descends. | **The same idea, on a plate.** Link: Dishwasher plates. |
 | 8 | **Measure** *(Illustration)* | A ring of light passes over a stained swatch; a reflectance curve (400–700 nm) draws itself beside it, before and after. Resolves into three choices. | End. Scrolling up reverses to scene 1. | **Then you measure.** Three choices: Dyes, pigments and auxiliaries / Laundry detergents / Dishwashing. Labelled "Illustration". |
 
-## Three versions, one text
+## Three versions, one text (as built)
 
-- **Desktop 3D.** Canvas is fixed beside scrolling caption blocks. Loaded after first paint (dynamic import when idle), so text and buttons appear first. Rendering pauses when the canvas leaves the viewport or the tab is hidden. Draco/Meshopt-compressed geometry, KTX2 textures, a total 3D budget of about 600 KB.
-- **Mobile 3D (lighter, not shrunk).** Canvas above captions, square. Fewer instances in the weave, no displacement, lower pixel ratio (max 1.5). Scenes 2 and 3 merge into one. Cursor sway becomes a slow idle sway.
-- **Stills.** For reduced motion, for no WebGL, and as the server-rendered HTML under the canvas. The eight SVG frames now on the homepage are these stills, and they already respond to the light switch.
+- **Desktop 3D.** The canvas is pinned in the right column beside the scrolling captions. It loads after first paint, when the browser is idle (`src/components/story/StoryStage.tsx`), so text and buttons appear first. Rendering stops when the stage is off screen and when the tab is hidden. All geometry and textures are generated in code: nothing is downloaded except the script, about 250 KB gzipped.
+- **Phone 3D (lighter, not shrunk).** The canvas is pinned across the top of the screen and the captions scroll beneath it. It uses lower pixel density (max 1.5×), no antialiasing, fewer yarns in the weave, fewer tube segments and fewer spray particles. The swatch has an idle sway instead of following the cursor. Vertical swipes over the canvas scroll the page.
+- **Stills.** Server-rendered captions with the eight SVG frames. Shown with reduced motion, without WebGL, with Data Saver, without JavaScript, if the 3D scene fails, and to anyone who presses "Show still images" (remembered on that device; "Show the 3D version of this story" switches back).
+- **Light switch.** D65 / A tint the scene. Under UV, white cloth and yarn glow blue (optical brightener) while stains, dye and the ceramic plate go dark.
+- **Honesty.** Scenes 6 and 8 carry an "Illustration" label in both the caption and the stage. The reflectance curves are illustrative shapes, not measurements. Scene 5 swatches link to the real product codes (TFI-57, red soil, TFI-22, TFI-60, TFI-29, TFI-55).
+
+Code: `src/components/story/three/` (StoryCanvas, scenes, materials, tiles).
 
 ## Direction summary
 
