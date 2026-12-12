@@ -22,6 +22,8 @@ npm run build && npm start
 
 ## Status
 
-- Phase 1 (direction): approved.
-- Phase 2: catalogue, enquiry system and all pages are built. All 12 end-to-end form tests pass, with each enquiry checked in both the database and the captured email.
-- Phase 3 (3D story) and phase 4 (device testing) are next.
+All four phases are done: direction, catalogue and pages, the 3D story, and device testing.
+- **Live:** https://sanjay-shah-associates-website.vercel.app (deploys on every push).
+- **Forms:** need `DATABASE_URL` and `RESEND_API_KEY` (or `SMTP_*`) set in Vercel. See `docs/EDITING.md`.
+- **Testing:** 12/12 end-to-end form tests pass. 22 pages at 6 screen sizes show no overflow or script errors. axe reports no violations in any light mode.
+- **Before launch:** answer `docs/CONFIRM_WITH_OWNER.md`, then set `NEXT_PUBLIC_SHOW_CONFIRM=0`.
