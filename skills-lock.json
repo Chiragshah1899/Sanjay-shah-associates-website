@@ -1,5 +1,12 @@
 {
   "skills": {
+    "animation-performance": {
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "computedHash": "a5ceb2080871f4cb04045a2cef98dc88c5260cb6655f80c9893be5649257e676",
+      "skillPath": "skills/animation-performance/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
       "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
@@ -12,6 +19,13 @@
       "computedHash": "c29c5a0fb1506a7f577fe68282eafc6df14b8d2b8ecd24f1f05836f5a0957b67",
       "skillPath": "skills/gsap-scrolltrigger/SKILL.md",
       "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "threejs-postprocessing": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "computedHash": "d64cfe3bd54fe32a7267aa833bdfb320504747576ddc96500e44767792720e86",
+      "skillPath": "skills/threejs-postprocessing/SKILL.md",
+      "source": "cloudai-x/threejs-skills",
       "sourceType": "github"
     },
     "threejs-react-three-fiber": {
