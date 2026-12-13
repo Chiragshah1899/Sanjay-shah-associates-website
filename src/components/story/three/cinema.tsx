@@ -1,8 +1,13 @@
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { lerp, smooth, win } from "./materials";
 import type { Shared } from "./StoryCanvas";
 
@@ -109,6 +114,7 @@ export function CameraRig({ S }: { S: Shared }) {
     const bank = THREE.MathUtils.clamp(-rig.vx * 0.025, -0.06, 0.06);
     camera.up.set(Math.sin(Math.PI * t) * (i % 2 ? 0.05 : -0.05) + bank, 1, 0).normalize();
     camera.lookAt(rig.look);
+    S.focus = camera.position.distanceTo(rig.look);
     camera.near = 0.03;
     camera.far = 60;
     camera.updateProjectionMatrix();
@@ -261,7 +267,7 @@ export function Grid({ S }: { S: Shared }) {
     (mat.uniforms.uColor.value as THREE.Color).copy(TINT[S.light]).multiplyScalar(0.55);
   });
   return (
-    <mesh material={mat} position={[0, -2.2, -11]} rotation={[-Math.PI / 2, 0, 0]}>
+    <mesh material={mat} position={[0, -2.2, -11]} rotation={[-Math.PI / 2, 0, 0]} userData={{ noFocus: true }}>
       <planeGeometry args={[30, 50]} />
     </mesh>
   );
@@ -269,3 +275,85 @@ export function Grid({ S }: { S: Shared }) {
 
 /** Background colour of the story section for each light (fog colour). */
 export const BG: Record<Shared["light"], string> = { d65: "#0b0e12", a: "#100d09", uv: "#100e22" };
+
+/*
+ * Lens effects for the story and the films: a soft glow on the brightest
+ * highlights (stronger under UV, where brighteners fluoresce) and, on desktop,
+ * a shallow depth of field focused on the subject (S.focus, set by the camera
+ * rig). A slow device sheds the blur first, then the glow.
+ */
+export function PostFX({ S }: { S: Shared }) {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
+  const size = useThree((s) => s.size);
+  const dpr = useThree((s) => s.viewport.dpr);
+  const desktop = S.tier === "desktop";
+
+  const fx = useMemo(() => {
+    // Our own buffer so desktop keeps its multisampling through the chain.
+    const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: desktop ? 4 : 0 });
+    const composer = new EffectComposer(gl, target);
+    composer.addPass(new RenderPass(scene, camera));
+    const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0.0035, maxblur: 0.0045 });
+    // Keep the canvas's transparency (the home story is drawn over the page).
+    bokeh.materialBokeh.fragmentShader = bokeh.materialBokeh.fragmentShader.replace("gl_FragColor.a = 1.0;", "gl_FragColor.a = texture2D( tColor, vUv.xy ).a;");
+    bokeh.enabled = desktop;
+    // Light effects (beams, dust, the floor grid) must not decide the blur.
+    const render = bokeh.render.bind(bokeh);
+    const hidden: THREE.Object3D[] = [];
+    bokeh.render = (r, w, rb, dt, mask) => {
+      scene.traverseVisible((o) => {
+        const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+        if ((o as THREE.Points).isPoints || (o as THREE.Line).isLine || o.userData.noFocus || (m && !Array.isArray(m) && m.blending === THREE.AdditiveBlending)) hidden.push(o);
+      });
+      hidden.forEach((o) => (o.visible = false));
+      render(r, w, rb, dt, mask);
+      hidden.forEach((o) => (o.visible = true));
+      hidden.length = 0;
+    };
+    composer.addPass(bokeh);
+    const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.24, 0.4, 0.92);
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+    return { composer, bokeh, bloom, target };
+  }, [gl, scene, camera, desktop]);
+
+  useEffect(() => {
+    fx.composer.setPixelRatio(dpr);
+    fx.composer.setSize(size.width, size.height);
+  }, [fx, dpr, size.width, size.height]);
+  useEffect(
+    () => () => {
+      fx.composer.dispose();
+      fx.bokeh.dispose();
+      fx.bloom.dispose();
+      fx.target.dispose();
+    },
+    [fx],
+  );
+
+  // Frame-time watch: if frames run long, drop the blur, then the glow.
+  const watch = useRef({ n: 0, sum: 0, step: 0 });
+  useFrame((_, dt) => {
+    const w = watch.current;
+    if (w.step < 2 && S.t > 1.5) {
+      w.sum += dt;
+      if (++w.n === 60) {
+        if (w.sum / w.n > 1 / 42) {
+          if (fx.bokeh.enabled) fx.bokeh.enabled = false;
+          else fx.bloom.enabled = false;
+          w.step++;
+        }
+        w.n = 0;
+        w.sum = 0;
+      }
+    }
+    (fx.bokeh.uniforms as Record<string, { value: number }>).focus.value = S.focus ?? 5;
+    const uv = S.light === "uv";
+    fx.bloom.strength += ((uv ? 0.6 : 0.24) - fx.bloom.strength) * 0.1;
+    fx.bloom.threshold = uv ? 0.62 : 0.92;
+    fx.composer.render(dt);
+  }, 1);
+  return null;
+}

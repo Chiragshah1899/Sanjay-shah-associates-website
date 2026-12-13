@@ -119,6 +119,8 @@ export function StoryStage() {
     const on = () => {
       const r = sec.getBoundingClientRect();
       const over = r.top <= 65 && r.bottom > 64;
+      // Write only when it flips: an attribute change restyles the page.
+      if (over === "overStory" in root.dataset) return;
       if (over) root.dataset.overStory = "";
       else delete root.dataset.overStory;
     };

@@ -7,7 +7,7 @@ import { useLight } from "@/lib/stores";
 import { story } from "../progress";
 import { matcapTexture, weaveTexture, type Light } from "./materials";
 import { MeasureScene, PlateScene, SwatchScene, ThreadScene, TilesScene, WeaveScene } from "./scenes";
-import { Beam, BG, CameraRig, Dust, Grid, PLACE } from "./cinema";
+import { Beam, BG, CameraRig, Dust, Grid, PLACE, PostFX } from "./cinema";
 
 /* Colours are authored as sRGB hex and written straight out. */
 THREE.ColorManagement.enabled = false;
@@ -23,6 +23,8 @@ export type Shared = {
   weave: THREE.Texture;
   matte: THREE.Texture;
   gloss: THREE.Texture;
+  /** Distance from the camera to what it looks at, for the depth of field. */
+  focus?: number;
 };
 
 function World({ tier, onReady }: { tier: Shared["tier"]; onReady: () => void }) {
@@ -73,6 +75,7 @@ function World({ tier, onReady }: { tier: Shared["tier"]; onReady: () => void })
   return (
     <>
       <CameraRig S={S} />
+      <PostFX S={S} />
       <Dust S={S} />
       <Grid S={S} />
       <Beam S={S} at={PLACE[0]} scene={0} radius={1.4} />

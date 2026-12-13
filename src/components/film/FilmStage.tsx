@@ -17,15 +17,14 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
-/** Progress through the film: station i is at p = i, measured where its caption crosses mid-screen. */
-function progress(section: Element) {
-  const blocks = [...section.querySelectorAll("[data-film-block]")];
-  if (!blocks.length) return 0;
-  const mid = innerHeight * 0.5;
-  const c = blocks.map((b) => {
-    const r = b.getBoundingClientRect();
-    return r.top + r.height / 2;
-  });
+/**
+ * Progress through the film: station i is at p = i, measured where its
+ * caption crosses mid-screen. `c` holds each caption's centre in page
+ * coordinates, measured once per layout change, so scrolling reads no layout.
+ */
+function progress(c: number[]) {
+  if (!c.length) return 0;
+  const mid = scrollY + innerHeight * 0.5;
   if (c.length === 1) return Math.max(-1, Math.min(0.5, (mid - c[0]) / innerHeight));
   if (mid <= c[0]) return Math.max(-1, (mid - c[0]) / (c[1] - c[0]));
   for (let i = 0; i < c.length - 1; i++) if (mid <= c[i + 1]) return i + (mid - c[i]) / (c[i + 1] - c[i]);
@@ -58,19 +57,41 @@ export function FilmStage({ stations, label }: { stations: FilmStation[]; label:
     if (!want || !el || !section) return;
     setPhone(matchMedia("(max-width: 767px)").matches);
     const root = document.documentElement;
-    const on = () => {
-      src.p = progress(section);
-      const k = Math.min(n, Math.max(1, Math.round(src.p) + 1));
-      if (count.current) count.current.textContent = `${String(k).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
-      if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, Math.max(0, (src.p + 0.5) / n))})`;
-      // The header turns dark while it sits over the film.
+    // Layout is read only when it changes (resize, fonts, images), never per scroll.
+    const m = { c: [] as number[], top: 0, bottom: 0, k: 0, over: false };
+    const measure = () => {
+      const y = scrollY;
+      m.c = [...section.querySelectorAll("[data-film-block]")].map((b) => {
+        const r = b.getBoundingClientRect();
+        return r.top + y + r.height / 2;
+      });
       const r = section.getBoundingClientRect();
-      if (r.top <= 65 && r.bottom > 64) root.dataset.overStory = "";
-      else delete root.dataset.overStory;
+      m.top = r.top + y;
+      m.bottom = r.bottom + y;
     };
-    on();
+    const on = () => {
+      src.p = progress(m.c);
+      const k = Math.min(n, Math.max(1, Math.round(src.p) + 1));
+      if (k !== m.k && count.current) count.current.textContent = `${String(k).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+      m.k = k;
+      if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, Math.max(0, (src.p + 0.5) / n))})`;
+      // The header turns dark while it sits over the film; touch the DOM only when that flips.
+      const over = m.top - scrollY <= 65 && m.bottom - scrollY > 64;
+      if (over !== m.over) {
+        m.over = over;
+        if (over) root.dataset.overStory = "";
+        else delete root.dataset.overStory;
+      }
+    };
+    const relayout = () => {
+      measure();
+      on();
+    };
+    relayout();
+    const ro = new ResizeObserver(relayout);
+    ro.observe(section);
+    ro.observe(document.body);
     addEventListener("scroll", on, { passive: true });
-    addEventListener("resize", on);
     const far = new IntersectionObserver(
       ([e]) => {
         setNear(e.isIntersecting);
@@ -83,10 +104,10 @@ export function FilmStage({ stations, label }: { stations: FilmStation[]; label:
     vis.observe(el);
     return () => {
       removeEventListener("scroll", on);
-      removeEventListener("resize", on);
+      ro.disconnect();
       far.disconnect();
       vis.disconnect();
-      delete root.dataset.overStory;
+      if (m.over) delete root.dataset.overStory;
     };
   }, [want, src, n]);
 

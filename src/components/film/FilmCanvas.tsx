@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useLight } from "@/lib/stores";
 import { clamp01, lerp, matcapTexture, setOpacity, smooth, weaveTexture, win } from "@/components/story/three/materials";
-import { Beam, BG, Dust, Grid } from "@/components/story/three/cinema";
+import { Beam, BG, Dust, Grid, PostFX } from "@/components/story/three/cinema";
 import type { PageShared, Progress } from "@/components/pagestory/PageCanvas";
 import { SCENES } from "@/components/pagestory/scenes";
 import type { FilmStation } from "./types";
@@ -64,6 +64,7 @@ function Rig({ S, n }: { S: PageShared; n: number }) {
     camera.position.copy(r.pos);
     camera.up.set(THREE.MathUtils.clamp(-r.vx * 0.03, -0.07, 0.07), 1, 0).normalize();
     camera.lookAt(r.look);
+    S.focus = r.pos.distanceTo(r.look);
     camera.fov = (wide ? 34 : 44) + swoop * 6;
     // Desktop: products stand right of the captions. Phones: above them.
     const { width: W, height: H } = size;
@@ -162,6 +163,7 @@ export default function FilmCanvas({ stations, tier, src, active, onReady }: { s
       <Driver S={S} src={src} onReady={onReady} />
       <Rig S={S} n={stations.length} />
       <World S={S} n={stations.length} />
+      <PostFX S={S} />
       {stations.map((st, i) => (
         <Station key={i} S={S} i={i} st={st} />
       ))}

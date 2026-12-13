@@ -265,6 +265,15 @@ body {
   mix-blend-mode: overlay;
   animation: story-grain 0.9s steps(6) infinite;
 }
+/* Phones: a blended, moving full-screen layer over the 3D costs the GPU
+   every frame; keep the texture, drop the blend and the motion. */
+@media (max-width: 767px), (pointer: coarse) {
+  .story-grain {
+    animation: none;
+    mix-blend-mode: normal;
+    opacity: 0.035;
+  }
+}
 @keyframes story-grain {
   0% { transform: translate(0, 0); }
   33% { transform: translate(-3%, 2%); }
@@ -286,6 +295,18 @@ html[data-three-d="off"] .page-story-slot {
 }
 html[data-three-d="on"] .page-story-fallback {
   display: none;
+}
+
+/* The 3D field behind every page; rested while a film or the home story fills the screen. */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-three-d="off"] .page-backdrop,
+html[data-over-story] .page-backdrop {
+  visibility: hidden;
 }
 
 /* Rendered story stills: show the one lit like the current light source. */

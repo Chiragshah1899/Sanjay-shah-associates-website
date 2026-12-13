@@ -81,3 +81,9 @@ A "Skip the film" link comes first for keyboard users. With 3D off the film is a
 
 The catalogue also opens with "Start from your test": laundry and detergents, dyeing and auxiliaries, colour fastness, dishwashing. Each is a filtered view or the matching page, with a live count. The idea of organising by test comes from how established test-material suppliers group their ranges; nothing else was taken.
 
+
+## Backdrop and lens effects (as built)
+
+- **Page backdrop** (`src/components/backdrop/`): faint outlined swatches with a stain dot, and loose threads, hang in depth behind every page. Scrolling moves the camera down through them (half page speed at the middle plane), so near ones pass faster and each swatch turns as it goes by. Colours come from the page's light theme. It loads when the browser is idle, draws only while the page scrolls (`frameloop="demand"`), rests while a film or the home story fills the screen, and follows the same 3D switch as the stories (off for reduced motion, Data Saver, no WebGL or "Show still images").
+- **Lens effects** (`PostFX` in `story/three/cinema.tsx`), on the home story and the films: a soft glow on the brightest highlights, stronger under UV, and on desktop a shallow depth of field focused on the subject (the camera rig sets `S.focus`). Beams, dust and the floor grid are left out of the focus depth. If frames run long, the blur goes first, then the glow, then the home story drops to 1× pixels.
+- **Scroll cost**: films measure caption positions only when layout changes (ResizeObserver), not on every scroll event; the dark-header flag is written only when it flips; the film grain is static and unblended on phones.
