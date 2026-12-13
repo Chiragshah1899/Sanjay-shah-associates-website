@@ -40,7 +40,7 @@ function Shadow({ S, w, h, off = [0.06, -0.08] }: { S: PageShared; w: number; h:
     return m;
   }, []);
   useFrame(() => {
-    mat.color.set(S.light === "uv" ? "#000000" : "#2a2f36");
+    mat.color.set(S.light === "uv" || S.dark ? "#000000" : "#2a2f36");
   });
   return (
     <mesh material={mat} position={[off[0], off[1], -0.06]} renderOrder={-1}>
@@ -88,7 +88,7 @@ function Text({ S, text, h = 0.11, color = "#47515b", uvColor = "#bab5da", ...re
     mat.userData.alwaysTransparent = true;
     return { mat, w: h * aspect };
   }, [text, h]);
-  useFrame(() => mat.color.set(S.light === "uv" ? uvColor : color));
+  useFrame(() => mat.color.set(S.light === "uv" ? uvColor : S.dark ? "#c9d0d8" : color));
   return (
     <group {...rest}>
       <mesh material={mat}>
@@ -422,7 +422,8 @@ function Product({ S }: P) {
   const { geo, ceramic, soil } = usePlate(S);
   useFrame(() => {
     const { p, t } = S;
-    pivot.current!.rotation.y = Math.sin(t * 0.5) * 0.12 + p * Math.PI * 2;
+    // A gentle swing that always comes back to face you (a full spin shows the edge).
+    pivot.current!.rotation.y = Math.sin(t * 0.5) * 0.12 + Math.sin((p - 0.5) * Math.PI) * 0.55;
     const pass = clamp01((p - 0.25) / 0.5);
     ring.current!.position.y = lerp(1.0, -1.0, pass);
     ring.current!.visible = pass > 0 && pass < 1;

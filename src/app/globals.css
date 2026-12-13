@@ -299,3 +299,44 @@ html[data-three-d="on"] .page-story-fallback {
 :root[data-light="uv"] .still-uv {
   display: block;
 }
+
+/* Scroll films (src/components/film): captions scroll over a pinned stage. */
+.film-block {
+  border-top: 1px solid var(--line);
+  padding-block: 1.5rem;
+}
+html[data-three-d="on"] .film-content {
+  margin-top: -100svh;
+  pointer-events: none;
+}
+html[data-three-d="on"] .film-content :is(a, h2, h3, p) {
+  pointer-events: auto;
+}
+html[data-three-d="on"] .film-head {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+html[data-three-d="on"] .film-block {
+  border-top: 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+html[data-three-d="on"] .film-block:last-child {
+  min-height: 120svh;
+}
+html[data-three-d="on"] .film-still {
+  display: none;
+}
+@media (max-width: 767px) {
+  html[data-three-d="on"] .film-head {
+    justify-content: flex-end;
+    padding-bottom: 12svh;
+  }
+  html[data-three-d="on"] .film-block {
+    align-items: flex-end;
+    padding-bottom: 12svh;
+  }
+}

@@ -63,9 +63,11 @@ export function PageStory({ story, look, className = "", fallback, label = true 
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
-        if (visible) setNear(true);
+        // Load when near; unload when far, so idle 3D never piles up.
+        setNear(visible);
+        if (!visible) setReady(false);
       },
-      { rootMargin: "300px 0px" },
+      { rootMargin: "100% 0px" },
     );
     io.observe(el);
     const onResize = () => {

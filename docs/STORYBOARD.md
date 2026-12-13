@@ -63,3 +63,21 @@ The same rules as the homepage apply: no 3D with reduced motion, without WebGL, 
 
 To re-render the homepage stills after changing a scene, see `scripts/render-story-stills.cjs`.
 
+## Films: 3D through the whole page (as built)
+
+Long pages also carry a scroll film (`src/components/film/`): a full-width, pinned dark stage where products stand on a rail running into the haze. Scrolling flies the camera from one product to the next; each turns to face you, plays its own short scene (a stain soaking in, dye climbing a strip, a plate being washed), and fades once the camera has passed. Captions are ordinary HTML that scroll over the stage. Product captions come straight from the product data (code, name, stain type, base fabric, uses) and link to the product page.
+
+| Page | Film |
+| --- | --- |
+| Products | The four ranges (after the catalogue) |
+| Stained fabrics | Nine stain types, one coded stain of each |
+| Test fabrics and yarns | One material of each form: yarn, skein, woven, knitted, towel, tape |
+| Standard test materials | Every reference material we supply |
+| Dishwasher plates | One plate, three moments |
+| About | The timeline: 1976, 1982, 2020, today |
+| Quality | Make, check, label, trace |
+
+A "Skip the film" link comes first for keyboard users. With 3D off the film is a plain list on the same dark band, with an illustrated swatch beside each product. The stage loads when the film comes near and unloads when it is far, so a page holds at most two 3D canvases. To add a film, build its stations and captions (see `reels.tsx`) and place `<Film />` outside the page container.
+
+The catalogue also opens with "Start from your test": laundry and detergents, dyeing and auxiliaries, colour fastness, dishwashing. Each is a filtered view or the matching page, with a live count. The idea of organising by test comes from how established test-material suppliers group their ranges; nothing else was taken.
+

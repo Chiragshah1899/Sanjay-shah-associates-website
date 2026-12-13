@@ -17,6 +17,7 @@ npm run build && npm start
 - `src/lib/server/`: enquiry handling (database, email, spam checks, CRM webhook).
 - `src/components/story/`: homepage story text (`scenes.ts`), the 3D film (`three/`) and its rendered stills (`SceneStill.tsx`, images in `public/story/`).
 - `src/components/pagestory/`: the 3D storyline each other page places with `<PageStory story="…" />` (see `docs/STORYBOARD.md`).
+- `src/components/film/`: scroll films, pinned 3D product reels on long pages; casts in `reels.tsx`.
 - `docs/STORYBOARD.md`: the eight-scene storyboard and design direction.
 - `docs/CONFIRM_WITH_OWNER.md`: every unverified fact. Regenerate with `npm run confirm`.
 - `docs/EDITING.md`: editing guide and every environment variable.

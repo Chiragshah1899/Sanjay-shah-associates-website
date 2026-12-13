@@ -12,7 +12,8 @@ import { SCENES } from "./scenes";
 
 THREE.ColorManagement.enabled = false;
 
-export type PageShared = Shared & { look?: ProductLook };
+/** `dark`: drawn on the film's dark stage rather than on the page. */
+export type PageShared = Shared & { look?: ProductLook; dark?: boolean };
 
 /** Scroll progress for one canvas: 0 when its slot comes into view, 1 when it leaves. */
 export type Progress = { p: number; subs: Set<() => void> };
