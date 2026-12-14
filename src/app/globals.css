@@ -151,7 +151,7 @@ body {
    3d      full-screen canvas pinned behind captions that scroll over it */
 /* The header turns dark while it sits over the story. */
 [data-story],
-:root[data-over-story] header {
+:root[data-over-story] .site-header {
   --bg: #0b0e12;
   --surface: #11161c;
   --panel: #161c23;
@@ -167,7 +167,7 @@ body {
   color: var(--ink);
 }
 :root[data-light="a"] [data-story],
-:root[data-light="a"][data-over-story] header {
+:root[data-light="a"][data-over-story] .site-header {
   --bg: #100d09;
   --surface: #17130e;
   --panel: #1d1812;
@@ -178,7 +178,7 @@ body {
   --accent: #c3c6ff;
 }
 :root[data-light="uv"] [data-story],
-:root[data-light="uv"][data-over-story] header {
+:root[data-light="uv"][data-over-story] .site-header {
   --bg: #100e22;
   --surface: #17142e;
   --panel: #1e1a3a;
@@ -300,7 +300,12 @@ html[data-three-d="on"] .page-story-fallback {
 /* The 3D field behind every page; rested while a film or the home story fills the screen. */
 .page-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* The large viewport, so phones don't resize it when the address bar hides. */
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   pointer-events: none;
 }

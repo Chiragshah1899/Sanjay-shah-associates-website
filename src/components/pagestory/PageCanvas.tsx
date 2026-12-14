@@ -43,13 +43,13 @@ function Driver({ S, src, onReady }: { S: PageShared; src: Progress; onReady?: (
   return null;
 }
 
-/** Scenes are designed in a 2.4 box; fit that box to the slot. */
+/** Scenes are designed in a 2.4 box; fit that box to the slot, with a margin so nothing is cut off. */
 function Stage({ children }: { children: React.ReactNode }) {
   const g = useRef<THREE.Group>(null);
   const viewport = useThree((s) => s.viewport);
   useFrame(() => {
     const { width: W, height: H } = viewport;
-    g.current!.scale.setScalar(Math.min(W, H * 1.05) / 2.5);
+    g.current!.scale.setScalar(Math.min(W, H) / 2.8);
   });
   return <group ref={g}>{children}</group>;
 }

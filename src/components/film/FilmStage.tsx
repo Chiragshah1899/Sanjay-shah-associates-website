@@ -97,7 +97,7 @@ export function FilmStage({ stations, label }: { stations: FilmStation[]; label:
         setNear(e.isIntersecting);
         if (!e.isIntersecting) setReady(false);
       },
-      { rootMargin: "120% 0px" },
+      { rootMargin: "250% 0px" },
     );
     const vis = new IntersectionObserver(([e]) => setActive(e.isIntersecting));
     far.observe(section);

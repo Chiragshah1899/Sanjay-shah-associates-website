@@ -452,7 +452,7 @@ function Product({ S }: P) {
               position={[0, -0.92, 0]}
               o={{ base: look.family === "stains" ? "#f7f7f3" : (look.tint ?? "#f7f7f3"), stain: look.stain ?? "#d69a12", kind: look.kind, seed: 2 }}
               drive={(m, S) => {
-                m.uniforms.uAmt.value = look.family === "stains" ? Math.max(smooth((S.t - 0.5) / 2), 0.0) : 0;
+                m.uniforms.uAmt.value = look.family === "stains" ? Math.max(smooth((S.t - 0.5) / 2), smooth((S.p - 0.2) / 0.3)) : 0;
                 m.uniforms.uDrape.value = 1;
               }}
             />

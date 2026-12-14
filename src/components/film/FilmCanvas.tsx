@@ -34,6 +34,7 @@ function Driver({ S, src, onReady }: { S: PageShared; src: Progress; onReady: ()
 
 function Rig({ S, n }: { S: PageShared; n: number }) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  const scene = useThree((s) => s.scene);
   const size = useThree((s) => s.size);
   const r = useMemo(() => ({ pos: new THREE.Vector3(), look: new THREE.Vector3(), want: new THREE.Vector3(), at: new THREE.Vector3(), vx: 0, init: false }), []);
   useFrame((_, dt) => {
@@ -47,8 +48,15 @@ function Rig({ S, n }: { S: PageShared; n: number }) {
     const dist = wide ? 3.7 : 4.3;
     const swoop = Math.sin(Math.PI * t);
     r.want.set(r.at.x + swoop * (i % 2 ? -0.9 : 0.9), r.at.y + 0.22 + swoop * 0.45, r.at.z + dist);
-    // Before the first product: arrive out of the dark.
-    if (p < 0) r.want.z += -p * 3.2;
+    // Before the first product: an establishing shot, high and back, looking
+    // down the rail at the products to come, then a crane down to the first.
+    const intro = smooth(Math.min(1, Math.max(0, -p)));
+    r.want.z += intro * 2.6;
+    r.want.y += intro * 1.5;
+    if (intro > 0) r.at.z -= intro * GAP * 0.9;
+    // Thinner haze during the establishing shot so the rail reads.
+    const fog = scene.fog as THREE.FogExp2 | null;
+    if (fog) fog.density = (S.tier === "phone" ? 0.05 : 0.075) * (1 - 0.5 * intro);
     if (p > n - 1) r.want.z -= (p - (n - 1)) * 1.6;
     r.want.x += Math.sin(S.t * 0.31) * 0.04 + S.pointer.x * 0.1;
     r.want.y += Math.cos(S.t * 0.23) * 0.03 - S.pointer.y * 0.06;

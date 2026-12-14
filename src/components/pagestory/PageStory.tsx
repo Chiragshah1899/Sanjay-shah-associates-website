@@ -67,7 +67,7 @@ export function PageStory({ story, look, className = "", fallback, label = true 
         setNear(visible);
         if (!visible) setReady(false);
       },
-      { rootMargin: "100% 0px" },
+      { rootMargin: "160% 0px" },
     );
     io.observe(el);
     const onResize = () => {
