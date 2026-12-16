@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const fam = FAMILY_LABEL[p.family].toLowerCase();
   const bits = [p.fibre, p.form, p.baseFabric && `on ${p.baseFabric.toLowerCase()}`].filter(Boolean).join(", ");
   return {
-    title: title(p),
+    title: p.family === "stains" || p.family === "plates" ? { absolute: `${title(p)} | Test Fab India` } : title(p),
     description: `${title(p)}: ${bits ? bits + ". " : ""}${p.uses.length ? "For " + p.uses.join(", ").toLowerCase() + ". " : ""}From the ${fam} range of ${p.family === "stains" || p.family === "plates" ? "Test Fab India" : "Sanjay Shah & Associates"}, Vapi, India.`,
     alternates: { canonical: `/products/${p.slug}` },
     openGraph: { images: p.photo ? [p.photo] : undefined },

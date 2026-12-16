@@ -67,17 +67,18 @@ export function standardsReel(): Reel {
 
 /** The catalogue: the four ranges. */
 export function rangeReel(counts: Record<Family, number>): Reel {
-  const scene: Record<Family, FilmStation["scene"]> = { fabrics: "yarn", standards: "multifibre", stains: "stains", plates: "plate" };
+  // The catalogue page's own scene: the sample book, one opening per range.
+  const range: Record<Family, [number, number]> = { fabrics: [0, 0.25], standards: [0.25, 0.5], stains: [0.5, 0.75], plates: [0.75, 1] };
   const note: Record<Family, string> = {
     fabrics: "Yarns, skeins and fabrics for dye, pigment and auxiliary laboratories.",
     standards: "Multifibre and adjacent fabrics, crocking cloth, Blue Wool and grey scales.",
     stains: "Coded stains on cotton, polycotton and knitted cotton, plus our own developments.",
-    plates: "Ceramic plates with dried food soil, for dishwasher and detergent tests.",
+    plates: "Soiled tiles and plates for hand and machine dishwashing tests.",
   };
   const fams = Object.keys(FAMILY_LABEL) as Family[];
   return reel(
     fams.map((f) => [
-      { scene: scene[f] },
+      { scene: "catalogue", range: range[f] },
       { kicker: f === "plates" ? "New range" : `${counts[f]} items`, title: FAMILY_LABEL[f], body: note[f], href: FAMILY_PATH[f], linkLabel: "Open the range" },
     ]),
   );

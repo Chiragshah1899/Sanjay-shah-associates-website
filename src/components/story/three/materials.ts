@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { blob } from "../blob";
 
 /* All textures are drawn at runtime: no image downloads for the 3D story. */
 
@@ -94,26 +93,12 @@ export function plateSoilTexture() {
   const c = document.createElement("canvas");
   c.width = c.height = s;
   const g = c.getContext("2d")!;
-  const spots: [number, number, number, string, string][] = [
-    [190, 180, 70, "#e1ac34", "egg-a"],
-    [330, 150, 46, "#e6b847", "egg-b"],
-    [150, 330, 52, "#3f6b2a", "spin-a"],
-    [300, 330, 64, "#466f2e", "spin-b"],
-    [385, 250, 40, "#c8b38a", "oat-a"],
-    [250, 250, 34, "#cdb88f", "oat-b"],
-    [120, 240, 30, "#c4ad80", "oat-c"],
-    [350, 400, 34, "#d6a63a", "egg-c"],
-  ];
-  for (const [x, y, r, col, seed] of spots) {
-    g.globalAlpha = 0.86;
-    g.fillStyle = col;
-    g.fill(new Path2D(blob(x, y, r, seed, 0.5, 13)));
-    g.globalAlpha = 0.5;
-    for (let i = 0; i < 9; i++) {
-      const a = (i / 9) * Math.PI * 2;
-      g.fill(new Path2D(blob(x + Math.cos(a) * r * 1.25, y + Math.sin(a) * r * 1.25, r * 0.16, seed + i, 0.4, 7)));
-    }
-  }
+  // One uniform, round layer of soil, applied evenly, as on a real stain tile.
+  g.globalAlpha = 0.9;
+  g.fillStyle = "#d9a637";
+  g.beginPath();
+  g.arc(s / 2, s / 2, s * 0.36, 0, Math.PI * 2);
+  g.fill();
   return new THREE.CanvasTexture(c);
 }
 
@@ -177,25 +162,18 @@ const frag = /* glsl */ `
     float w = texture2D(uWeave, px * 22.0).r;
     vec3 col = uBase * (0.8 + 0.2 * w);
 
-    // Stain front: noisy, faster along warp and weft.
+    // Stain: a uniform, round application, the way test stains are applied.
+    // It is laid down at full size and its colour builds evenly (uAmt);
+    // washing lightens it evenly too (uResist = what stays).
     vec2 d = (vUv - uCenter) * uSize;
-    float n = fbm(px * 9.0 + uSeed);
-    float aniso = min(length(d * vec2(1.0, 1.9)), length(d * vec2(1.9, 1.0)));
-    float dist = mix(length(d), aniso, 0.55) + (n - 0.5) * 0.12;
-    float big = uKind > 3.5 ? 1.3 : 1.0;
-    float r = uAmt * 0.2 * big * min(uSize.x, uSize.y) / 0.62;
-    float edge = uKind > 3.5 ? 0.07 : 0.025;
-    float m = smoothstep(r, r - edge, dist) * step(0.001, uAmt);
+    float dist = length(d);
+    float big = uKind > 3.5 ? 1.15 : 1.0;
+    float r = 0.27 * big * min(uSize.x, uSize.y) * (0.92 + 0.08 * smoothstep(0.0, 1.0, uAmt));
+    float m = smoothstep(r, r - 0.006, dist) * step(0.001, uAmt);
     float keep = mix(1.0, uResist, uWash);
-    float k = 0.85;
-    if (uKind < 0.5) k = 0.88 * (0.82 + 0.18 * n);
-    else if (uKind < 1.5) { float ring = exp(-pow((dist - (r - 0.012)) / 0.012, 2.0)); k = 0.38 + ring * 0.62; }
-    else if (uKind < 2.5) k = 0.25 + 0.75 * step(0.42, hash(floor(px * 110.0)));
-    else if (uKind < 3.5) k = 0.34;
-    else k = 0.82 * (0.7 + 0.3 * n);
+    float k = 0.9 * smoothstep(0.0, 1.0, uAmt);
     float s = clamp(m * k * keep, 0.0, 1.0);
-    col = mix(col, uStain * (0.82 + 0.18 * w), s);
-    if (uKind > 2.5 && uKind < 3.5) col += m * keep * 0.07 * pow(w, 4.0);
+    col = mix(col, uStain * (0.9 + 0.1 * w), s);
 
     // Multifibre band: indigo rises from the bottom of the strip.
     if (uBand > 0.001) {

@@ -8,7 +8,7 @@ import { RANGES, itemsOf } from "@/lib/firms";
 import { FIRMS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Sanjay Shah & Associates: ready-for-dyeing test fabrics, yarns and standard materials",
+  title: { absolute: "Sanjay Shah & Associates: ready-for-dyeing test fabrics, yarns and standard materials" },
   description:
     "Ready-for-dyeing woven, knitted and terry test fabrics, yarns and skeins, and standard colour fastness materials, sorted by use: dyeing trials, shade cards, auxiliary tests, printing and padding. Vapi, India, since 1982.",
   alternates: { canonical: "/sanjay-shah-associates" },
@@ -62,15 +62,14 @@ export default function Page() {
       <Film
         id="ssa-film"
         label="Film"
-        title="From cone to shade card"
-        intro="How our materials travel through a dye laboratory. Scroll to move from yarn to the grey scale."
-        stations={[{ scene: "yarn" }, { scene: "weave" }, { scene: "catalogue" }, { scene: "multifibre" }, { scene: "greyscale" }]}
+        title="From white cloth to shade card"
+        intro="What our cloth is for, in four moments of a dye laboratory."
+        stations={[{ scene: "dyebath", range: [0, 0.1] }, { scene: "dyebath", range: [0.05, 0.3] }, { scene: "dyebath", range: [0.3, 0.75] }, { scene: "dyebath", range: [0.75, 1] }]}
         captions={[
-          { kicker: "Yarn", title: "Cone yarns and skeins", body: "Cotton, viscose, wool, silk, polyester and acrylic, for yarn dyeing.", href: "#yarn", linkLabel: "See the yarns" },
-          { kicker: "Cloth", title: "Ready for dyeing", body: "Woven, knitted and terry fabrics, prepared so the dye goes on evenly.", href: "#rfd", linkLabel: "See the fabrics" },
+          { kicker: "Ready for dyeing", title: "Clean, even cloth", body: "Scoured and bleached so nothing on the fabric changes the result.", href: "#rfd", linkLabel: "See the fabrics" },
+          { kicker: "Dyeing trials", title: "Into the dye bath", body: "Lab dyeing of dyes and recipes on woven, knitted and terry fabric.", href: "/products?application=Dyeing", linkLabel: "Dyeing fabrics" },
+          { kicker: "Every colour", title: "Swatch after swatch", body: "The same cloth every time, so the colour you see comes from the dye.", href: "#yarn", linkLabel: "Yarns and skeins" },
           { kicker: "Shade cards", title: "Cloth for presentation", body: "Fabrics for shade cards and dye presentations.", href: "/products?application=Shade+cards", linkLabel: "Shade card fabrics" },
-          { kicker: "Fastness", title: "Multifibre and adjacent fabrics", body: "To see how much colour moves onto other fibres in a fastness test.", href: "#standards", linkLabel: "Standard materials" },
-          { kicker: "Assessment", title: "Grey scales and Blue Wool", body: "For grading change in colour and staining.", href: "/find-by-standard", linkLabel: "Find by standard" },
         ]}
       />
 

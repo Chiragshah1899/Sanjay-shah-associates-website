@@ -15,8 +15,8 @@ npm run build && npm start
 - `content/products/*.json`: **the single product source**, one file per product, edited at `/keystatic`. `scripts/build-data.ts` validates them before every dev/build run. See `docs/EDITING.md`.
 - `content/articles/`: Knowledge articles. `content/certificates.json`: certificates (section hidden while empty).
 - `src/lib/server/`: enquiry handling (database, email, spam checks, CRM webhook).
-- `src/components/story/`: homepage story text (`scenes.ts`), the 3D film (`three/`) and its rendered stills (`SceneStill.tsx`, images in `public/story/`).
-- `src/components/pagestory/`: the 3D storyline each other page places with `<PageStory story="…" />` (see `docs/STORYBOARD.md`).
+- `src/components/story/`: shared 3D materials, camera and atmosphere (`three/`) and the 3D on/off preference (`capability.ts`).
+- `src/components/pagestory/`: the 3D scene each page places with `<PageStory story="…" />` (see `docs/STORYBOARD.md`).
 - `src/components/film/`: scroll films, pinned 3D product reels on long pages; casts in `reels.tsx`.
 - `src/components/backdrop/`: the faint 3D field behind every page that moves with scroll.
 - `docs/STORYBOARD.md`: the eight-scene storyboard and design direction.

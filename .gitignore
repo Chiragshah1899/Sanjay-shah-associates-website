@@ -43,5 +43,6 @@ review/
 
 # generated from content/products
 src/data/products.generated.json
+src/data/tfi-slugs.generated.json
 # local database + email outbox
 .data/

@@ -19,8 +19,8 @@ const TIMELINE = [
   { y: "Today", t: "Third generation", d: "Sanjay Shah is Managing Director, Karan Shah is CEO and Akshat Katiyar heads research and development. The company is looking for customers and dealers outside India, starting with Bangladesh, Vietnam, Sri Lanka and the Gulf." },
 ];
 
-/** The 3D scene standing beside each date: yarn, cloth, stains, today's range. */
-const TIMELINE_SCENES = ["yarn", "ambient", "stains", "catalogue"] as const;
+/** The about page's own timeline scene, one part per year. */
+const TIMELINE_SCENES: [number, number][] = [[0, 0.2], [0.2, 0.45], [0.45, 0.7], [0.7, 1]];
 
 export default function Page() {
   return (
@@ -48,7 +48,7 @@ export default function Page() {
           id="history-film"
           label="Film"
           title="From a yarn mill to Test Fab India"
-          stations={TIMELINE_SCENES.map((scene) => ({ scene }))}
+          stations={TIMELINE_SCENES.map((range) => ({ scene: "timeline" as const, range }))}
           captions={TIMELINE.map((e) => ({ kicker: e.y, title: e.t, body: e.d }))}
         />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">

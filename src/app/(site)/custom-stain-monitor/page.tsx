@@ -4,7 +4,7 @@ import { Builder } from "./Builder";
 import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
-  title: "Custom stain monitor builder",
+  title: { absolute: "Custom stain monitor builder | Test Fab India" },
   description:
     "Design a multi-stain monitor: choose cotton, polycotton or knitted cotton, pick from 105 coded stains and in-house stains, arrange them on a grid, set size and quantity, and send the design.",
   alternates: { canonical: "/custom-stain-monitor" },

@@ -8,7 +8,7 @@ import { StainWallInteractive, StainWallView } from "./StainWall";
 import { PageStory } from "@/components/pagestory/PageStory";
 
 export const metadata: Metadata = {
-  title: "Stain Library: 105 coded test stains",
+  title: { absolute: "Stain Library: 105 coded test stains | Test Fab India" },
   description:
     "Browse 105 coded TFI test stains on cotton, polycotton and knitted cotton, plus in-house stains such as gutka and red soil. Filter by soil type and base fabric.",
   alternates: { canonical: "/stain-library" },

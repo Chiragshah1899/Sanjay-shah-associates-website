@@ -11,7 +11,7 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], var
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Test fabrics, stain swatches and dishwasher plates | Sanjay Shah & Associates",
+    default: "Sanjay Shah & Associates and Test Fab India: test fabrics, stained fabrics and stain tiles",
     template: "%s | Sanjay Shah & Associates",
   },
   description:

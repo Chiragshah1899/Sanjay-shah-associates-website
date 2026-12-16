@@ -391,3 +391,19 @@ html[data-three-d="on"] .film-still {
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
   padding-bottom: calc(var(--tooth) / 2 + 1.25rem);
 }
+
+/* ── Firm focus ───────────────────────────────────────────────────
+   On a firm's pages its colour carries every accent: indigo for
+   Sanjay Shah & Associates, turmeric for Test Fab India. */
+[data-firm="tfi"] {
+  --accent: var(--tfi);
+  --accent-ink: #ffffff;
+  --accent-soft: #efe0c4;
+  --focus: var(--tfi);
+}
+:root[data-light="uv"] [data-firm="tfi"] {
+  --accent-ink: #1a1405;
+  --accent-soft: #3a2f1a;
+}
+.firm-rule-ssa { box-shadow: inset 0 -3px 0 var(--ssa); }
+.firm-rule-tfi { box-shadow: inset 0 -3px 0 var(--tfi-mark); }

@@ -60,3 +60,6 @@ if (failed) process.exit(1);
 out.sort((a, b) => (a as { order: number }).order - (b as { order: number }).order);
 writeFileSync("src/data/products.generated.json", JSON.stringify(out));
 console.log(`✓ ${out.length} products → src/data/products.generated.json`);
+// The header needs to know, on any product page, which firm the product belongs to.
+const tfi = out.filter((p) => ["stains", "plates"].includes((p as { family: string }).family)).map((p) => (p as { slug: string }).slug);
+writeFileSync("src/data/tfi-slugs.generated.json", JSON.stringify(tfi));

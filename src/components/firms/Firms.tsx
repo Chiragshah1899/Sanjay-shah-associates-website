@@ -163,7 +163,7 @@ export function TileMatrix({ compact = false }: { compact?: boolean }) {
 export const STATEMENTS = [
   { title: "Vision", body: "Every laboratory can trust that its test material is not the variable in its result." },
   { title: "Mission", body: "Make test fabrics, yarns and stained materials that behave the same batch after batch, each coded so it can be reordered exactly." },
-  { title: "What we aim for", body: "A dye, a detergent or an enzyme judged on its own performance, not on the cloth it was tested on." },
+  { title: "Purpose", body: "A dye, a detergent or an enzyme judged on its own performance, not on the cloth it was tested on." },
 ];
 
 export function Statements() {
@@ -230,5 +230,39 @@ export function SisterFirm({ firm }: { firm: FirmId }) {
       </span>
       <span className="inline-flex min-h-12 items-center border-2 border-ink px-6 font-semibold group-hover:bg-ink group-hover:text-bg">Visit {F.short}</span>
     </Link>
+  );
+}
+
+const PANEL: Record<FirmId, { bg: string; tagline: string }> = {
+  ssa: { bg: "#253585", tagline: "The cloth that dyes are tested on." },
+  tfi: { bg: "#7a4806", tagline: "The stains that detergents are tested against." },
+};
+
+/** A firm as a full colour field: its promise, its ranges by use, and the way in. */
+export function FirmPanel({ firm }: { firm: FirmId }) {
+  const F = FIRMS[firm];
+  return (
+    <article className="flex flex-col px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16" style={{ background: PANEL[firm].bg }} aria-labelledby={`panel-${firm}`}>
+      <p className="code text-sm opacity-80">{F.short}</p>
+      <h3 id={`panel-${firm}`} className="mt-2 font-display text-4xl font-bold leading-[1.02] sm:text-5xl">
+        {F.name}
+      </h3>
+      <p className="mt-4 max-w-md font-display text-2xl leading-snug">{PANEL[firm].tagline}</p>
+      <p className="mt-2 text-sm opacity-80">{F.since}</p>
+      <ul className="mt-10 border-t border-white/30">
+        {rangesOf(firm).map((r) => (
+          <li key={r.id} className="border-b border-white/30 py-4">
+            <Link href={r.href} className="flex items-baseline justify-between gap-4 font-semibold underline-offset-4 hover:underline">
+              {r.title}
+              <span className="tnum text-sm font-normal opacity-80">{r.id === "tiles" ? "New range" : `${countOf(r.sel!)} items`}</span>
+            </Link>
+            {r.uses.length > 1 && <p className="mt-1 text-sm opacity-80">{r.uses.map((u) => u.label).join(", ")}</p>}
+          </li>
+        ))}
+      </ul>
+      <Link href={F.href} className="mt-10 inline-flex min-h-12 items-center self-start bg-white px-6 font-semibold" style={{ color: PANEL[firm].bg }}>
+        Go to {F.name}
+      </Link>
+    </article>
   );
 }

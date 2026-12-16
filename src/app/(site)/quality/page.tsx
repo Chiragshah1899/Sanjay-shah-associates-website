@@ -28,8 +28,8 @@ const SERVICES = [
   { t: "Stability analysis", d: "How a product holds up in storage over time." },
 ];
 
-/** The 3D scene beside each step: cloth being woven, Blue Wool under the lamp, a coded swatch, the sample book. */
-const STEP_SCENES = ["weave", "lab", "ambient", "catalogue"] as const;
+/** The quality page's own scene, Blue Wool references under the lamp, played in four parts. */
+const STEP_SCENES: [number, number][] = [[0, 0.25], [0.25, 0.5], [0.5, 0.75], [0.75, 1]];
 
 export default function Page() {
   const certs = certificates as Cert[];
@@ -69,7 +69,7 @@ export default function Page() {
           id="quality-film"
           label="Film"
           title="Make, check, label, trace"
-          stations={STEP_SCENES.map((scene) => ({ scene }))}
+          stations={STEP_SCENES.map((range) => ({ scene: "lab" as const, range }))}
           captions={STEPS.map((s) => ({
             kicker: s.n,
             title: s.t,

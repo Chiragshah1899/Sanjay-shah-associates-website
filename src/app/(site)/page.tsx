@@ -1,15 +1,29 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Story } from "@/components/story/Story";
-import { Swatch } from "@/components/Swatch";
-import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { Confirm } from "@/components/Confirm";
 import { FirmMark } from "@/components/FirmMark";
-import { FirmTag, RangeList, Statements } from "@/components/firms/Firms";
-import { allStains } from "@/data";
+import { FirmPanel, RangeList, STATEMENTS } from "@/components/firms/Firms";
+import { People } from "@/components/firms/People";
+import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { PageStory } from "@/components/pagestory/PageStory";
+import { FIRMS, SITE } from "@/lib/site";
+
+/** Shown when 3D is off: the same two swatches, drawn flat. */
+function PairStill() {
+  return (
+    <figure className="flex h-full items-center justify-center gap-6 border border-line bg-surface p-8" aria-label="Illustration: a swatch dyed indigo beside a white swatch with one even turmeric-coloured circular stain">
+      <svg viewBox="0 0 100 130" className="w-[38%]" aria-hidden>
+        <rect width="100" height="130" fill="#253585" />
+      </svg>
+      <svg viewBox="0 0 100 130" className="w-[38%]" aria-hidden>
+        <rect width="100" height="130" fill="var(--fabric)" />
+        <circle cx="50" cy="65" r="27" fill="#b0700f" opacity="0.9" />
+      </svg>
+      <figcaption className="sr-only">Illustration</figcaption>
+    </figure>
+  );
+}
 
 export default function Home() {
-  const asian = allStains.filter((s) => s.asian).slice(0, 12);
-
   return (
     <>
       <script
@@ -19,59 +33,92 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "Sanjay Shah & Associates",
-            subOrganization: { "@type": "Organization", name: "Test Fab India", url: "https://www.sanjayshahassociates.com/test-fab-india" },
-            url: "https://www.sanjayshahassociates.com",
-            logo: "https://www.sanjayshahassociates.com/brand/ssa-logo.png",
+            url: SITE.url,
+            logo: `${SITE.url}/brand/ssa-logo.png`,
             foundingDate: "1982",
-            email: "karan@sanjayshahassociates.com",
-            telephone: "+91 70169 27135",
-            address: { "@type": "PostalAddress", streetAddress: "Plot No. A1/47, 100 Shed Area, Degam Road, GIDC", addressLocality: "Vapi", addressRegion: "Gujarat", postalCode: "396195", addressCountry: "IN" },
+            email: SITE.emails[0],
+            telephone: SITE.phone.display,
+            subOrganization: { "@type": "Organization", name: "Test Fab India", url: `${SITE.url}/test-fab-india` },
+            address: { "@type": "PostalAddress", streetAddress: SITE.address.street, addressLocality: "Vapi", addressRegion: "Gujarat", postalCode: "396195", addressCountry: "IN" },
           }),
         }}
       />
-      <Story />
 
-      {/* ── Our associates: the two firms ─────────────────────────── */}
-      <section id="associates" aria-labelledby="assoc-h" className="mx-auto mt-16 max-w-[1440px] scroll-mt-20 px-4 sm:px-6 lg:px-10">
-        <div className="grid gap-6 md:grid-cols-12 md:items-end">
-          <h2 id="assoc-h" className="font-display text-4xl font-semibold leading-tight md:col-span-6 sm:text-5xl">
-            Two firms, one family business in Vapi
+      {/* ── Hero: the two firms, as two swatches ─────────────────── */}
+      <section aria-labelledby="hero-h" className="mx-auto grid max-w-[1440px] gap-10 px-4 pt-10 pb-6 sm:px-6 md:grid-cols-12 md:items-center lg:min-h-[calc(100svh-4rem)] lg:px-10">
+        <div className="md:col-span-6">
+          <h1 id="hero-h" className="font-display text-[2.6rem] font-bold leading-[0.98] tracking-tight sm:text-6xl xl:text-7xl">
+            White cloth for dyeing tests.
+            <span className="mt-2 block text-tfi">Stained cloth for wash tests.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg text-muted">
+            Two family firms in GIDC Vapi, India. Sanjay Shah &amp; Associates supplies the fabrics, yarns and standard materials that dyes are tested on. Test Fab
+            India makes the stained fabrics and stain tiles that detergents are tested against.
+          </p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {(["ssa", "tfi"] as const).map((f) => (
+              <Link
+                key={f}
+                href={FIRMS[f].href}
+                className="group flex min-h-24 flex-col justify-between p-4 text-white"
+                style={{ background: f === "ssa" ? "#253585" : "#7a4806" }}
+              >
+                <span className="font-display text-lg font-semibold leading-tight group-hover:underline">{FIRMS[f].name}</span>
+                <span className="mt-2 text-sm opacity-85">{f === "ssa" ? "RFD fabrics, yarns, standards" : "Stain fabrics, monitors, tiles"}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="md:col-span-6">
+          <PageStory story="pair" className="h-[22rem] sm:h-[28rem] lg:h-[36rem]" fallback={<div className="h-[22rem] sm:h-[28rem]"><PairStill /></div>} />
+        </div>
+      </section>
+
+      {/* ── Vision, mission, purpose ─────────────────────────────── */}
+      <section id="vision" aria-labelledby="vmp-h" className="mt-10 scroll-mt-20 bg-ink text-bg">
+        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+          <h2 id="vmp-h" className="font-display text-3xl font-semibold sm:text-4xl">
+            Vision, mission and purpose
           </h2>
-          <p className="text-lg text-muted md:col-span-5 md:col-start-8">
-            Sanjay Shah &amp; Associates supplies the cloth and yarn that dyes are tested on. Test Fab India supplies the stains and soils that detergents are tested
-            against.
+          <dl className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
+            {STATEMENTS.map((s) => (
+              <div key={s.title} className="border-t-2 border-bg/40 pt-5">
+                <dt className="font-display text-lg font-semibold opacity-75">{s.title}</dt>
+                <dd className="mt-4 font-display text-2xl leading-snug sm:text-3xl">{s.body}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-10 flex flex-wrap items-center gap-2 text-xs opacity-75 [&_.code]:text-bg">
+            <Confirm ask="approval of the vision, mission and purpose wording" /> Draft wording, to be approved.
           </p>
         </div>
-        <div className="mt-10 grid gap-8 md:grid-cols-2">
-          <FirmTag firm="ssa" />
-          <FirmTag firm="tfi" />
+      </section>
+
+      {/* ── The two firms ───────────────────────────────────────── */}
+      <section id="associates" aria-labelledby="assoc-h" className="scroll-mt-20">
+        <h2 id="assoc-h" className="sr-only">
+          Our associates
+        </h2>
+        <div className="grid md:grid-cols-2">
+          <FirmPanel firm="ssa" />
+          <FirmPanel firm="tfi" />
         </div>
       </section>
 
-      {/* ── Vision, mission, aim ──────────────────────────────────── */}
-      <section aria-label="Vision, mission and what we aim for" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <Statements />
-      </section>
-
-      {/* ── Our products, classified by use ───────────────────────── */}
+      {/* ── Our products, by use ─────────────────────────────────── */}
       <section id="products" aria-labelledby="finder-h" className="mx-auto mt-24 max-w-[1440px] scroll-mt-20 px-4 sm:px-6 lg:px-10">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-5">
             <h2 id="finder-h" className="font-display text-4xl font-semibold">
-              Our products
+              Our products, by what you test
             </h2>
-            <p className="mt-3 text-muted">Five ranges, sorted by what you test with them. Each number is the count you will find in the catalogue.</p>
+            <p className="mt-3 text-muted">Each number is the count you will find behind the link.</p>
           </div>
           <form action="/products" className="flex gap-2 md:col-span-7" role="search">
             <label htmlFor="home-q" className="sr-only">
               Search by code, fibre or stain
             </label>
-            <input
-              id="home-q"
-              name="q"
-              placeholder="Code, fibre or stain, e.g. 104, wool, curry"
-              className="min-h-12 min-w-0 flex-1 border border-line-strong bg-panel px-4 text-base placeholder:text-muted"
-            />
+            <input id="home-q" name="q" placeholder="Code, fibre or stain, e.g. 104, wool, curry" className="min-h-12 min-w-0 flex-1 border border-line-strong bg-panel px-4 text-base placeholder:text-muted" />
             <button className="min-h-12 bg-ink px-6 font-semibold text-bg">Search</button>
           </form>
         </div>
@@ -96,97 +143,31 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* ── Asian stain library teaser ────────────────────────────── */}
-      <section aria-labelledby="asian-h" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      {/* ── People ───────────────────────────────────────────────── */}
+      <section aria-labelledby="people-h" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="text-xs uppercase tracking-[0.16em] text-muted">Test Fab India</p>
-            <h2 id="asian-h" className="mt-2 font-display text-4xl font-semibold leading-tight">
-              Stains from Indian and Asian kitchens.
-            </h2>
-            <p className="mt-4 text-muted">
-              Curry, dal rice, paneer makhani, palak paneer, chutneys, gutka and red soil. Everyday soils from South and South-East Asian homes, coded and made to repeat.
-            </p>
-            <Link href="/stain-library?collection=asian" className="mt-6 inline-block font-semibold text-accent underline underline-offset-4">
-              See the Asian collection →
-            </Link>
+            <h2 id="people-h" className="font-display text-4xl font-semibold leading-tight">A family business in Vapi, since 1982</h2>
+            <p className="mt-4 text-muted">Supplying fabrics for dye testing since 1982. Test Fab India was founded in 2020 for stained fabrics.</p>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+              <Link href="/about" className="font-semibold text-accent underline underline-offset-4">Our story</Link>
+              <Link href="/quality" className="font-semibold text-accent underline underline-offset-4">Quality and testing</Link>
+            </div>
           </div>
-          <ul className="grid grid-cols-3 gap-4 sm:grid-cols-4 md:col-span-8 md:grid-cols-6">
-            {asian.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/products/${p.slug}`} className="group block">
-                  <Swatch product={p} size="sm" showPhoto={false} className="transition-transform group-hover:-translate-y-1" />
-                  <p className="mt-2 code text-[11px] text-muted">{p.code ?? "In-house"}</p>
-                  <p className="text-sm leading-tight group-hover:underline">{p.name}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ── How a batch is made and checked ───────────────────────── */}
-      <section aria-labelledby="batch-h" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="grid gap-8 border-t-2 border-ink pt-8 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 id="batch-h" className="font-display text-4xl font-semibold leading-tight">How a batch is made and checked</h2>
-            <p className="mt-4 text-muted">The point of a test material is that the next batch behaves like the last.</p>
-            <Link href="/quality" className="mt-5 inline-block font-semibold text-accent underline underline-offset-4">Quality and our laboratory →</Link>
-          </div>
-          <ol className="grid gap-px border border-line bg-line sm:grid-cols-2 md:col-span-8 lg:grid-cols-4">
-            {[
-              ["01", "Prepare", "Yarn and cloth prepared ready for dyeing, or kept greige or dyed for auxiliary work."],
-              ["02", "Stain", "For Test Fab India: each stain applied to its specified base fabric."],
-              ["03", "Check", "In our own lab: GSM testers, colour fastness machines, spectrophotometers."],
-              ["04", "Code", "Every material has a code, so you can order the same one again."],
-            ].map(([n, h, d]) => (
-              <li key={n} className="bg-panel p-5">
-                <p className="tnum text-sm text-muted">{n}</p>
-                <h3 className="mt-1 font-display text-xl font-semibold">{h}</h3>
-                <p className="mt-2 text-sm text-muted">{d}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ── Company story ─────────────────────────────────────────── */}
-      <section aria-labelledby="story-h" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="grid gap-8 md:grid-cols-12">
-          <div className="relative aspect-[4/3] overflow-hidden border border-line md:col-span-5">
-            <Image src="/photos/yarn-cones.jpg" alt="White yarn cones on a creel" fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover" />
-          </div>
-          <div className="md:col-span-6 md:col-start-7">
-            <h2 id="story-h" className="font-display text-4xl font-semibold leading-tight">A family business in Vapi, since 1982</h2>
-            <ol className="mt-6 border-t border-line">
-              {[
-                ["1976", "Hasmukh M. Shah starts Kiran Threads, bleaching and mercerizing yarn."],
-                ["1982", "We begin supplying fabrics for dye testing."],
-                ["2020", "Karan Shah founds Test Fab India for stain fabrics."],
-                ["Today", "Sanjay Shah, Managing Director. Karan Shah, CEO. Akshat Katiyar, Head of Research and Development."],
-              ].map(([y, d]) => (
-                <li key={y} className="grid grid-cols-[5rem_1fr] gap-4 border-b border-line py-3">
-                  <span className="tnum font-semibold">{y}</span>
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ol>
-            <Link href="/about" className="mt-5 inline-block font-semibold text-accent underline underline-offset-4">Our story →</Link>
+          <div className="md:col-span-8">
+            <People />
           </div>
         </div>
       </section>
 
       {/* ── Dealer invitation ─────────────────────────────────────── */}
-      <section aria-labelledby="dealer-h" className="mt-24 bg-ink text-bg">
-        <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-14 sm:px-6 md:grid-cols-12 lg:px-10">
-          <div className="md:col-span-7">
-            <p className="text-xs uppercase tracking-[0.16em] opacity-80">Dealers wanted</p>
-            <h2 id="dealer-h" className="mt-2 font-display text-4xl font-semibold leading-tight">Represent us in Bangladesh, Vietnam, Sri Lanka or the Gulf.</h2>
-            <p className="mt-4 max-w-xl opacity-85">We are looking for partners who know the dye, textile and detergent laboratories in their market. Turkey and Europe follow.</p>
+      <section aria-labelledby="dealer-h" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-y-2 border-ink py-10">
+          <div className="max-w-2xl">
+            <h2 id="dealer-h" className="font-display text-3xl font-semibold leading-tight">Represent us in Bangladesh, Vietnam, Sri Lanka or the Gulf.</h2>
+            <p className="mt-3 text-muted">We are looking for partners who know the dye, textile and detergent laboratories in their market.</p>
           </div>
-          <div className="flex items-end md:col-span-5 md:justify-end">
-            <Link href="/dealers" className="inline-flex min-h-12 items-center bg-bg px-6 font-semibold text-ink">Apply to become a dealer</Link>
-          </div>
+          <Link href="/dealers" className="inline-flex min-h-12 items-center border-2 border-ink px-6 font-semibold hover:bg-ink hover:text-bg">Apply to become a dealer</Link>
         </div>
       </section>
 
@@ -195,8 +176,10 @@ export default function Home() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="enq-h" className="font-display text-4xl font-semibold leading-tight">Ask us about a material</h2>
-            <p className="mt-4 text-muted">Tell us what you test and we will suggest the right fabric, stain or plate. Or call {" "}
-              <a className="tnum underline" href="tel:+917016927135">+91 70169 27135</a>.</p>
+            <p className="mt-4 text-muted">
+              Tell us what you test and we will suggest the right fabric, stain or tile. Or call{" "}
+              <a className="tnum underline" href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>.
+            </p>
           </div>
           <div className="lg:col-span-8">
             <EnquiryForm form="contact" fields={["company", "country", "application", "message"]} required={["country", "message"]} messageLabel="What do you need?" submitLabel="Send" event="contact-sent" />

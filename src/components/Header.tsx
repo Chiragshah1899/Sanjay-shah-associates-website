@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { firmForPath } from "@/lib/firm-route";
 import { FIRMS, NAV, type FirmId } from "@/lib/site";
 import { useEnquiry } from "@/lib/stores";
 import { FirmMark } from "./FirmMark";
@@ -13,18 +14,13 @@ export function Header() {
   const pathname = usePathname();
   const items = useEnquiry();
   const [open, setOpen] = useState(false);
+  const firm = firmForPath(pathname);
   
 
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-line bg-bg/92 backdrop-blur-[2px]">
+    <header className={`site-header sticky top-0 z-40 border-b border-line bg-bg/92 backdrop-blur-[2px] ${firm ? `firm-rule-${firm}` : ""}`}>
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-2 px-3 sm:gap-4 sm:px-6 lg:px-10">
-        <Link href="/" className="flex min-w-0 shrink items-center gap-2 sm:gap-3">
-          <Image src="/brand/ssa-logo.png" alt="" width={28} height={31} priority />
-          <span className="leading-none">
-            <span className="block font-display text-[13px] font-semibold sm:text-[15px]">Sanjay Shah &amp; Associates</span>
-            <span className="mt-1 block text-[11px] uppercase tracking-[0.16em] text-muted">Test Fab India</span>
-          </span>
-        </Link>
+        <Brand firm={firm} />
 
         <nav aria-label="Main" className="ms-6 hidden flex-1 lg:block">
           <ul className="flex flex-wrap items-center gap-x-5 text-[14px]">
@@ -36,7 +32,10 @@ export function Header() {
                     href={n.href}
                     aria-current={active ? "page" : undefined}
                     title={n.firm ? FIRMS[n.firm].name : undefined}
-                    className={`inline-flex items-center gap-1.5 py-2 underline-offset-[6px] hover:underline ${active ? "underline decoration-2" : ""}`}
+                    className={`inline-flex items-center gap-1.5 py-2 underline-offset-[6px] hover:underline ${active ? "underline decoration-2" : ""} ${
+                      n.firm && firm === n.firm ? "font-semibold underline decoration-2" : n.firm && firm ? "text-muted" : ""
+                    }`}
+                    style={n.firm && firm === n.firm ? { textDecorationColor: n.firm === "ssa" ? "var(--ssa)" : "var(--tfi-mark)" } : undefined}
                   >
                     {n.firm && <FirmMark firm={n.firm} />}
                     {n.label}
@@ -102,3 +101,38 @@ export function Header() {
   );
 }
 
+
+/** The name that leads the header: the firm whose pages these are, or both on shared pages. */
+function Brand({ firm }: { firm: FirmId | null }) {
+  if (firm === "tfi")
+    return (
+      <Link href={FIRMS.tfi.href} className="flex min-w-0 shrink items-center gap-2 sm:gap-3">
+        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center font-display text-[11px] font-bold text-white" style={{ background: "var(--tfi-mark)" }}>
+          TFI
+        </span>
+        <span className="leading-none">
+          <span className="block font-display text-[15px] font-semibold sm:text-[17px]">Test Fab India</span>
+          <span className="mt-1 block text-[11px] text-muted">Stain fabrics, monitors and tiles</span>
+        </span>
+      </Link>
+    );
+  if (firm === "ssa")
+    return (
+      <Link href={FIRMS.ssa.href} className="flex min-w-0 shrink items-center gap-2 sm:gap-3">
+        <Image src="/brand/ssa-logo.png" alt="" width={28} height={31} priority />
+        <span className="leading-none">
+          <span className="block font-display text-[15px] font-semibold sm:text-[17px]">Sanjay Shah &amp; Associates</span>
+          <span className="mt-1 block text-[11px] text-muted">Ready-for-dyeing fabrics, yarns and standards</span>
+        </span>
+      </Link>
+    );
+  return (
+    <Link href="/" className="flex min-w-0 shrink items-center gap-2 sm:gap-3">
+      <Image src="/brand/ssa-logo.png" alt="" width={28} height={31} priority />
+      <span className="leading-none">
+        <span className="block font-display text-[13px] font-semibold sm:text-[15px]">Sanjay Shah &amp; Associates</span>
+        <span className="mt-1 block font-display text-[12px] font-semibold text-tfi sm:text-[13px]">&amp; Test Fab India</span>
+      </span>
+    </Link>
+  );
+}

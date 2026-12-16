@@ -7,7 +7,7 @@ import { Film } from "@/components/film/Film";
 import { stainReel } from "@/components/film/reels";
 
 export const metadata: Metadata = {
-  title: "Stained fabrics for detergent and enzyme testing",
+  title: { absolute: "Stained fabrics for detergent and enzyme testing | Test Fab India" },
   description:
     "Test Fab India stained fabrics: 105 coded stains on cotton, polycotton and knitted cotton, Indian and Asian food stains, in-house stains and custom multi-stain monitors.",
   alternates: { canonical: "/products/stained-fabrics" },

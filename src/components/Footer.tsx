@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FIRMS, NAV, SITE, type FirmId } from "@/lib/site";
 import { FirmMark } from "./FirmMark";
+import { MotionToggle } from "./MotionToggle";
 
 const FIRM_LINKS: Record<FirmId, { href: string; label: string }[]> = {
   ssa: [
@@ -84,9 +85,12 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-4 px-4 py-5 text-xs text-muted sm:px-6 lg:px-10">
           <p>© Sanjay Shah &amp; Associates and Test Fab India, Vapi.</p>
-          <Link href="/privacy" className="underline">
-            Privacy policy
-          </Link>
+          <div className="flex gap-5">
+            <MotionToggle />
+            <Link href="/privacy" className="underline">
+              Privacy policy
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

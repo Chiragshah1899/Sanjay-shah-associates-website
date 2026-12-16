@@ -3,13 +3,12 @@ import { Confirm } from "@/components/Confirm";
 import { FamilyHeader } from "@/components/FamilyList";
 import { TileMatrix } from "@/components/firms/Firms";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { SceneStill } from "@/components/story/SceneStill";
 import { PageStory } from "@/components/pagestory/PageStory";
 import { Film } from "@/components/film/Film";
 import { plateReel } from "@/components/film/reels";
 
 export const metadata: Metadata = {
-  title: "Stain tiles for hand and machine dishwashing tests",
+  title: { absolute: "Stain tiles for hand and machine dishwashing tests | Test Fab India" },
   description:
     "Test Fab India stain tiles and soiled ceramic plates, sorted by wash method (hand or machine) and tile material (glass, steel, melamine, ceramic), for comparing dishwashing products.",
   alternates: { canonical: "/products/stain-tiles" },
@@ -44,8 +43,14 @@ export default function Page() {
               label={false}
               className="aspect-[4/3] border border-line bg-surface"
               fallback={
-                <div className="aspect-[4/3] border border-line">
-                  <SceneStill n={7} />
+                <div className="flex aspect-[4/3] items-center justify-center gap-[4%] border border-line bg-surface p-6" role="img" aria-label="Illustration: glass, steel and melamine tiles, each with one even round layer of food soil">
+                  {[["#cfdde4", "Glass"], ["#b5b8bb", "Steel"], ["#f1efe7", "Melamine"]].map(([c, n]) => (
+                    <svg key={n} viewBox="0 0 100 116" className="w-[28%]" aria-hidden>
+                      <rect width="100" height="100" fill={c} stroke="#8b918f" strokeWidth="1" />
+                      <circle cx="50" cy="50" r="34" fill="#d9a637" opacity="0.9" />
+                      <text x="50" y="114" textAnchor="middle" fontSize="10" fill="currentColor">{n}</text>
+                    </svg>
+                  ))}
                 </div>
               }
             />

@@ -10,7 +10,7 @@ import { catalogueHref, RANGES, soilGroups, standardStains } from "@/lib/firms";
 import { FIRMS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Test Fab India: stained fabrics, stain monitors and stain tiles",
+  title: { absolute: "Test Fab India: stained fabrics, stain monitors and stain tiles" },
   description:
     "Coded stained fabrics for detergent, enzyme and bleach testing, sorted by soil type, standard or customised multi-stain monitors, and stain tiles for hand and machine dishwashing tests. Vapi, India.",
   alternates: { canonical: "/test-fab-india" },
@@ -42,7 +42,7 @@ export default function Page() {
               </a>
             </div>
           </div>
-          <PageStory story="soils" className="h-80 md:col-span-6 md:h-[30rem]" />
+          <PageStory story="apply" className="h-80 md:col-span-6 md:h-[30rem]" />
         </header>
 
         <section aria-labelledby="ranges-h" className="mt-16">
@@ -134,14 +134,14 @@ export default function Page() {
       <Film
         id="tfi-film"
         label="Film"
-        title="From one stain to a full test"
-        intro="Scroll from a single soil to a monitor, the library and the stain tiles."
-        stations={[{ scene: "stains" }, { scene: "monitor" }, { scene: "wall" }, { scene: "tiles" }]}
+        title="How a stained fabric is made"
+        intro="Illustration of the idea, not of our machinery: clean cloth goes in, and each stain is applied as one even circle."
+        stations={[{ scene: "apply", range: [0, 0.2] }, { scene: "apply", range: [0.15, 0.45] }, { scene: "apply", range: [0.4, 0.75] }, { scene: "apply", range: [0.7, 1] }]}
         captions={[
-          { kicker: "Soils", title: "Nine kinds of soil", body: "Starch, protein, fat, bleachable, food, particulate, sebum, cosmetic and dye stains, each coded.", href: "#stains", linkLabel: "Stains by soil type" },
-          { kicker: "Monitors", title: "Many stains on one carrier", body: "A multi-stain monitor puts the soils you care about side by side in one wash.", href: "/custom-stain-monitor", linkLabel: "Build a monitor" },
-          { kicker: "Library", title: "Every stain, in one place", body: "Browse every stain and filter by soil type and base fabric.", href: "/stain-library", linkLabel: "Open the Stain Library" },
-          { kicker: "Tiles", title: "Stain tiles for dishwashing", body: "Soiled tiles and plates for hand and machine dishwashing tests.", href: "#tiles", linkLabel: "See stain tiles" },
+          { kicker: "Cloth", title: "Clean base fabric", body: "Cotton, polycotton or knitted cotton, chosen for the test." },
+          { kicker: "Stain", title: "Applied evenly", body: "Each stain goes on as one uniform circle, so every swatch starts the same.", href: "#stains", linkLabel: "Stains by soil type" },
+          { kicker: "Range", title: "Nine kinds of soil", body: "Starch, protein, fat, bleachable, food, particulate, sebum, cosmetic and dye stains, each coded.", href: "/stain-library", linkLabel: "Open the Stain Library" },
+          { kicker: "Test", title: "Ready for your wash", body: "Single stains, or many on one carrier as a multi-stain monitor.", href: "/custom-stain-monitor", linkLabel: "Build a monitor" },
         ]}
       />
 
