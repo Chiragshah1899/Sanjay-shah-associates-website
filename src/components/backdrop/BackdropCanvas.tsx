@@ -62,10 +62,11 @@ function Field({ phone }: { phone: boolean }) {
           x: side * (edge + hash(i + 11) * (1 - edge)),
           y: (i / n) * SPAN + hash(i + 7) * 1.2,
           z,
-          rx: (hash(i + 5) - 0.5) * 0.9,
-          ry: hash(i + 9) * Math.PI,
+          rx: (hash(i + 5) - 0.5) * 0.3,
+          ry: (hash(i + 9) - 0.5) * 0.4,
           spin: (hash(i + 13) - 0.5) * 2.4,
-          stain: [(hash(i + 17) - 0.5) * 0.5, (hash(i + 19) - 0.5) * 0.6, 0.12 + hash(i + 23) * 0.14],
+          // One even, centred circle: stains are applied uniformly on cloth.
+          stain: [0, 0, 0.26 + hash(i + 23) * 0.08],
         };
       }),
     [n],
@@ -169,7 +170,8 @@ function Field({ phone }: { phone: boolean }) {
       // x is a fraction of the visible half-width at that depth.
       g.position.set(it.x * halfW * (10 - it.z) * 0.95, y, it.z);
       const turn = (y - c.y) * 0.22 * it.spin;
-      g.rotation.set(it.rx + turn * 0.4, it.ry + turn, turn * 0.15);
+      // Stay close to facing the viewer so the stain reads as a circle, not an oval.
+      g.rotation.set(it.rx + turn * 0.15, it.ry + Math.max(-0.35, Math.min(0.35, turn * 0.3)), turn * 0.15);
     });
     threads.forEach((l, i) => {
       const y0 = (i / threads.length) * SPAN;
