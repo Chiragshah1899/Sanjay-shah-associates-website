@@ -25,7 +25,7 @@ import {
   yarnMaterial,
 } from "@/components/story/three/scenes";
 import { TILES } from "@/components/story/three/tiles";
-import type { PageShared } from "./PageCanvas";
+import type { PageShared } from "./types";
 import type { StoryId } from "./registry";
 
 /*

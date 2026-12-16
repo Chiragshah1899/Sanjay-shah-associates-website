@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FilmStage } from "./FilmStage";
+import { chapter } from "@/components/world/chapter";
 import type { FilmStation } from "./types";
 
 export type FilmCaption = {
@@ -14,19 +14,16 @@ export type FilmCaption = {
 };
 
 /**
- * A scroll film: a pinned 3D stage the products pass through, with captions
- * that scroll over it. Full width, so place it outside the page container.
- * With 3D off it is a plain list on the same dark band (captions and stills).
+ * A run of chapters in the page's 3D movie: each caption is a stop, and the
+ * world behind the page shows its station's scene while it is read.
+ * With 3D off it is a plain list, with a still beside each caption.
  */
 export function Film({ id, label, title, intro, stations, captions }: { id: string; label: string; title: string; intro?: ReactNode; stations: FilmStation[]; captions: FilmCaption[] }) {
   return (
-    <section data-story data-film aria-labelledby={`${id}-h`} className="film relative mt-16">
+    <section data-film aria-labelledby={`${id}-h`} className="film relative mt-16">
       <a href={`#${id}-end`} className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-20 focus:z-30 focus:bg-panel focus:px-3 focus:py-2">
         Skip the film
       </a>
-      <div className="film-stage page-story-slot sticky top-0 z-0 h-[100svh]">
-        <FilmStage stations={stations} label={label} />
-      </div>
       <div className="film-content relative z-10">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <header className="film-head py-12">
@@ -38,7 +35,7 @@ export function Film({ id, label, title, intro, stations, captions }: { id: stri
           </header>
           <ol>
             {captions.map((c, i) => (
-              <li key={i} data-film-block className="film-block">
+              <li key={i} {...(stations[i] ? chapter(stations[i].scene, stations[i].range, stations[i].look) : {})} className="film-block">
                 <div className="film-card flex max-w-md gap-5">
                   {c.still && <div className="film-still w-24 shrink-0">{c.still}</div>}
                   <div>

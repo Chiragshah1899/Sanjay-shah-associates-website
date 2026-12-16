@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getProduct, productTitle } from "@/data";
 import { PageStory } from "@/components/pagestory/PageStory";
+import { chapter } from "@/components/world/chapter";
 
 export const metadata: Metadata = {
   title: "Find test materials by standard: ISO 105, AATCC, IS 5785, dishwashing",
@@ -86,10 +87,10 @@ export default function Page() {
             </ul>
           </nav>
         </div>
-        <PageStory story="greyscale" className="h-64 md:h-[360px] md:col-span-5" />
+        <PageStory story="greyscale" range={[0, 0.5]} className="h-64 md:h-[360px] md:col-span-5" />
       </div>
-      {GROUPS.map((g) => (
-        <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="mt-14 scroll-mt-24">
+      {GROUPS.map((g, i) => (
+        <section key={g.id} {...chapter(i % 2 ? "greyscale" : "multifibre", i % 2 ? [0.5, 1] : undefined)} id={g.id} aria-labelledby={`${g.id}-h`} className="mt-14 scroll-mt-24">
           <h2 id={`${g.id}-h`} className="border-b-2 border-ink pb-2 font-display text-2xl font-semibold">{g.title}</h2>
           <p className="mt-2 text-muted">{g.intro}</p>
           <div className="mt-4 overflow-x-auto">

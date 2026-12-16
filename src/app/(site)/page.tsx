@@ -5,6 +5,8 @@ import { FirmPanel, RangeList, STATEMENTS } from "@/components/firms/Firms";
 import { People } from "@/components/firms/People";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { PageStory } from "@/components/pagestory/PageStory";
+import { Beat } from "@/components/world/Beat";
+import { chapter } from "@/components/world/chapter";
 import { FIRMS, SITE } from "@/lib/site";
 
 /** Shown when 3D is off: the same two swatches, drawn flat. */
@@ -74,8 +76,39 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── The story: from yarn to a washed stain, as the camera travels ── */}
+      <div aria-label="How our materials are made and used" className="story-beats mx-auto max-w-[1440px]">
+        <Beat id="beat-yarn" scene="yarn" range={[0, 0.5]} firm="ssa" title="It starts with yarn." href="/products/test-fabrics-and-yarns" linkLabel="Yarns and skeins">
+          Cone yarns, weighed skeins and hanks, for labs that dye yarn before it is ever woven.
+        </Beat>
+        <Beat id="beat-weave" scene="yarn" range={[0.5, 1]} firm="ssa" title="Woven into cloth that takes dye evenly." href="/products/test-fabrics-and-yarns" linkLabel="Ready-for-dyeing fabrics">
+          Woven, knitted and terry fabrics, scoured and bleached so nothing on the cloth gets in the way of the dye.
+        </Beat>
+        <Beat id="beat-dye" scene="dyebath" firm="ssa" title="Into the dye bath." href="/sanjay-shah-associates" linkLabel="Fabrics by what you test">
+          Dyeing trials, auxiliary tests, printing and the cloth for shade cards.
+        </Beat>
+        <Beat id="beat-standards" scene="multifibre" firm="ssa" title="Judged against the standards." href="/products/standard-test-materials" linkLabel="Standard test materials">
+          Multifibre adjacent fabrics, grey scales, Blue Wool references and crocking cloth for colour fastness tests.
+        </Beat>
+        <Beat id="beat-apply" scene="apply" firm="tfi" title="Then the stain goes on, as one even circle." href="/test-fab-india" linkLabel="How Test Fab India works">
+          Test Fab India applies each soil to clean cloth evenly, so every swatch of a batch starts the wash the same.
+        </Beat>
+        <Beat id="beat-soils" scene="stains" range={[0, 0.6]} firm="tfi" title="Nine kinds of soil." href="/products/stained-fabrics" linkLabel="Stained fabrics">
+          Starch, protein and fat for enzyme tests; tea, coffee and fruit for bleach; food, sebum, cosmetics and particulate soil for general detergency.
+        </Beat>
+        <Beat id="beat-wash" scene="stains" range={[0.6, 1]} firm="tfi" title="The wash shows the difference." href="/stain-library" linkLabel="Open the Stain Library">
+          Some stains fade, others hold. What changes is down to the detergent under test, not to the cloth.
+        </Beat>
+        <Beat id="beat-tiles" scene="tiles" firm="tfi" title="The same idea, on a tile." href="/products/stain-tiles" linkLabel="Stain tiles">
+          Glass, steel and melamine tiles with food soil, for hand and machine dishwashing tests.
+        </Beat>
+        <Beat id="beat-vapi" scene="vapi" title="Made in GIDC Vapi, India." href="/contact" linkLabel="Visit or call us">
+          Sanjay Shah &amp; Associates since 1982, Test Fab India since 2020, both run by one family in Vapi.
+        </Beat>
+      </div>
+
       {/* ── Vision, mission, purpose ─────────────────────────────── */}
-      <section id="vision" aria-labelledby="vmp-h" className="mt-10 scroll-mt-20 bg-ink text-bg">
+      <section id="vision" aria-labelledby="vmp-h" className="relative mt-10 scroll-mt-20 bg-ink text-bg">
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
           <h2 id="vmp-h" className="font-display text-3xl font-semibold sm:text-4xl">
             Vision, mission and purpose
@@ -144,7 +177,7 @@ export default function Home() {
       </section>
 
       {/* ── People ───────────────────────────────────────────────── */}
-      <section aria-labelledby="people-h" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <section {...chapter("timeline")} aria-labelledby="people-h" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-4">
             <h2 id="people-h" className="font-display text-4xl font-semibold leading-tight">A family business in Vapi, since 1982</h2>
@@ -161,7 +194,7 @@ export default function Home() {
       </section>
 
       {/* ── Dealer invitation ─────────────────────────────────────── */}
-      <section aria-labelledby="dealer-h" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <section {...chapter("routes")} aria-labelledby="dealer-h" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6 border-y-2 border-ink py-10">
           <div className="max-w-2xl">
             <h2 id="dealer-h" className="font-display text-3xl font-semibold leading-tight">Represent us in Bangladesh, Vietnam, Sri Lanka or the Gulf.</h2>
@@ -172,7 +205,7 @@ export default function Home() {
       </section>
 
       {/* ── Enquiry ──────────────────────────────────────────────── */}
-      <section id="enquire" aria-labelledby="enq-h" className="mx-auto mt-24 max-w-[1440px] scroll-mt-20 px-4 sm:px-6 lg:px-10">
+      <section {...chapter("ambient")} id="enquire" aria-labelledby="enq-h" className="mx-auto mt-24 max-w-[1440px] scroll-mt-20 px-4 sm:px-6 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="enq-h" className="font-display text-4xl font-semibold leading-tight">Ask us about a material</h2>

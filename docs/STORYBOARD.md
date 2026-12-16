@@ -1,8 +1,28 @@
-# 3D scenes: one per page
+# 3D: every page is one scroll movie
 
-The home page opens with two swatches side by side: on the left, a white ready-for-dyeing swatch takes up indigo dye (Sanjay Shah & Associates); on the right, a swatch carries one even, circular stain that a passing sheet of water washes lighter (Test Fab India). Every stain drawn anywhere on the site is a uniform circle, because that is how the stains are applied on cloth.
+One 3D world is fixed behind the whole page, from the top to the footer (`src/components/world/`). The page's own sections are its chapters. As a chapter comes to the middle of the screen the camera arrives at its scene; between chapters it travels down a rail that runs back into a haze in the page's own colour, so the scenes seem to come out of the page. While lists, tables and forms fill the screen the haze thickens and the world recedes; it clears again for the next chapter. Scrolling up plays everything in reverse. How to add or change a page's story: `.claude/skills/page-scroll-world/SKILL.md`.
 
-Visitors can turn 3D off with "Show still images" in the footer (remembered on that device, and "Show 3D scenes" turns it back on). 3D is also off with reduced motion, without WebGL, with Data Saver or without JavaScript.
+Every stain drawn anywhere is one even circle, because that is how Test Fab India applies stains on cloth. Every scene is labelled "Illustration, scene i of n".
+
+Visitors can turn 3D off with "Show still images" in the footer (remembered on that device; "Show 3D scenes" turns it back on). 3D is also off with reduced motion, without WebGL, with Data Saver or without JavaScript; then the page reads as normal text with still illustrations.
+
+## The home story
+
+| Chapter | Scene | Caption |
+| --- | --- | --- |
+| Hero | Two swatches: white cloth dyes indigo; beside it one even circular stain washes lighter | White cloth for dyeing tests. Stained cloth for wash tests. |
+| Yarn | A cone unwinds | It starts with yarn. |
+| Weave | The yarn weaves into cloth | Woven into cloth that takes dye evenly. |
+| Dye bath | Swatches dip and come out dyed, then fan out like a shade card | Into the dye bath. |
+| Standards | Dye climbs a multifibre strip; a grey scale assembles | Judged against the standards. |
+| Apply | Clean cloth runs under a ring that presses on one even circular stain | Then the stain goes on, as one even circle. |
+| Soils | Nine stains soak in | Nine kinds of soil. |
+| Wash | A wash passes; some stains fade, others hold | The wash shows the difference. |
+| Tiles | Glass, steel and melamine tiles take food soil, then wash | The same idea, on a tile. |
+| Vapi | The globe closes in on Vapi | Made in GIDC Vapi, India. |
+| Family | 1976 cone, 1982 cloth, 2020 stain | A family business in Vapi, since 1982 |
+| Dealers | Routes arc out from Vapi | Represent us |
+| Enquiry | A swatch on its clip | Ask us about a material |
 
 ## Firm focus
 
@@ -17,9 +37,9 @@ Code: `src/components/story/three/` (shared materials, camera and atmosphere), `
 - **Type.** Archivo at semi-expanded width (headings), IBM Plex Sans (text), IBM Plex Mono with tabular figures (codes).
 - **Layout.** Sample book: hairline rules, specification rows, pinked swatch edges, codes set in mono.
 
-## Every other page: one storyline each (as built)
+## Every other page: its own story
 
-Each page places a 3D scene in its own layout with `<PageStory story="…" />` (`src/components/pagestory/`): in the empty column beside the heading, or in a band under the introduction where a real photograph already fills that column. The scene plays as its slot crosses the screen and runs a short opening animation on load. It never sits behind text, tables or forms. Every slot is labelled "Illustration".
+Each page opens on its own scene, framed in the open space beside its heading (`<PageStory />` marks that space), and its later sections are further chapters (`chapter()` from `src/components/world/chapter.ts`). The table gives each page's opening scene; product pages and the lists that follow add more.
 
 | Page | Story |
 | --- | --- |
@@ -45,11 +65,11 @@ Each page places a 3D scene in its own layout with `<PageStory story="…" />` (
 | Thank you | A drop lands and soaks in |
 | 404 | The stain washes out |
 
-The same rules apply everywhere: no 3D with reduced motion, without WebGL, with Data Saver, without JavaScript, or after "Show still images". A boot script in the root layout sets `html[data-three-d]` before first paint, so a slot that will stay empty takes no space. Stain tiles and product pages show their still image instead. Scenes are drawn only when something moves (`frameloop="demand"`) and load after the page is idle.
+A boot script in the root layout sets `html[data-three-d]` before first paint, so a space that will stay empty takes no room when 3D is off. Stain tiles and product pages show their still image instead. The world draws only while something moves (`frameloop="demand"`), keeps one canvas across page changes and swaps in the new page's scenes when the browser is idle.
 
-## Films: 3D through the whole page (as built)
+## Films: runs of chapters
 
-Long pages also carry a scroll film (`src/components/film/`): a full-width, pinned dark stage where products stand on a rail running into the haze. Scrolling flies the camera from one product to the next; each turns to face you, plays its own short scene (a stain soaking in, dye climbing a strip, a plate being washed), and fades once the camera has passed. Captions are ordinary HTML that scroll over the stage. Product captions come straight from the product data (code, name, stain type, base fabric, uses) and link to the product page.
+Long pages also have a film (`src/components/film/Film.tsx`): a run of captions, each a chapter of the page's movie, one screen tall while 3D is on. With 3D off it is a plain list with a still beside each caption.
 
 | Page | Film |
 | --- | --- |
@@ -57,19 +77,10 @@ Long pages also carry a scroll film (`src/components/film/`): a full-width, pinn
 | Stained fabrics | Nine stain types, one coded stain of each |
 | Test fabrics and yarns | One material of each form: yarn, skein, woven, knitted, towel, tape |
 | Standard test materials | Every reference material we supply |
-| Sanjay Shah & Associates | From white cloth to shade card, in the page's own dye-bath scene |
+| Sanjay Shah & Associates | From white cloth to shade card, in the dye-bath scene |
 | Test Fab India | How a stained fabric is made: cloth, stain applied evenly, the range, ready for the wash |
 | Stain tiles | One plate, three moments |
-| About | The timeline scene: 1976, 1982, 2020, today |
+| About | The timeline: 1976, 1982, 2020, today |
 | Quality | Make, check, label, trace, in the lab scene |
 
-A "Skip the film" link comes first for keyboard users. With 3D off the film is a plain list on the same dark band, with an illustrated swatch beside each product. The stage loads when the film comes near and unloads when it is far, so a page holds at most two 3D canvases. To add a film, build its stations and captions (see `reels.tsx`) and place `<Film />` outside the page container.
-
 The catalogue also opens with "Start from your test": laundry and detergents, dyeing and auxiliaries, colour fastness, dishwashing. Each is a filtered view or the matching page, with a live count. The idea of organising by test comes from how established test-material suppliers group their ranges; nothing else was taken.
-
-
-## Backdrop and lens effects (as built)
-
-- **Page backdrop** (`src/components/backdrop/`): faint outlined swatches with a stain dot, and loose threads, hang in depth behind every page. Scrolling moves the camera down through them (half page speed at the middle plane), so near ones pass faster and each swatch turns as it goes by. Colours come from the page's light theme. It loads when the browser is idle, draws only while the page scrolls (`frameloop="demand"`), rests while a film fills the screen, and follows the same 3D switch as the stories (off for reduced motion, Data Saver, no WebGL or "Show still images").
-- **Lens effects** (`PostFX` in `story/three/cinema.tsx`), on the home story and the films: a soft glow on the brightest highlights, stronger under UV, and on desktop a shallow depth of field focused on the subject (the camera rig sets `S.focus`). Beams, dust and the floor grid are left out of the focus depth. If frames run long, the blur goes first, then the glow, then the home story drops to 1× pixels.
-- **Scroll cost**: films measure caption positions only when layout changes (ResizeObserver), not on every scroll event; the dark-header flag is written only when it flips; the film grain is static and unblended on phones.

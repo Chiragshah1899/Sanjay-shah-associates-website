@@ -20,7 +20,7 @@ const FIRM_LINKS: Record<FirmId, { href: string; label: string }[]> = {
 export function Footer() {
   const pages = [...NAV.filter((n) => !n.firm && !Object.values(FIRM_LINKS).flat().some((l) => l.href === n.href)), { href: "/knowledge", label: "Knowledge" }];
   return (
-    <footer className="mt-24 border-t border-line bg-surface">
+    <footer className="relative z-[1] mt-24 border-t border-line bg-surface">
       <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-5 lg:px-10">
         <div className="lg:col-span-2">
           <p className="font-display text-2xl font-semibold">Stained on purpose.</p>

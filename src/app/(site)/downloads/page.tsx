@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { PageStory } from "@/components/pagestory/PageStory";
+import { chapter } from "@/components/world/chapter";
 
 export const metadata: Metadata = {
   title: "Downloads: product guide and stain list",
@@ -22,7 +23,7 @@ export default function Page() {
           <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">Downloads</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">Free to download. No email needed. Generated from the same data as this website, so they match.</p>
         </div>
-        <PageStory story="book" className="h-64 md:h-[360px] md:col-span-5" />
+        <PageStory story="book" range={[0, 0.5]} className="h-64 md:h-[360px] md:col-span-5" />
       </div>
       <ul className="mt-10 border-t-2 border-ink">
         {FILES.map((f) => (
@@ -40,7 +41,7 @@ export default function Page() {
           </li>
         ))}
       </ul>
-      <section aria-labelledby="upd-h" className="mt-16 grid gap-8 lg:grid-cols-12">
+      <section {...chapter("book", [0.5, 1])} aria-labelledby="upd-h" className="mt-16 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 id="upd-h" className="font-display text-2xl font-semibold">Hear about new editions</h2>
           <p className="mt-2 text-muted">Optional. Leave your email and we will tell you when the lists change.</p>

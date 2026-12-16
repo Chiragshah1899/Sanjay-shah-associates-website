@@ -16,7 +16,7 @@ npm run build && npm start
 - `content/articles/`: Knowledge articles. `content/certificates.json`: certificates (section hidden while empty).
 - `src/lib/server/`: enquiry handling (database, email, spam checks, CRM webhook).
 - `src/components/story/`: shared 3D materials, camera and atmosphere (`three/`) and the 3D on/off preference (`capability.ts`).
-- `src/components/pagestory/`: the 3D scene each page places with `<PageStory story="…" />` (see `docs/STORYBOARD.md`).
+- `src/components/world/`: the 3D movie behind every page; chapters are marked with `chapter()` or `<PageStory />`. Scenes live in `src/components/pagestory/scenes.tsx`. See `docs/STORYBOARD.md` and `.claude/skills/page-scroll-world/`.
 - `src/components/film/`: scroll films, pinned 3D product reels on long pages; casts in `reels.tsx`.
 - `src/components/backdrop/`: the faint 3D field behind every page that moves with scroll.
 - `docs/STORYBOARD.md`: the eight-scene storyboard and design direction.

@@ -4,6 +4,7 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { SITE, whatsappHref } from "@/lib/site";
 import { PageStory } from "@/components/pagestory/PageStory";
 import { People } from "@/components/firms/People";
+import { chapter } from "@/components/world/chapter";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -26,9 +27,9 @@ export default function Page({ searchParams }: PageProps<"/contact">) {
             Sanjay Shah &amp; Associates and Test Fab India share one office in GIDC Vapi. Write, call or send a WhatsApp message, and the right person will reply.
           </p>
         </div>
-        <PageStory story="vapi" className="h-56 md:h-[260px] md:col-span-5" />
+        <PageStory story="vapi" range={[0, 0.6]} className="h-56 md:h-[260px] md:col-span-5" />
       </div>
-      <section aria-labelledby="people-h" className="mt-10">
+      <section {...chapter("timeline", [0.5, 1])} aria-labelledby="people-h" className="mt-10">
         <h2 id="people-h" className="font-display text-2xl font-semibold">People</h2>
         <div className="mt-4">
           <People contact />

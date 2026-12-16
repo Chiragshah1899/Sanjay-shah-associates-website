@@ -6,6 +6,7 @@ import { allStains, inHouseStains } from "@/data";
 import { pinkedClip } from "@/lib/pinked";
 import { StainWallInteractive, StainWallView } from "./StainWall";
 import { PageStory } from "@/components/pagestory/PageStory";
+import { chapter } from "@/components/world/chapter";
 
 export const metadata: Metadata = {
   title: { absolute: "Stain Library: 105 coded test stains | Test Fab India" },
@@ -42,7 +43,7 @@ export default function StainLibraryPage() {
           </p>
         </div>
         <div className="flex flex-col justify-end gap-3 md:col-span-5 md:items-end">
-          <PageStory story="wall" className="h-56 w-full md:h-[280px]" />
+          <PageStory story="wall" range={[0, 0.5]} className="h-56 w-full md:h-[280px]" />
           <Link href="/custom-stain-monitor" className="inline-flex min-h-12 items-center bg-accent px-6 font-semibold text-accent-ink">
             Build a custom stain monitor
           </Link>
@@ -53,7 +54,7 @@ export default function StainLibraryPage() {
       </header>
 
       {/* Featured: Indian and Asian collection */}
-      <section aria-labelledby="asian-h" className="mt-14 border border-line bg-surface">
+      <section {...chapter("stains", [0, 0.6])} aria-labelledby="asian-h" className="mt-14 border border-line bg-surface">
         <div className="grid md:grid-cols-12">
           <div className="relative p-6 md:col-span-4 md:p-8">
             <h2 id="asian-h" className="font-display text-3xl font-semibold leading-tight">The Indian and Asian collection</h2>
@@ -88,7 +89,7 @@ export default function StainLibraryPage() {
         </div>
       </section>
 
-      <section id="wall" aria-labelledby="wall-h" className="mt-16 scroll-mt-20">
+      <section {...chapter("wall", [0.5, 1])} id="wall" aria-labelledby="wall-h" className="mt-16 scroll-mt-20">
         <div className="mb-4 flex items-end justify-between">
           <h2 id="wall-h" className="font-display text-3xl font-semibold">All stains</h2>
           <p className="hidden text-xs text-muted sm:block">Swatch colours are indicative illustrations, not measured values.</p>
@@ -98,7 +99,7 @@ export default function StainLibraryPage() {
         </Suspense>
       </section>
 
-      <section className="mt-20 grid gap-6 border-t-2 border-ink pt-8 md:grid-cols-12">
+      <section {...chapter("monitor")} className="mt-20 grid gap-6 border-t-2 border-ink pt-8 md:grid-cols-12">
         <h2 className="font-display text-3xl font-semibold md:col-span-5">Need a stain that is not here?</h2>
         <div className="md:col-span-7">
           <p className="text-lg text-muted">

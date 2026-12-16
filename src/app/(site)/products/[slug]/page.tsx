@@ -15,6 +15,7 @@ import {
   type Product,
 } from "@/data";
 import { SITE, whatsappHref } from "@/lib/site";
+import { chapter } from "@/components/world/chapter";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -115,7 +116,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       <div className="mt-6 grid gap-10 md:grid-cols-12">
         <div className="md:sticky md:top-24 md:col-span-5 md:self-start">
-          <div className="border border-line bg-surface p-[12%]">
+          <div className={`border border-line bg-surface p-[12%] ${p.photo ? "" : "world-window"}`}>
             {p.photo ? (
               <Swatch product={p} size="lg" priority className="uv-glow" />
             ) : (
@@ -158,7 +159,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </div>
 
       {rel.length > 0 && (
-        <section aria-labelledby="rel-h" className="mt-20 border-t border-line pt-8">
+        <section {...chapter("catalogue", [0.4, 1])} aria-labelledby="rel-h" className="mt-20 border-t border-line pt-8">
           <h2 id="rel-h" className="font-display text-2xl font-semibold">Related products</h2>
           <ul className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
             {rel.map((r) => (

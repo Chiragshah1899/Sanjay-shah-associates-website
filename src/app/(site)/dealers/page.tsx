@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Confirm } from "@/components/Confirm";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { PageStory } from "@/components/pagestory/PageStory";
+import { chapter } from "@/components/world/chapter";
 
 export const metadata: Metadata = {
   title: "Become a dealer: test fabrics and stained materials",
@@ -27,7 +28,7 @@ export default function Page() {
             We make test fabrics and stained materials in Vapi, India, and supply laboratories across India. We now want partners who know the dye,
             textile and detergent laboratories in their own market.
           </p>
-          <PageStory story="routes" className="mt-8 h-56 md:h-64" />
+          <PageStory story="routes" range={[0, 0.5]} className="mt-8 h-56 md:h-64" />
         </div>
         <div className="md:col-span-5">
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Target markets</h2>
@@ -44,7 +45,7 @@ export default function Page() {
       </div>
 
       <div className="mt-16 grid gap-px border border-line bg-line md:grid-cols-2">
-        <section className="bg-panel p-6 sm:p-8" aria-labelledby="who-h">
+        <section {...chapter("vapi", [0.4, 1])} className="bg-panel p-6 sm:p-8" aria-labelledby="who-h">
           <h2 id="who-h" className="font-display text-2xl font-semibold">Who we are looking for</h2>
           <ul className="mt-4 grid gap-2">
             <li>Distributors of laboratory consumables, dyes, chemicals or testing equipment</li>
@@ -64,7 +65,7 @@ export default function Page() {
         </section>
       </div>
 
-      <section aria-labelledby="apply-h" className="mt-16 grid gap-10 lg:grid-cols-12">
+      <section {...chapter("routes", [0.5, 1])} aria-labelledby="apply-h" className="mt-16 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 id="apply-h" className="font-display text-3xl font-semibold">Apply</h2>
           <p className="mt-3 text-muted">Tell us about your company. We read every application and reply by email.</p>

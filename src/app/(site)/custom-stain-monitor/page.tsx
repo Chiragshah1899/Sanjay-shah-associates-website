@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Builder } from "./Builder";
 import { PageStory } from "@/components/pagestory/PageStory";
+import { chapter } from "@/components/world/chapter";
 
 export const metadata: Metadata = {
   title: { absolute: "Custom stain monitor builder | Test Fab India" },
@@ -22,9 +23,9 @@ export default function Page() {
             design. The web address keeps your design, so you can share it with a colleague.
           </p>
         </div>
-        <PageStory story="monitor" className="h-64 md:h-[360px] md:col-span-5" />
+        <PageStory story="stains" range={[0, 0.5]} className="h-64 md:h-[360px] md:col-span-5" />
       </div>
-      <div className="mt-10">
+      <div {...chapter("monitor")} className="mt-10">
         <Suspense fallback={<p>Loading the builder…</p>}>
           <Builder />
         </Suspense>

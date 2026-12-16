@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listArticles } from "@/lib/server/articles";
 import { PageStory } from "@/components/pagestory/PageStory";
+import { chapter } from "@/components/world/chapter";
 
 export const metadata: Metadata = {
   title: "Knowledge: test guides for colour fastness, detergency and dishwashing",
@@ -18,9 +19,9 @@ export default async function Page() {
           <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">Knowledge</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">Guides for laboratories, written by our technical team. The first guides are being written now.</p>
         </div>
-        <PageStory story="weave" className="h-64 md:h-[360px] md:col-span-5" />
+        <PageStory story="weave" range={[0, 0.5]} className="h-64 md:h-[360px] md:col-span-5" />
       </div>
-      <ul className="mt-10 border-t-2 border-ink">
+      <ul {...chapter("weave", [0.5, 1])} className="mt-10 border-t-2 border-ink">
         {articles.map((a) => (
           <li key={a.slug} className="border-b border-line py-6">
             <Link href={`/knowledge/${a.slug}`} className="group grid gap-2 md:grid-cols-12">

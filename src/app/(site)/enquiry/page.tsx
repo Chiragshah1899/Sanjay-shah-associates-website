@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EnquiryWorkspace } from "./EnquiryList";
 import { PageStory } from "@/components/pagestory/PageStory";
+import { chapter } from "@/components/world/chapter";
 
 export const metadata: Metadata = {
   title: "Your enquiry",
@@ -19,7 +20,7 @@ export default function EnquiryPage() {
         </div>
         <PageStory story="ambient" className="h-48 md:h-[240px] md:col-span-5" />
       </div>
-      <div className="mt-10">
+      <div {...chapter("catalogue", [0.3, 1])} className="mt-10">
         <Suspense fallback={<p>Loading your list…</p>}>
           <EnquiryWorkspace />
         </Suspense>
