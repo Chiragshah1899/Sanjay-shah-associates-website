@@ -11,8 +11,8 @@ export function People({ contact = false, headingLevel = 3 }: { contact?: boolea
     <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
       {PEOPLE.map((p) => (
         <li key={p.name} className="flex flex-col bg-panel">
-          <div className="relative flex aspect-[16/9] items-end bg-fabric p-5" aria-hidden>
-            <span className="font-display text-5xl font-medium leading-none text-muted">{p.initials}</span>
+          <div className="relative flex aspect-[3/1] items-end bg-fabric p-5" aria-hidden>
+            <span className="font-display text-4xl font-medium leading-none text-muted">{p.initials}</span>
             <span className="absolute right-4 top-4 text-[11px] text-muted">Photo to follow</span>
           </div>
           <div className="flex flex-1 flex-col p-5">

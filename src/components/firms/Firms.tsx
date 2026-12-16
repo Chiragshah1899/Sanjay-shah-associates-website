@@ -205,7 +205,7 @@ export function UseCaseBlock({ id, title, note, sel, show = 6 }: { id?: string; 
             <li key={p.slug}>
               <Link href={`/products/${p.slug}`} className="group block">
                 <Swatch product={p} size="sm" showPhoto={false} />
-                <p className="mt-2 code text-[11px] text-muted">{displayCode(p)}</p>
+                {displayCode(p) !== "—" && <p className="mt-2 code text-[11px] text-muted">{displayCode(p)}</p>}
                 <p className="text-sm leading-tight group-hover:underline">{p.name}</p>
               </Link>
             </li>
