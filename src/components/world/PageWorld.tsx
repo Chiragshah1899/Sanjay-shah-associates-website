@@ -59,6 +59,8 @@ export function PageWorld() {
   const [ready, setReady] = useState(false);
   const [phone] = useState(() => typeof window !== "undefined" && matchMedia("(max-width: 767px)").matches);
   const count = useRef<HTMLSpanElement>(null);
+  const scrim = useRef<HTMLDivElement>(null);
+  const update = useRef<() => void>(() => {});
   const src = useMemo<WorldProgress>(() => ({ p: 0, clear: 1, frame: [], subs: new Set() }), []);
 
   useEffect(() => {
@@ -87,6 +89,9 @@ export function PageWorld() {
       src.subs.forEach((f) => f());
       const n = c.length;
       const i = Math.min(n, Math.max(1, Math.round(src.p) + 1));
+      // The wash behind the text column is only needed while a text chapter is over the world.
+      const framed = !!els[i - 1]?.classList.contains("page-story-slot");
+      if (scrim.current && scrim.current.classList.contains("opacity-0") !== framed) scrim.current.classList.toggle("opacity-0", framed);
       const text = `scene ${i} of ${n}`;
       if (count.current && count.current.textContent !== text) count.current.textContent = text;
     };
@@ -107,6 +112,7 @@ export function PageWorld() {
       });
       on();
     };
+    update.current = on;
     relayout();
     const ro = new ResizeObserver(relayout);
     ro.observe(document.body);
@@ -116,6 +122,9 @@ export function PageWorld() {
       removeEventListener("scroll", on);
     };
   }, [want, src, path]);
+
+  // Once the world is on screen, bring its label and wash up to date without waiting for a scroll.
+  useEffect(() => update.current(), [stations, ready]);
 
   if (!want || !stations.length) return null;
   return (
@@ -127,7 +136,7 @@ export function PageWorld() {
           </Suspense>
         </Boundary>
       </div>
-      <div className="world-scrim absolute inset-0" />
+      <div ref={scrim} className="world-scrim absolute inset-0 transition-opacity duration-700" />
       <p className="absolute end-4 top-[4.75rem] text-[11px] text-muted sm:end-6 md:top-auto md:bottom-4 lg:end-10">
         Illustration, <span ref={count} className="tnum" />
       </p>

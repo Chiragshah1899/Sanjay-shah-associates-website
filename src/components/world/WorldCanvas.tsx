@@ -24,7 +24,7 @@ const pos = (i: number) => new THREE.Vector3(i % 2 ? 0.8 : -0.8, 0, -i * GAP);
 
 /** Page background per light source (globals.css --bg). */
 /** How clear the air is: the haze thickens while the page shows content between chapters. */
-type Haze = { clear: number };
+type Haze = { clear: number; zoom: number };
 
 const PAGE: Record<PageShared["light"], string> = { d65: "#e3e4e2", a: "#e9e0cf", uv: "#16142a" };
 
@@ -51,7 +51,7 @@ function Driver({ S, H, src, onReady }: { S: PageShared; H: Haze; src: WorldProg
   return null;
 }
 
-function Rig({ S, n, src }: { S: PageShared; n: number; src: WorldProgress }) {
+function Rig({ S, H, n, src }: { S: PageShared; H: Haze; n: number; src: WorldProgress }) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const size = useThree((s) => s.size);
   const r = useMemo(() => ({ pos: new THREE.Vector3(), look: new THREE.Vector3(), want: new THREE.Vector3(), at: new THREE.Vector3(), init: false, x: 0.7, fit: 0.85 }), []);
@@ -71,7 +71,8 @@ function Rig({ S, n, src }: { S: PageShared; n: number; src: WorldProgress }) {
     const wantFit = lerp(fa.fit, fb.fit, t);
     r.x += (wantX - r.x) * (1 - Math.exp(-d * 5));
     r.fit += (wantFit - r.fit) * (1 - Math.exp(-d * 5));
-    const dist = (wide ? 3.5 : 4.2) * (0.85 / r.fit);
+    H.zoom = 0.85 / r.fit;
+    const dist = (wide ? 3.5 : 4.2) * H.zoom;
     // Each journey arcs out to one side and rises a little, like a crane move.
     r.want.set(r.at.x + swoop * (i % 2 ? -1.1 : 1.1), r.at.y + 0.2 + swoop * 0.55, r.at.z + dist);
     // Before the first chapter: high and back, looking down the rail.
@@ -93,9 +94,9 @@ function Rig({ S, n, src }: { S: PageShared; n: number; src: WorldProgress }) {
     camera.lookAt(r.look);
     camera.fov = (wide ? 34 : 46) + swoop * 7;
     // Desktop: the scene stands right of the text column. Phones: above the text.
-    const { width: W, height: H } = size;
-    if (wide) camera.setViewOffset(W, H, -W * (r.x - 0.5), 0, W, H);
-    else camera.setViewOffset(W, H, 0, H * 0.2, W, H);
+    const { width: W, height: VH } = size;
+    if (wide) camera.setViewOffset(W, VH, -W * (r.x - 0.5), 0, W, VH);
+    else camera.setViewOffset(W, VH, 0, VH * 0.2, W, VH);
     camera.near = 0.05;
     camera.far = 70;
     camera.updateProjectionMatrix();
@@ -149,7 +150,7 @@ function Rail({ n, light }: { n: number; light: PageShared["light"] }) {
     return g;
   }, [len]);
   const mat = useMemo(() => new THREE.LineBasicMaterial({ transparent: true, opacity: 0.55 }), []);
-  useEffect(() => void mat.color.set(light === "uv" ? "#6e68a8" : "#8d9399"), [light, mat]);
+  useEffect(() => void mat.color.setHex(light === "uv" ? 0x6e68a8 : 0x8d9399, THREE.LinearSRGBColorSpace), [light, mat]);
   return <lineSegments geometry={geo} material={mat} position={[0, -1.05, 0]} />;
 }
 
@@ -159,13 +160,16 @@ function World({ S, H, n }: { S: PageShared; H: Haze; n: number }) {
   const light = useLight();
   const fog = useMemo(() => new THREE.FogExp2(PAGE.d65, 0.07), []);
   useFrame(() => {
-    fog.density = lerp(0.5, 0.07, H.clear);
+    // Thinner haze when the camera stands back to frame a small scene, so it stays as clear.
+    fog.density = lerp(0.5, 0.07, H.clear) / H.zoom;
   });
   useEffect(() => {
     S.light = light;
-    fog.color.set(PAGE[light]);
+    // The canvas is transparent, so the page's own colour is the sky; the haze takes the
+    // same colour, set as is (no colour-space conversion) so the two match exactly.
+    fog.color.setHex(parseInt(PAGE[light].slice(1), 16), THREE.LinearSRGBColorSpace);
     scene.fog = fog;
-    scene.background = new THREE.Color(PAGE[light]);
+    scene.background = null;
     invalidate();
   }, [light, S, fog, scene, invalidate]);
   return <Rail n={n} light={light} />;
@@ -176,7 +180,7 @@ export default function WorldCanvas({ stations, tier, src, onReady }: { stations
     () => ({ p: src.p, t: 0, light: "d65", tier, pointer: { x: 0, y: 0 }, weave: weaveTexture(), matte: matcapTexture(false), gloss: matcapTexture(true) }),
     [tier, src],
   );
-  const H = useMemo<Haze>(() => ({ clear: src.clear }), [src]);
+  const H = useMemo<Haze>(() => ({ clear: src.clear, zoom: 1 }), [src]);
   useEffect(() => {
     if (tier === "phone") return;
     const on = (e: PointerEvent) => {
@@ -194,11 +198,11 @@ export default function WorldCanvas({ stations, tier, src, onReady }: { stations
       frameloop="demand"
       dpr={tier === "phone" ? [1, 1.5] : [1, 1.75]}
       camera={{ position: [0, 0.2, 6], fov: 34 }}
-      gl={{ antialias: true, powerPreference: "high-performance" }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
     >
       <Driver S={S} H={H} src={src} onReady={onReady} />
-      <Rig S={S} n={stations.length} src={src} />
+      <Rig S={S} H={H} n={stations.length} src={src} />
       <World S={S} H={H} n={stations.length} />
       {stations.map((st, i) => (
         <Station key={i} S={S} i={i} st={st} />
