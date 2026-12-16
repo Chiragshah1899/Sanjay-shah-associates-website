@@ -6,7 +6,7 @@ import { listArticles } from "@/lib/server/articles";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = [
     "", "/products", "/products/test-fabrics-and-yarns", "/products/standard-test-materials", "/products/stained-fabrics",
-    "/products/dishwasher-plates", "/stain-library", "/custom-stain-monitor", "/find-by-standard", "/quality", "/dealers",
+    "/products/stain-tiles", "/sanjay-shah-associates", "/test-fab-india", "/stain-library", "/custom-stain-monitor", "/find-by-standard", "/quality", "/dealers",
     "/about", "/knowledge", "/contact", "/downloads", "/privacy",
   ];
   const articles = (await listArticles()).filter((a) => a.status === "published");

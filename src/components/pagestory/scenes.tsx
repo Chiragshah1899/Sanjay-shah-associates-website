@@ -849,6 +849,205 @@ function Washout({ S }: P) {
   );
 }
 
+/* ── SSA: four ready-for-dyeing swatches dip in turn and come out dyed ── */
+const DYES = ["#253585", "#b3262e", "#1f6f6a", "#2b2b2e"]; // indigo, red, teal, black
+function DyeBath({ S }: P) {
+  const bath = useMemo(() => {
+    const m = new THREE.MeshBasicMaterial({ color: DYES[0], transparent: true, opacity: 0.55, depthWrite: false });
+    m.userData.alwaysTransparent = true;
+    return m;
+  }, []);
+  const rim = useMemo(() => new THREE.MeshMatcapMaterial({ matcap: S.gloss }), [S.gloss]);
+  const swatches = useRef<(THREE.Group | null)[]>([]);
+  const tmp = useMemo(() => new THREE.Color(), []);
+  const W = 0.5;
+  const at = (k: number) => 0.08 + k * 0.17;
+  useFrame(() => {
+    lightSolid(rim, S, [0.62, 0.64, 0.63]);
+    // The bath takes the colour of whichever swatch is going in next.
+    const k = Math.min(3, Math.max(0, Math.floor((S.p - 0.04) / 0.17)));
+    const t = LIGHT[S.light].tint;
+    tmp.set(DYES[k]);
+    bath.color.setRGB(tmp.r * t[0], tmp.g * t[1], tmp.b * t[2]);
+    swatches.current.forEach((g, i) => {
+      if (!g) return;
+      const a = at(i);
+      const dip = Math.sin(Math.PI * clamp01((S.p - a) / 0.16));
+      const enter = smooth((S.t - 0.2 - i * 0.18) / 1.1);
+      // After the last dip the dyed swatches swing out into a shade card fan.
+      const fan = win(S.p, 0.78, 0.98);
+      g.position.set(((i - 1.5) * (W + 0.1)) * (1 - 0.25 * fan), 0.55 - dip * 0.95 + (1 - enter) * 1.4, fan * (i - 1.5) * -0.05);
+      g.rotation.set(0, 0, fan * (1.5 - i) * 0.12);
+    });
+  });
+  return (
+    <group rotation={[0.08, -0.22, 0]}>
+      <group position={[0, 0.98, 0]}>
+        <Clip S={S} width={2.5} />
+      </group>
+      {DYES.map((dye, i) => (
+        <group key={dye} ref={(el) => void (swatches.current[i] = el)}>
+          <Tile
+            S={S}
+            w={W}
+            h={0.78}
+            position={[0, 0, 0]}
+            o={{ seed: i * 3.1 }}
+            drive={(m, S) => {
+              const done = win(S.p, at(i) + 0.05, at(i) + 0.11);
+              (m.uniforms.uBase.value as THREE.Color).set("#f7f7f3").lerp(tmp.set(dye), done);
+            }}
+          />
+        </group>
+      ))}
+      {/* the dye bath: a shallow trough in front of the swatches */}
+      <mesh material={bath} position={[0, -0.72, 0.02]}>
+        <boxGeometry args={[2.55, 0.5, 0.5]} />
+      </mesh>
+      <mesh material={rim} position={[0, -0.46, 0.02]}>
+        <boxGeometry args={[2.62, 0.03, 0.54]} />
+      </mesh>
+    </group>
+  );
+}
+
+/* ── TFI: nine soils settle in, then sort by what they test ──────────── */
+const SOILS = [
+  { stain: "#C9A85C", kind: 0, col: 0 }, // starch
+  { stain: "#B88E6E", kind: 0, col: 0 }, // protein
+  { stain: "#B9852A", kind: 3, col: 0 }, // fat
+  { stain: "#7A4424", kind: 1, col: 1 }, // bleachable
+  { stain: "#D49A16", kind: 0, col: 2 }, // mixed food
+  { stain: "#A2462A", kind: 2, col: 2 }, // particulate
+  { stain: "#9C7B52", kind: 3, col: 2 }, // sebum
+  { stain: "#B8456A", kind: 0, col: 2 }, // cosmetic
+  { stain: "#34407F", kind: 4, col: 2 }, // dye
+];
+const SOIL_COLS = ["Enzyme", "Bleach", "Detergency"];
+function Soils({ S }: P) {
+  const G = 0.6;
+  const g = useRef<(THREE.Group | null)[]>([]);
+  const labels = useRef<(THREE.Group | null)[]>([]);
+  // Final place of each swatch in its column.
+  const final = useMemo(() => {
+    const row = [0, 0, 0];
+    return SOILS.map((d) => {
+      const r = row[d.col]++;
+      const small = d.col === 2;
+      return { x: (d.col - 1) * 0.92 + (small ? (r % 2) * 0.36 - 0.18 : 0), y: small ? 0.62 - Math.floor(r / 2) * 0.4 : 0.62 - r * 0.52, s: small ? 0.58 : 0.8 };
+    });
+  }, []);
+  useFrame(() => {
+    const e = win(S.p, 0.42, 0.72);
+    g.current.forEach((o, k) => {
+      if (!o) return;
+      const gx = ((k % 3) - 1) * (G + 0.1);
+      const gy = (1 - Math.floor(k / 3)) * (G + 0.1);
+      const f = final[k];
+      const arc = Math.sin(Math.PI * e) * 0.25;
+      o.position.set(lerp(gx, f.x, e), lerp(gy, f.y, e), arc);
+      o.scale.setScalar(lerp(1, f.s, e));
+      o.rotation.z = Math.sin(Math.PI * e) * (k % 2 ? 0.2 : -0.2);
+    });
+    labels.current.forEach((l) => l && setOpacity(l, win(S.p, 0.7, 0.8)));
+  });
+  return (
+    <group rotation={[0, 0.16, 0]}>
+      {SOILS.map((d, k) => (
+        <group key={k} ref={(el) => void (g.current[k] = el)}>
+          <Tile
+            S={S}
+            w={G}
+            h={G}
+            o={{ stain: d.stain, kind: d.kind, seed: k * 2.9 }}
+            drive={(m, S) => {
+              const intro = k < 3 ? smooth((S.t - 0.4 - k * 0.3) / 1.3) : 0;
+              m.uniforms.uAmt.value = Math.max(intro, win(S.p, 0.02 + k * 0.035, 0.12 + k * 0.035));
+            }}
+          />
+        </group>
+      ))}
+      {SOIL_COLS.map((t, i) => (
+        <group key={t} ref={(el) => void (labels.current[i] = el)} position={[(i - 1) * 0.92, 1.02, 0]}>
+          <Text S={S} text={t} h={0.12} />
+        </group>
+      ))}
+    </group>
+  );
+}
+
+/* ── Stain tiles: glass, steel and melamine, soiled then washed ──────── */
+const tileSoilFrag = /* glsl */ `
+  uniform sampler2D uMap; uniform float uClean; uniform float uOpacity; uniform float uUV; uniform vec3 uLight; varying vec2 vUv;
+  void main(){
+    vec4 c = texture2D(uMap, vUv);
+    float front = uClean * 1.15;
+    float cleaned = 1.0 - smoothstep(front - 0.12, front, vUv.x);
+    vec3 col = uUV > 0.5 ? c.rgb * vec3(0.3, 0.27, 0.45) : c.rgb * uLight;
+    gl_FragColor = vec4(col, c.a * (1.0 - cleaned * 0.92) * uOpacity);
+  }`;
+const TILE_KINDS = [
+  { name: "Glass", base: [0.78, 0.86, 0.9] as [number, number, number], opacity: 0.45 },
+  { name: "Steel", base: [0.7, 0.72, 0.74] as [number, number, number], opacity: 1 },
+  { name: "Melamine", base: [0.95, 0.94, 0.9] as [number, number, number], opacity: 1 },
+];
+function StainTiles({ S }: P) {
+  const mats = useMemo(
+    () =>
+      TILE_KINDS.map((t, i) => {
+        const m = new THREE.MeshMatcapMaterial({ matcap: i === 2 ? S.matte : S.gloss, transparent: t.opacity < 1, opacity: t.opacity, depthWrite: t.opacity === 1 });
+        m.userData.baseOpacity = t.opacity;
+        return m;
+      }),
+    [S.gloss, S.matte],
+  );
+  const soils = useMemo(
+    () =>
+      TILE_KINDS.map(
+        () =>
+          new THREE.ShaderMaterial({
+            vertexShader: waterVert,
+            fragmentShader: tileSoilFrag,
+            transparent: true,
+            depthWrite: false,
+            uniforms: { uMap: { value: plateSoilTexture() }, uClean: { value: 0 }, uOpacity: { value: 0 }, uUV: { value: 0 }, uLight: { value: new THREE.Color(1, 1, 1) } },
+          }),
+      ),
+    [],
+  );
+  const g = useRef<(THREE.Group | null)[]>([]);
+  useFrame(() => {
+    mats.forEach((m, i) => lightSolid(m, S, TILE_KINDS[i].base));
+    soils.forEach((m, i) => {
+      m.uniforms.uUV.value = S.light === "uv" ? 1 : 0;
+      (m.uniforms.uLight.value as THREE.Color).setRGB(...LIGHT[S.light].tint);
+      m.uniforms.uOpacity.value = Math.max(smooth((S.t - 1 - i * 0.3) / 1.2), win(S.p, 0.05 + i * 0.06, 0.2 + i * 0.06));
+      m.uniforms.uClean.value = win(S.p, 0.45 + i * 0.1, 0.72 + i * 0.1);
+    });
+    g.current.forEach((o, i) => {
+      if (!o) return;
+      const enter = smooth((S.t - i * 0.25) / 1.4);
+      o.position.set((i - 1) * 0.82, (1 - enter) * -1.2 + Math.sin(S.t * 0.6 + i) * 0.015, 0);
+      o.rotation.set(lerp(-0.5, -0.18, enter) + S.p * 0.3, (i - 1) * -0.18 + (1 - enter) * 0.8, 0);
+    });
+  });
+  return (
+    <group scale={1.3}>
+      {TILE_KINDS.map((t, i) => (
+        <group key={t.name} ref={(el) => void (g.current[i] = el)}>
+          <mesh material={mats[i]}>
+            <boxGeometry args={[0.7, 0.7, 0.04]} />
+          </mesh>
+          <mesh material={soils[i]} position={[0, 0, 0.022]}>
+            <planeGeometry args={[0.66, 0.66]} />
+          </mesh>
+          <Text S={S} text={t.name} h={0.09} position={[0, -0.48, 0]} />
+        </group>
+      ))}
+    </group>
+  );
+}
+
 export const SCENES: Record<StoryId, (props: P) => React.ReactNode> = {
   catalogue: Catalogue,
   yarn: Yarn,
@@ -868,4 +1067,7 @@ export const SCENES: Record<StoryId, (props: P) => React.ReactNode> = {
   ambient: Ambient,
   thanks: Thanks,
   washout: Washout,
+  dyebath: DyeBath,
+  soils: Soils,
+  tiles: StainTiles,
 };

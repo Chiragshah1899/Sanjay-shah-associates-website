@@ -11,7 +11,7 @@ import { facetValues } from "@/lib/catalogue";
 export const metadata: Metadata = {
   title: "Product catalogue: test fabrics, stains and plates",
   description:
-    "Search every Sanjay Shah & Associates and Test Fab India code. Filter test fabrics, yarns, standard test materials, stained fabrics and dishwasher plates by fibre, form, application, stain type, base fabric and standard.",
+    "Search every Sanjay Shah & Associates and Test Fab India code. Filter test fabrics, yarns, standard test materials, stained fabrics and stain tiles by fibre, form, application, stain type, base fabric and standard.",
   alternates: { canonical: "/products" },
 };
 
@@ -22,7 +22,7 @@ const BY_TEST = [
   { label: "Laundry and detergents", note: "Stains, enzymes, bleach", href: `/products?application=${encodeURIComponent("Detergent and enzyme testing")}`, mark: "#D69A12", count: app("Detergent and enzyme testing") },
   { label: "Dyeing and auxiliaries", note: "RFD fabrics and yarns", href: `/products?application=${encodeURIComponent("Dyeing")}`, mark: "#253585", count: app("Dyeing") },
   { label: "Colour fastness", note: "Adjacent fabrics, scales, Blue Wool", href: "/find-by-standard", mark: "#8D9096", count: (l: typeof products) => l.filter((p) => p.family === "standards").length },
-  { label: "Dishwashing", note: "Soiled ceramic plates", href: "/products/dishwasher-plates", mark: "#4E7A3A", count: (l: typeof products) => l.filter((p) => p.family === "plates").length },
+  { label: "Dishwashing", note: "Stain tiles and soiled plates", href: "/products/stain-tiles", mark: "#4E7A3A", count: (l: typeof products) => l.filter((p) => p.family === "plates").length },
 ];
 
 export default function ProductsPage() {

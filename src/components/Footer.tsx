@@ -1,14 +1,30 @@
 import Link from "next/link";
-import { NAV, SITE } from "@/lib/site";
+import { FIRMS, NAV, SITE, type FirmId } from "@/lib/site";
+import { FirmMark } from "./FirmMark";
+
+const FIRM_LINKS: Record<FirmId, { href: string; label: string }[]> = {
+  ssa: [
+    { href: "/products/test-fabrics-and-yarns", label: "Test fabrics and yarns" },
+    { href: "/products/standard-test-materials", label: "Standard test materials" },
+    { href: "/find-by-standard", label: "Find by standard" },
+  ],
+  tfi: [
+    { href: "/products/stained-fabrics", label: "Stained fabrics" },
+    { href: "/stain-library", label: "Stain Library" },
+    { href: "/custom-stain-monitor", label: "Custom stain monitor" },
+    { href: "/products/stain-tiles", label: "Stain tiles" },
+  ],
+};
 
 export function Footer() {
+  const pages = [...NAV.filter((n) => !n.firm && !Object.values(FIRM_LINKS).flat().some((l) => l.href === n.href)), { href: "/knowledge", label: "Knowledge" }];
   return (
     <footer className="mt-24 border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-10">
-        <div className="md:col-span-2">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-5 lg:px-10">
+        <div className="lg:col-span-2">
           <p className="font-display text-2xl font-semibold">Stained on purpose.</p>
           <p className="mt-3 max-w-md text-muted">
-            Test fabrics, stain swatches and dishwasher plates for laboratories. Made in Vapi, India, since 1982.
+            Two firms in Vapi, India: test fabrics and yarns since 1982, and stained test materials since 2020.
           </p>
           <address className="mt-6 not-italic text-sm leading-6">
             {SITE.address.lines.map((l) => (
@@ -17,22 +33,7 @@ export function Footer() {
               </span>
             ))}
           </address>
-        </div>
-        <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Pages</h2>
-          <ul className="mt-4 grid gap-2 text-sm">
-            {[...NAV, { href: "/knowledge", label: "Knowledge" }, { href: "/downloads", label: "Downloads" }].map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="hover:underline">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Contact</h2>
-          <ul className="mt-4 grid gap-2 text-sm [overflow-wrap:anywhere]">
+          <ul className="mt-6 grid gap-1 text-sm [overflow-wrap:anywhere]">
             <li>
               Phone <a className="tnum underline" href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>
             </li>
@@ -48,10 +49,41 @@ export function Footer() {
             ))}
           </ul>
         </div>
+        {(Object.keys(FIRMS) as FirmId[]).map((f) => (
+          <div key={f}>
+            <h2 className="flex items-center gap-2 font-display text-base font-semibold">
+              <FirmMark firm={f} />
+              <Link href={FIRMS[f].href} className="hover:underline">
+                {FIRMS[f].name}
+              </Link>
+            </h2>
+            <ul className="mt-4 grid gap-2 text-sm">
+              {FIRM_LINKS[f].map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="hover:underline">
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div>
+          <h2 className="font-display text-base font-semibold">Pages</h2>
+          <ul className="mt-4 grid gap-2 text-sm">
+            {pages.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="hover:underline">
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-4 px-4 py-5 text-xs text-muted sm:px-6 lg:px-10">
-          <p>© Sanjay Shah &amp; Associates, Vapi. Test Fab India is a brand of Sanjay Shah &amp; Associates.</p>
+          <p>© Sanjay Shah &amp; Associates and Test Fab India, Vapi.</p>
           <Link href="/privacy" className="underline">
             Privacy policy
           </Link>

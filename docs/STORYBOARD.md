@@ -12,7 +12,7 @@ The setting throughout is the inside of a colour viewing cabinet: neutral grey w
 | 4 | **Dye** | A six-band multifibre strip: acetate, cotton, polyamide, polyester, acrylic, wool. Indigo dye rises from the bottom; each band takes a different depth. Band names labelled in HTML. | Strip slides apart into separate swatches that arrange into a grid. | **Six fibres. One dyebath.** Speaks to dye, pigment and auxiliary labs. |
 | 5 | **Stain** | Grid of six swatches. Tea (leaves a ring), red soil (sits on the surface as particles), curry (soaks), beetroot, sebum (faint, greasy sheen), dirty motor oil (spreads). Tapping a swatch shows its name and TFI code in HTML. | Water sheet sweeps in from the left. | **Every stain behaves differently.** Link: Stain Library. |
 | 6 | **Wash** *(Illustration)* | Water passes through the grid; some stains fade, others stay. | Water settles to a flat surface, from which a plate rises. | **A good test stain doesn't vanish. It tells you the difference.** Labelled "Illustration". |
-| 7 | **Plate** | A white ceramic plate turns into view with dried egg, spinach and oat residue. Spray jets clean the left half. | Plate tilts flat; a measuring ring descends. | **The same idea, on a plate.** Link: Dishwasher plates. |
+| 7 | **Plate** | A white ceramic plate turns into view with dried egg, spinach and oat residue. Spray jets clean the left half. | Plate tilts flat; a measuring ring descends. | **The same idea, on a plate.** Link: Stain tiles. |
 | 8 | **Measure** *(Illustration)* | A ring of light passes over a stained swatch; a reflectance curve (400–700 nm) draws itself beside it, before and after. Resolves into three choices. | End. Scrolling up reverses to scene 1. | **Then you measure.** Three choices: Dyes, pigments and auxiliaries / Laundry detergents / Dishwashing. Labelled "Illustration". |
 
 ## Three versions, one text (as built)
@@ -44,7 +44,9 @@ Each page places a 3D scene in its own layout with `<PageStory story="…" />` (
 | Test fabrics and yarns | A cone unwinds and the yarn weaves into cloth |
 | Standard test materials | Dye climbs a multifibre strip; a grey scale assembles |
 | Stained fabrics | Nine stains soak in one by one, then a wash passes |
-| Dishwasher plates | A soiled plate turns in under the jets and comes half clean |
+| Sanjay Shah & Associates | Four ready-for-dyeing swatches dip in turn into a dye bath, come out indigo, red, teal and black, then fan out like a shade card |
+| Test Fab India | Nine soils settle into a grid, then sort into three columns by what they test: enzyme, bleach, detergency |
+| Stain tiles | Glass, steel and melamine tiles turn in, take a food soil, then wash clean one after another |
 | Each product page | The product itself (swatch or plate), scanned by a ring as you scroll |
 | Stain Library | A carousel of stained swatches |
 | Custom stain monitor | Stains drop into the cells of a carrier |
@@ -59,7 +61,7 @@ Each page places a 3D scene in its own layout with `<PageStory story="…" />` (
 | Thank you | A drop lands and soaks in |
 | 404 | The stain washes out |
 
-The same rules as the homepage apply: no 3D with reduced motion, without WebGL, with Data Saver, without JavaScript, or after "Show still images". A boot script in the root layout sets `html[data-three-d]` before first paint, so a slot that will stay empty takes no space. Dishwasher plates and product pages show their still image instead. Scenes are drawn only when something moves (`frameloop="demand"`) and load after the page is idle.
+The same rules as the homepage apply: no 3D with reduced motion, without WebGL, with Data Saver, without JavaScript, or after "Show still images". A boot script in the root layout sets `html[data-three-d]` before first paint, so a slot that will stay empty takes no space. Stain tiles and product pages show their still image instead. Scenes are drawn only when something moves (`frameloop="demand"`) and load after the page is idle.
 
 To re-render the homepage stills after changing a scene, see `scripts/render-story-stills.cjs`.
 
@@ -73,7 +75,9 @@ Long pages also carry a scroll film (`src/components/film/`): a full-width, pinn
 | Stained fabrics | Nine stain types, one coded stain of each |
 | Test fabrics and yarns | One material of each form: yarn, skein, woven, knitted, towel, tape |
 | Standard test materials | Every reference material we supply |
-| Dishwasher plates | One plate, three moments |
+| Sanjay Shah & Associates | From cone to shade card: yarn, cloth, sample book, multifibre, grey scale |
+| Test Fab India | From one stain to a full test: stains, monitor, stain library, stain tiles |
+| Stain tiles | One plate, three moments |
 | About | The timeline: 1976, 1982, 2020, today |
 | Quality | Make, check, label, trace |
 

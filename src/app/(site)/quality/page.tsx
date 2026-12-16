@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { Confirm } from "@/components/Confirm";
+import { People } from "@/components/firms/People";
 import certificates from "../../../../content/certificates.json";
 import { PageStory } from "@/components/pagestory/PageStory";
 import { Film } from "@/components/film/Film";
 
 export const metadata: Metadata = {
   title: "Quality: how batches are made, checked and traced",
-  description: "How Sanjay Shah & Associates and Test Fab India make, check and trace each batch of test material, and the in-house laboratory in Vapi.",
+  description: "How Sanjay Shah & Associates and Test Fab India make, check and trace each batch of test material: the team, the in-house laboratory in Vapi, and the testing services we offer.",
   alternates: { canonical: "/quality" },
 };
 
@@ -17,6 +20,12 @@ const STEPS = [
   { n: "02", t: "Check", d: "Batches are checked in our own laboratory, which has GSM testers, colour fastness machines and spectrophotometers.", c: "Which checks are run on every batch, and the acceptance limits." },
   { n: "03", t: "Label", d: "Every material we sell has a product code.", c: "Whether packs also carry a batch or lot number, and what else is on the label." },
   { n: "04", t: "Trace", d: "Codes let you reorder the same material.", c: "How long batch records and retained samples are kept." },
+];
+
+const SERVICES = [
+  { t: "Complete analysis of detergent powder", d: "Analysis of a detergent powder sample you send us." },
+  { t: "Wash performance analysis", d: "How well a detergent removes soil, measured on stained test fabrics." },
+  { t: "Stability analysis", d: "How a product holds up in storage over time." },
 ];
 
 /** The 3D scene beside each step: cloth being woven, Blue Wool under the lamp, a coded swatch, the sample book. */
@@ -31,8 +40,20 @@ export default function Page() {
           <div className="md:col-span-7">
             <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl">Quality</h1>
             <p className="mt-4 max-w-2xl text-lg text-muted">
-              A test material is only useful if the next batch behaves like the last one. This is how we make, check and trace ours.
+              A test material is only useful if the next batch behaves like the last one. This is how we make, check and trace ours, who does it, and the
+              testing we offer.
             </p>
+            <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2 text-sm">
+              {[
+                ["#team", "Team"],
+                ["#setup", "Setup"],
+                ["#testing", "Testing and services"],
+              ].map(([h, l]) => (
+                <a key={h} href={h} className="inline-flex min-h-10 items-center border border-line-strong px-3 hover:bg-ink hover:text-bg">
+                  {l}
+                </a>
+              ))}
+            </nav>
             <PageStory story="lab" className="mt-8 h-56 md:h-64" />
           </div>
           <figure className="md:col-span-5">
@@ -64,8 +85,21 @@ export default function Page() {
         />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
 
-        <section aria-labelledby="lab-h" className="mt-16 grid gap-8 md:grid-cols-12">
-          <h2 id="lab-h" className="font-display text-3xl font-semibold md:col-span-4">The in-house laboratory</h2>
+        <section id="team" aria-labelledby="team-h" className="mt-16 scroll-mt-24 grid gap-8 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <h2 id="team-h" className="font-display text-3xl font-semibold">Team</h2>
+            <p className="mt-3 text-muted">The people responsible for what leaves the building.</p>
+          </div>
+          <div className="md:col-span-8">
+            <People />
+          </div>
+        </section>
+
+        <section id="setup" aria-labelledby="lab-h" className="mt-16 scroll-mt-24 grid gap-8 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <h2 id="lab-h" className="font-display text-3xl font-semibold">Setup</h2>
+            <p className="mt-3 text-muted">The in-house laboratory in Vapi.</p>
+          </div>
           <div className="md:col-span-8">
             <dl className="border-t-2 border-ink">
               {[
@@ -83,6 +117,27 @@ export default function Page() {
               <span className="code border border-dashed border-current px-1">[CONFIRM WITH OWNER]</span> Instrument makes and models, calibration routine.
             </p>
           </div>
+        </section>
+
+        <section id="testing" aria-labelledby="testing-h" className="mt-16 scroll-mt-24 grid gap-8 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <h2 id="testing-h" className="font-display text-3xl font-semibold">Testing and services</h2>
+            <p className="mt-3 text-muted">Testing we carry out for customers in our laboratory.</p>
+            <Link href={`/enquiry?ask=${encodeURIComponent("testing service")}`} className="mt-5 inline-flex min-h-12 items-center bg-accent px-6 font-semibold text-accent-ink">
+              Ask about testing
+            </Link>
+          </div>
+          <ul className="grid gap-px border border-line bg-line md:col-span-8 lg:grid-cols-3">
+            {SERVICES.map((v) => (
+              <li key={v.t} className="flex flex-col bg-panel p-6">
+                <h3 className="font-display text-xl font-semibold">{v.t}</h3>
+                <p className="mt-2 flex-1 text-muted">{v.d}</p>
+                <p className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted">
+                  <Confirm ask={`${v.t.toLowerCase()}: scope and methods`} /> Scope and methods
+                </p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Certificates: hidden until there are real ones in content/certificates.json */}

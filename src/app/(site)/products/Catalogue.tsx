@@ -9,7 +9,7 @@ import { STAIN_TYPE, displayCode, productTitle, type Product } from "@/data";
 import { FILTERS, FILTER_LABEL, parseSelection, runCatalogue, type FilterKey } from "@/lib/catalogue";
 
 const ORDER: Partial<Record<FilterKey, string[]>> = {
-  family: ["Test fabrics and yarns", "Standard test materials", "Stained fabrics", "Dishwasher plates"],
+  family: ["Test fabrics and yarns", "Standard test materials", "Stained fabrics", "Stain tiles"],
 };
 
 export function CatalogueInteractive() {

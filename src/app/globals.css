@@ -20,6 +20,9 @@
   --fabric-shade: #dcdcd6;
   --glow: transparent;
   --focus: #253585;
+  --ssa: #253585; /* SSA indigo */
+  --tfi: #8a5508; /* TFI turmeric, text weight: 4.8:1 on --bg */
+  --tfi-mark: #b0700f; /* fills and marks only */
   color-scheme: light;
 }
 :root[data-light="a"] {
@@ -37,6 +40,9 @@
   --fabric-shade: #ddcca9;
   --glow: transparent;
   --focus: #2a3580;
+  --ssa: #2a3580;
+  --tfi: #7d4c05; /* 5.5:1 */
+  --tfi-mark: #a8680c;
   color-scheme: light;
 }
 :root[data-light="uv"] {
@@ -54,6 +60,9 @@
   --fabric-shade: #8fa3e6;
   --glow: rgba(150, 180, 255, 0.55);
   --focus: #c9d3ff;
+  --ssa: #a9b8ff;
+  --tfi: #f0b54a; /* 9.6:1 */
+  --tfi-mark: #f0b54a;
   color-scheme: dark;
 }
 
@@ -69,6 +78,9 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-fabric: var(--fabric);
+  --color-ssa: var(--ssa);
+  --color-tfi: var(--tfi);
+  --color-tfi-mark: var(--tfi-mark);
 
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
@@ -163,6 +175,9 @@ body {
   --accent-ink: #0b0e12;
   --accent-soft: #1e2540;
   --focus: #c9d3ff;
+  --ssa: #b3c0ff;
+  --tfi: #f0b54a;
+  --tfi-mark: #f0b54a;
   background: var(--bg);
   color: var(--ink);
 }
@@ -365,4 +380,14 @@ html[data-three-d="on"] .film-still {
     align-items: flex-end;
     padding-bottom: 12svh;
   }
+}
+
+/* ── Firm hang tag ────────────────────────────────────────────────
+   The firms' cards hang like swatch tags: a pinked (zig-zag) bottom
+   edge, cut the way test fabric is cut so it does not fray. */
+.pinked {
+  --tooth: 10px;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+  padding-bottom: calc(var(--tooth) / 2 + 1.25rem);
 }

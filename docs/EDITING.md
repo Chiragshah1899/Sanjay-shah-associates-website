@@ -17,7 +17,7 @@ You do not need to write code to change a product. Every product is one small fi
 | Name | Page title and catalogue card | Also sets the web address (`/products/<name>`). Changing the name of a live product changes its address, so ask the developer to add a redirect. |
 | Code | Large code on the card and page | Exactly as printed: `104`, `106/D`, `TFI-22`. Leave empty if there is none. |
 | Sort order | Order in the catalogue | Lower numbers come first. |
-| Range | Which family page it appears on | Test fabrics and yarns / Standard test materials / Stained fabrics / Dishwasher plates. |
+| Range | Which family page it appears on | Test fabrics and yarns / Standard test materials / Stained fabrics / Stain tiles. |
 | Short description | Product page | Only facts you can stand behind. No claims about equivalence to another supplier. |
 | Fibre, Construction, State | Catalogue filters and page specs | Use the same wording as other products so the filters group them. |
 | Intended uses | Catalogue filter "Used for" | One use per line. |

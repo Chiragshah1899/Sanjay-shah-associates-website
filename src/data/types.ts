@@ -54,14 +54,14 @@ export const FAMILY_LABEL: Record<Family, string> = {
   fabrics: "Test fabrics and yarns",
   standards: "Standard test materials",
   stains: "Stained fabrics",
-  plates: "Dishwasher plates",
+  plates: "Stain tiles",
 };
 
 export const FAMILY_PATH: Record<Family, string> = {
   fabrics: "/products/test-fabrics-and-yarns",
   standards: "/products/standard-test-materials",
   stains: "/products/stained-fabrics",
-  plates: "/products/dishwasher-plates",
+  plates: "/products/stain-tiles",
 };
 
 export const STAIN_TYPE: Record<StainType, { label: string; color: string; note: string }> = {

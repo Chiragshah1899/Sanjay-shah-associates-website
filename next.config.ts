@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       { source: "/testfabindia/:rest*", destination: "/products/stained-fabrics", permanent: true },
       { source: "/brochures/:file*", destination: "/downloads", permanent: true },
       { source: "/home", destination: "/", permanent: true },
+      { source: "/products/dishwasher-plates", destination: "/products/stain-tiles", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/about-us", destination: "/about", permanent: true },
     ];

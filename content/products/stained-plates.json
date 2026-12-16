@@ -12,10 +12,10 @@
   "description": "Ceramic plates soiled with dried food residue, for comparing the cleaning performance of dishwashers and dishwasher detergents.",
   "tint": "#F4F3EF",
   "confirm": [
-    "Dishwasher plates: soil types [CONFIRM WITH OWNER]",
-    "Dishwasher plates: plate material [CONFIRM WITH OWNER]",
-    "Dishwasher plates: sizes [CONFIRM WITH OWNER]",
-    "Dishwasher plates: pack sizes [CONFIRM WITH OWNER]",
-    "Dishwasher plates: which test methods they are used with [CONFIRM WITH OWNER]"
+    "Stain tiles: soil types [CONFIRM WITH OWNER]",
+    "Stain tiles: plate material [CONFIRM WITH OWNER]",
+    "Stain tiles: sizes [CONFIRM WITH OWNER]",
+    "Stain tiles: pack sizes [CONFIRM WITH OWNER]",
+    "Stain tiles: which test methods they are used with [CONFIRM WITH OWNER]"
   ]
 }

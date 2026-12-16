@@ -42,7 +42,7 @@ export default config({
             { label: "Test fabrics and yarns", value: "fabrics" },
             { label: "Standard test materials", value: "standards" },
             { label: "Stained fabrics", value: "stains" },
-            { label: "Dishwasher plates", value: "plates" },
+            { label: "Stain tiles", value: "plates" },
           ],
           defaultValue: "fabrics",
         }),

@@ -56,7 +56,7 @@ export default function Page() {
         <section className="bg-panel p-6 sm:p-8" aria-labelledby="get-h">
           <h2 id="get-h" className="font-display text-2xl font-semibold">What dealers get</h2>
           <ul className="mt-4 grid gap-2">
-            <li>The full range: test fabrics, yarns, standard test materials, stained fabrics and dishwasher plates</li>
+            <li>The full range: test fabrics, yarns, standard test materials, stained fabrics and stain tiles</li>
             <li>Direct contact with the people who make the materials</li>
             <li>Custom stains and monitors for your customers&apos; markets</li>
             <li>Sample sets, price lists, territory and terms: <Confirm ask="dealer terms" /></li>

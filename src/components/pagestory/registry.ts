@@ -19,6 +19,9 @@
  *  ambient    enquiry: a swatch on its clip
  *  thanks     thank-you: a drop lands and soaks in
  *  washout    404: the stain washes out
+ *  dyebath    Sanjay Shah & Associates: four RFD swatches dip and come out dyed, then fan
+ *  soils      Test Fab India: nine soils settle in, then sort by what they test
+ *  tiles      stain tiles: glass, steel and melamine tiles, soiled, then washed
  */
 export type StoryId =
   | "catalogue"
@@ -38,4 +41,7 @@ export type StoryId =
   | "weave"
   | "ambient"
   | "thanks"
-  | "washout";
+  | "washout"
+  | "dyebath"
+  | "soils"
+  | "tiles";

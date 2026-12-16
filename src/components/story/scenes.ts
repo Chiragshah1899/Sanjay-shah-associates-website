@@ -63,7 +63,7 @@ export const SCENES: Scene[] = [
     title: "Plate",
     heading: "The same idea, on a plate.",
     body: "Ceramic plates with dried food soil, for testing dishwashers and dishwasher detergents.",
-    link: { href: "/products/dishwasher-plates", label: "Dishwasher plates" },
+    link: { href: "/products/stain-tiles", label: "Stain tiles" },
   },
   {
     id: "measure",
@@ -78,5 +78,5 @@ export const SCENES: Scene[] = [
 export const CHOICES = [
   { href: "/products?application=Dyeing", label: "Dyes, pigments and auxiliaries", note: "Fabrics, yarns, multifibre, adjacent fabrics" },
   { href: "/stain-library", label: "Laundry detergents", note: "105 coded stains, custom monitors" },
-  { href: "/products/dishwasher-plates", label: "Dishwashing", note: "Stained plates by soil type" },
+  { href: "/products/stain-tiles", label: "Dishwashing", note: "Stain tiles by wash method and material" },
 ];

@@ -9,7 +9,7 @@ const displayCode = (p: P) => p.code ?? (p.inHouse ? "In-house" : "—");
 const general = [
   "Address: brief and PDF say '100 Shed Area'; the current website says '100, Degam Rd, 40 Shed Area'. Which is right?",
   "Group B (standard test materials): which items are manufactured in-house and which are supplied? Site says 'we supply' until confirmed.",
-  "Dishwasher plates: soil types, plate material, sizes, pack sizes, test methods used with. Photos needed.",
+  "Stain tiles: which wash method and material combinations exist, soil types, sizes, pack sizes, test methods used with. Photos needed.",
   "Find by Standard: every standard-to-product mapping must be checked by the technical head before the [CONFIRM WITH OWNER] marks come off.",
   "Stain type grouping (starch, fat, sebum, protein, bleachable, particulate, cosmetic, dye, mixed food) is a first draft by the web team.",
   "Swatch colours on the Stain Library are illustrative. Photographs of every stain would be better; which can you supply?",

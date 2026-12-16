@@ -1,21 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SceneStill } from "@/components/story/SceneStill";
 import { Story } from "@/components/story/Story";
 import { Swatch } from "@/components/Swatch";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { allStains, products, FAMILY_LABEL, FAMILY_PATH, type Family } from "@/data";
-
-const FAMILY_COPY: Record<Family, { note: string; photo: string }> = {
-  fabrics: { note: "Cotton, viscose, wool, silk, nylon, polyester, acrylic. Woven, knitted, yarn and pre-weighed pieces.", photo: "/photos/cotton-fabric.jpg" },
-  standards: { note: "Multifibre, adjacent fabrics, crocking cloth, Blue Wool, grey scales.", photo: "/photos/yarn-cones.jpg" },
-  stains: { note: "105 coded stains plus in-house stains and custom multi-stain monitors.", photo: "/photos/multistain-sheet.jpg" },
-  plates: { note: "Ceramic plates with dried food soil, for dishwashers and their detergents.", photo: "" },
-};
+import { FirmMark } from "@/components/FirmMark";
+import { FirmTag, RangeList, Statements } from "@/components/firms/Firms";
+import { allStains } from "@/data";
 
 export default function Home() {
   const asian = allStains.filter((s) => s.asian).slice(0, 12);
-  const counts = products.reduce<Record<string, number>>((m, p) => ((m[p.family] = (m[p.family] ?? 0) + 1), m), {});
 
   return (
     <>
@@ -26,7 +19,7 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "Sanjay Shah & Associates",
-            alternateName: "Test Fab India",
+            subOrganization: { "@type": "Organization", name: "Test Fab India", url: "https://www.sanjayshahassociates.com/test-fab-india" },
             url: "https://www.sanjayshahassociates.com",
             logo: "https://www.sanjayshahassociates.com/brand/ssa-logo.png",
             foundingDate: "1982",
@@ -38,12 +31,37 @@ export default function Home() {
       />
       <Story />
 
-      {/* ── Product finder ────────────────────────────────────────── */}
-      <section id="products" aria-labelledby="finder-h" className="mx-auto mt-16 max-w-[1440px] scroll-mt-20 px-4 sm:px-6 lg:px-10">
-        <div className="grid gap-6 border-t-2 border-ink pt-8 md:grid-cols-12">
-          <h2 id="finder-h" className="font-display text-4xl font-semibold md:col-span-5">
-            Find a test material
+      {/* ── Our associates: the two firms ─────────────────────────── */}
+      <section id="associates" aria-labelledby="assoc-h" className="mx-auto mt-16 max-w-[1440px] scroll-mt-20 px-4 sm:px-6 lg:px-10">
+        <div className="grid gap-6 md:grid-cols-12 md:items-end">
+          <h2 id="assoc-h" className="font-display text-4xl font-semibold leading-tight md:col-span-6 sm:text-5xl">
+            Two firms, one family business in Vapi
           </h2>
+          <p className="text-lg text-muted md:col-span-5 md:col-start-8">
+            Sanjay Shah &amp; Associates supplies the cloth and yarn that dyes are tested on. Test Fab India supplies the stains and soils that detergents are tested
+            against.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <FirmTag firm="ssa" />
+          <FirmTag firm="tfi" />
+        </div>
+      </section>
+
+      {/* ── Vision, mission, aim ──────────────────────────────────── */}
+      <section aria-label="Vision, mission and what we aim for" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <Statements />
+      </section>
+
+      {/* ── Our products, classified by use ───────────────────────── */}
+      <section id="products" aria-labelledby="finder-h" className="mx-auto mt-24 max-w-[1440px] scroll-mt-20 px-4 sm:px-6 lg:px-10">
+        <div className="grid gap-6 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-5">
+            <h2 id="finder-h" className="font-display text-4xl font-semibold">
+              Our products
+            </h2>
+            <p className="mt-3 text-muted">Five ranges, sorted by what you test with them. Each number is the count you will find in the catalogue.</p>
+          </div>
           <form action="/products" className="flex gap-2 md:col-span-7" role="search">
             <label htmlFor="home-q" className="sr-only">
               Search by code, fibre or stain
@@ -51,31 +69,28 @@ export default function Home() {
             <input
               id="home-q"
               name="q"
-              placeholder="Code, fibre or stain — e.g. 104, wool, curry"
-              className="min-h-12 flex-1 border border-line-strong bg-panel px-4 text-base placeholder:text-muted"
+              placeholder="Code, fibre or stain, e.g. 104, wool, curry"
+              className="min-h-12 min-w-0 flex-1 border border-line-strong bg-panel px-4 text-base placeholder:text-muted"
             />
             <button className="min-h-12 bg-ink px-6 font-semibold text-bg">Search</button>
           </form>
         </div>
-        <ul className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {(Object.keys(FAMILY_LABEL) as Family[]).map((f) => (
-            <li key={f} className="bg-panel">
-              <Link href={FAMILY_PATH[f]} className="group block h-full">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  {FAMILY_COPY[f].photo ? (
-                    <Image src={FAMILY_COPY[f].photo} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                  ) : (
-                    <div className="absolute inset-0">
-                      <SceneStill n={7} className="transition-transform duration-500 group-hover:scale-[1.03]" />
-                    </div>
-                  )}
-                </div>
-                <div className="p-5">
-                  <p className="tnum text-xs text-muted">{f === "plates" ? "New range" : `${counts[f] ?? 0} items`}</p>
-                  <h3 className="mt-1 font-display text-xl font-semibold group-hover:underline">{FAMILY_LABEL[f]}</h3>
-                  <p className="mt-2 text-sm text-muted">{FAMILY_COPY[f].note}</p>
-                </div>
-              </Link>
+        <div className="mt-8">
+          <RangeList />
+        </div>
+        <ul className="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2">
+          {[
+            { href: "/downloads/SSA-product-guide.pdf", firm: "ssa" as const, title: "Product guide", note: "Fabrics, yarns and standard materials with codes" },
+            { href: "/downloads/TFI-stain-list.pdf", firm: "tfi" as const, title: "Stain list", note: "Every Test Fab India stain with type and base fabric" },
+          ].map((d) => (
+            <li key={d.href} className="bg-panel">
+              <a href={d.href} download data-track="download" data-track-label={d.title} className="flex items-center gap-4 p-5 hover:bg-surface">
+                <FirmMark firm={d.firm} className="h-8 w-2" />
+                <span className="flex-1">
+                  <span className="block font-semibold">Download the {d.title.toLowerCase()} (PDF)</span>
+                  <span className="text-sm text-muted">{d.note}</span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
@@ -148,7 +163,7 @@ export default function Home() {
                 ["1976", "Hasmukh M. Shah starts Kiran Threads, bleaching and mercerizing yarn."],
                 ["1982", "We begin supplying fabrics for dye testing."],
                 ["2020", "Karan Shah founds Test Fab India for stain fabrics."],
-                ["Today", "Sanjay H. Shah, Managing Director. Karan Shah, CEO."],
+                ["Today", "Sanjay Shah, Managing Director. Karan Shah, CEO. Akshat Katiyar, Head of Research and Development."],
               ].map(([y, d]) => (
                 <li key={y} className="grid grid-cols-[5rem_1fr] gap-4 border-b border-line py-3">
                   <span className="tnum font-semibold">{y}</span>

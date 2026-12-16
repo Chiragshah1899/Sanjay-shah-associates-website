@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { NAV } from "@/lib/site";
+import { FIRMS, NAV, type FirmId } from "@/lib/site";
 import { useEnquiry } from "@/lib/stores";
+import { FirmMark } from "./FirmMark";
 import { LightSwitch } from "./LightSwitch";
 
 export function Header() {
@@ -34,8 +35,10 @@ export function Header() {
                   <Link
                     href={n.href}
                     aria-current={active ? "page" : undefined}
-                    className={`py-2 underline-offset-[6px] hover:underline ${active ? "underline decoration-2" : ""}`}
+                    title={n.firm ? FIRMS[n.firm].name : undefined}
+                    className={`inline-flex items-center gap-1.5 py-2 underline-offset-[6px] hover:underline ${active ? "underline decoration-2" : ""}`}
                   >
+                    {n.firm && <FirmMark firm={n.firm} />}
                     {n.label}
                   </Link>
                 </li>
@@ -72,8 +75,16 @@ export function Header() {
       {open && (
         <div id="mobile-menu" className="border-t border-line bg-bg lg:hidden" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
           <nav aria-label="Mobile" className="mx-auto max-w-[1440px] px-4 py-4 sm:px-6">
-            <ul className="grid gap-1">
-              {NAV.map((n) => (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {(Object.keys(FIRMS) as FirmId[]).map((f) => (
+                <Link key={f} href={FIRMS[f].href} className="block border-t-4 bg-panel p-4" style={{ borderColor: `var(--${f === "ssa" ? "ssa" : "tfi-mark"})` }}>
+                  <span className="block font-display text-lg font-semibold">{FIRMS[f].name}</span>
+                  <span className="mt-1 block text-sm text-muted">{FIRMS[f].line}</span>
+                </Link>
+              ))}
+            </div>
+            <ul className="mt-3 grid gap-1">
+              {NAV.filter((n) => !n.firm).map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className="block border-b border-line py-3 font-display text-lg">
                     {n.label}
@@ -90,3 +101,4 @@ export function Header() {
     </header>
   );
 }
+

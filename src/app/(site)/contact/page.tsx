@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { SITE, whatsappHref } from "@/lib/site";
 import { PageStory } from "@/components/pagestory/PageStory";
+import { People } from "@/components/firms/People";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -21,10 +22,19 @@ export default function Page({ searchParams }: PageProps<"/contact">) {
       <div className="grid gap-6 md:grid-cols-12">
         <div className="md:col-span-7">
           <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">Contact</h1>
+          <p className="mt-4 max-w-xl text-lg text-muted">
+            Sanjay Shah &amp; Associates and Test Fab India share one office in GIDC Vapi. Write, call or send a WhatsApp message, and the right person will reply.
+          </p>
         </div>
         <PageStory story="vapi" className="h-56 md:h-[260px] md:col-span-5" />
       </div>
-      <div className="mt-10 grid gap-12 lg:grid-cols-12">
+      <section aria-labelledby="people-h" className="mt-10">
+        <h2 id="people-h" className="font-display text-2xl font-semibold">People</h2>
+        <div className="mt-4">
+          <People contact />
+        </div>
+      </section>
+      <div className="mt-14 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <dl className="border-t-2 border-ink">
             <div className="border-b border-line py-4">

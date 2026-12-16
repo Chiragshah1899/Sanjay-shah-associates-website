@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { People } from "@/components/firms/People";
 import { PageStory } from "@/components/pagestory/PageStory";
 import { Film } from "@/components/film/Film";
 
@@ -15,7 +16,7 @@ const TIMELINE = [
   { y: "1976", t: "Kiran Threads", d: "Hasmukh M. Shah starts Kiran Threads in Vapi, bleaching and mercerizing yarn." },
   { y: "1982", t: "Fabrics for dye testing", d: "The company begins supplying fabrics to laboratories for dye testing. This is the start of Sanjay Shah & Associates' work in test materials." },
   { y: "2020", t: "Test Fab India", d: "Karan Shah founds Test Fab India to make stained fabrics for detergent and enzyme testing, including stains from Indian and Asian kitchens." },
-  { y: "Today", t: "Third generation", d: "Sanjay H. Shah is Managing Director and Karan Shah is CEO. The company is looking for customers and dealers outside India, starting with Bangladesh, Vietnam, Sri Lanka and the Gulf." },
+  { y: "Today", t: "Third generation", d: "Sanjay Shah is Managing Director, Karan Shah is CEO and Akshat Katiyar heads research and development. The company is looking for customers and dealers outside India, starting with Bangladesh, Vietnam, Sri Lanka and the Gulf." },
 ];
 
 /** The 3D scene standing beside each date: yarn, cloth, stains, today's range. */
@@ -54,18 +55,9 @@ export default function Page() {
 
         <section aria-labelledby="people-h" className="mt-16 grid gap-8 md:grid-cols-12">
           <h2 id="people-h" className="font-display text-3xl font-semibold md:col-span-4">People</h2>
-          <dl className="grid gap-px border border-line bg-line sm:grid-cols-2 md:col-span-8">
-            {[
-              ["Sanjay H. Shah", "Managing Director", "sanjay@sanjayshahassociates.com"],
-              ["Karan Shah", "CEO, founder of Test Fab India", "karan@sanjayshahassociates.com"],
-            ].map(([n, r, e]) => (
-              <div key={n} className="bg-panel p-6">
-                <dt className="font-display text-xl font-semibold">{n}</dt>
-                <dd className="mt-1 text-muted">{r}</dd>
-                <dd className="mt-3"><a className="underline [overflow-wrap:anywhere]" href={`mailto:${e}`}>{e}</a></dd>
-              </div>
-            ))}
-          </dl>
+          <div className="md:col-span-8">
+            <People />
+          </div>
         </section>
 
         <section className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
