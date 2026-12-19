@@ -12,7 +12,7 @@ import { chapter } from "./chapter";
  */
 export function Beat({ id, scene, range, firm, title, children, href, linkLabel }: { id: string; scene: StoryId; range?: [number, number]; firm?: FirmId; title: string; children: ReactNode; href?: string; linkLabel?: string }) {
   return (
-    <section {...chapter(scene, range)} aria-labelledby={id} className="story-beat mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+    <section {...chapter(scene, range)} data-tone={firm} aria-labelledby={id} className="story-beat mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
       <div className="max-w-md">
         {firm && (
           <p className={`flex items-center gap-2 text-sm font-semibold ${firm === "ssa" ? "text-ssa" : "text-tfi"}`}>

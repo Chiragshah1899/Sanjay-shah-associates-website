@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CheckUs } from "@/components/CheckUs";
 import { Confirm } from "@/components/Confirm";
 import { FirmMark } from "@/components/FirmMark";
 import { FirmPanel, RangeList, STATEMENTS } from "@/components/firms/Firms";
@@ -192,6 +193,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Proof: what a buyer can check ─────────────────────────── */}
+      <CheckUs />
 
       {/* ── Dealer invitation ─────────────────────────────────────── */}
       <section {...chapter("routes")} aria-labelledby="dealer-h" className="mx-auto mt-24 max-w-[1440px] px-4 sm:px-6 lg:px-10">

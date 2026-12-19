@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Confirm } from "@/components/Confirm";
 import { People } from "@/components/firms/People";
-import certificates from "../../../../content/certificates.json";
+import { Certificates } from "@/components/Certificates";
+import { CERTIFICATES } from "@/lib/certificates";
 import { PageStory } from "@/components/pagestory/PageStory";
 import { Film } from "@/components/film/Film";
 
@@ -12,8 +13,6 @@ export const metadata: Metadata = {
   description: "How Sanjay Shah & Associates and Test Fab India make, check and trace each batch of test material: the team, the in-house laboratory in Vapi, and the testing services we offer.",
   alternates: { canonical: "/quality" },
 };
-
-type Cert = { name: string; issuer: string; number: string; validUntil: string; file?: string };
 
 const STEPS = [
   { n: "01", t: "Make", d: "Yarn and fabric are prepared to the material's state: ready for dyeing, greige or dyed. Stains are applied to the specified base fabric.", c: "Process steps and their controls per range." },
@@ -32,7 +31,6 @@ const SERVICES = [
 const STEP_SCENES: [number, number][] = [[0, 0.25], [0.25, 0.5], [0.5, 0.75], [0.75, 1]];
 
 export default function Page() {
-  const certs = certificates as Cert[];
   return (
     <>
       <div className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6 lg:px-10">
@@ -140,20 +138,16 @@ export default function Page() {
           </ul>
         </section>
 
-        {/* Certificates: hidden until there are real ones in content/certificates.json */}
-        {certs.length > 0 && (
-          <section aria-labelledby="cert-h" className="mt-16">
-            <h2 id="cert-h" className="font-display text-3xl font-semibold">Certificates</h2>
-            <ul className="mt-6 border-t-2 border-ink">
-              {certs.map((c) => (
-                <li key={c.number} className="grid gap-2 border-b border-line py-3 sm:grid-cols-4">
-                  <span className="font-semibold">{c.name}</span>
-                  <span>{c.issuer}</span>
-                  <span className="code">{c.number}</span>
-                  <span>Valid until {c.validUntil}{c.file && <> · <a className="underline" href={c.file}>PDF</a></>}</span>
-                </li>
-              ))}
-            </ul>
+        {/* Certificates: hidden until a real one is confirmed in content/certificates.json */}
+        {CERTIFICATES.length > 0 && (
+          <section id="certificates" aria-labelledby="cert-h" className="mt-16 scroll-mt-24 grid gap-8 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <h2 id="cert-h" className="font-display text-3xl font-semibold">Certificates</h2>
+              <p className="mt-3 text-muted">Each one links to the certification body&apos;s record, so you can check it yourself.</p>
+            </div>
+            <div className="md:col-span-8">
+              <Certificates />
+            </div>
           </section>
         )}
       </div>

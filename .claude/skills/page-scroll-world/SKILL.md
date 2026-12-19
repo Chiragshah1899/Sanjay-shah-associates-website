@@ -41,6 +41,10 @@ Add to `SCENES` and `StoryId`. Design inside a 2.4-unit box; drive everything fr
 - **3D off is first class.** Reduced motion, no WebGL, Data Saver, no JavaScript and the footer's "Show still images" all set `html[data-three-d="off"]` before paint: the world is not rendered, `page-story-slot` spaces collapse, `page-story-fallback` stills show, and `.story-beat` returns to normal spacing. Check a page in that mode too.
 - **Never block navigation.** Do not remount the canvas per route; PageWorld swaps stations in an idle transition. Read layout only in the ResizeObserver path, never in the scroll handler.
 
+## The instrument layer
+
+The HUD over the world (brackets, scan line, illuminant readout, spectrum bar) is driven from PageWorld's scroll handler. A beat that belongs to a firm passes `firm` to `<Beat>`, which sets `data-tone` so the frame takes that firm's colour. Never add made-up readings to the HUD (delta E, reflectance curves, pass/fail): only real properties such as the illuminant, the scene index and the scene name. Proof (address, people, certificates) goes in plain HTML sections with a solid background, never only inside the canvas.
+
 ## Check your work
 
 Build, start (`npx next start -p 3100`), then scroll each changed page at 1440×900 and 390×844 and look at screenshots (Playwright with `--use-angle=swiftshader`): the scene sits beside, not on, the text; each chapter shows its own scene; the haze rises over lists; stains are round. Also run the repository's form tests: a click right after a page change must still navigate.

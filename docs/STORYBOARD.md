@@ -67,6 +67,21 @@ Each page opens on its own scene, framed in the open space beside its heading (`
 
 A boot script in the root layout sets `html[data-three-d]` before first paint, so a space that will stay empty takes no room when 3D is off. Stain tiles and product pages show their still image instead. The world draws only while something moves (`frameloop="demand"`), keeps one canvas across page changes and swaps in the new page's scenes when the browser is idle.
 
+## The instrument
+
+The world is seen as through a colour-measuring instrument (PageWorld, `.hud-*` in globals.css). Every element carries real information, nothing is decoration:
+
+- Corner brackets frame the scene of the chapter now in view: indigo for a Sanjay Shah & Associates beat, turmeric for a Test Fab India beat (`data-tone` on the chapter), the page accent otherwise. They show only while a chapter is on screen.
+- One scan line passes through the frame when a new scene comes up (skipped with reduced motion).
+- The readout names the light source from the header switch (D65 daylight 6504 K, illuminant A 2856 K, UV 365 nm), shows the visible spectrum 400 to 700 nm with a marker for how far through the page's scenes you are, and names the scene ("Illustration, scene 7 of 13: Stained swatches").
+- On the world's first frame the brackets close in on the sample, the one load-time motion.
+
+No invented measurements (no ΔE, curves or pass/fail): every number shown is a real property.
+
+## Proof outside the 3D
+
+Facts a buyer can check sit in plain HTML, never only in the canvas: the home page's "Check us before you order" band (`src/components/CheckUs.tsx`), the Quality page and the footer. ISO certificates (`content/certificates.json`, `src/components/Certificates.tsx`) and GSTIN/Udyam numbers (`SITE.legal`) render only once the owner has sent them; see docs/CERTIFICATES.md.
+
 ## Films: runs of chapters
 
 Long pages also have a film (`src/components/film/Film.tsx`): a run of captions, each a chapter of the page's movie, one screen tall while 3D is on. With 3D off it is a plain list with a still beside each caption.

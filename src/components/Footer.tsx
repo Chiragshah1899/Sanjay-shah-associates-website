@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FIRMS, NAV, SITE, type FirmId } from "@/lib/site";
 import { FirmMark } from "./FirmMark";
 import { MotionToggle } from "./MotionToggle";
+import { CertificateLine } from "./Certificates";
 
 const FIRM_LINKS: Record<FirmId, { href: string; label: string }[]> = {
   ssa: [
@@ -49,6 +50,25 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          {(SITE.legal.gstin || SITE.legal.udyam) && (
+            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+              {SITE.legal.gstin && (
+                <>
+                  <dt className="text-muted">GSTIN</dt>
+                  <dd className="tnum">{SITE.legal.gstin}</dd>
+                </>
+              )}
+              {SITE.legal.udyam && (
+                <>
+                  <dt className="text-muted">Udyam</dt>
+                  <dd className="tnum">{SITE.legal.udyam}</dd>
+                </>
+              )}
+            </dl>
+          )}
+          <div className="mt-4 text-sm">
+            <CertificateLine />
+          </div>
         </div>
         {(Object.keys(FIRMS) as FirmId[]).map((f) => (
           <div key={f}>

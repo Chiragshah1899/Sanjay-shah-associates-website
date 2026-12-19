@@ -22,6 +22,10 @@ const general = [
   "Dealers: support offered to dealers (samples, price lists, training, territory), minimum order.",
   "Lead times, minimum order quantities and shipping terms for overseas buyers.",
   "Which email inbox should receive website enquiries (one or both addresses)?",
+  "ISO certificates: for each one you hold (ISO 9001 and/or ISO 14001; note 'ISO 9000' cannot be certified), send the certificate PDF. We need the standard and edition exactly as printed (e.g. ISO 9001:2015), the certification body, its accreditation (e.g. NABCB number), certificate number, scope wording, sites covered, issue and expiry dates, and the body's own mark artwork and rules. Nothing is shown until then (content/certificates.json, confirmed: true).",
+  "GSTIN and Udyam (MSME) registration numbers for each firm, so buyers can look them up. Shown in the footer and the 'Check us' section once sent.",
+  "Do you issue a certificate of conformity or test report with each batch? If so, we can add a batch lookup like the leading European suppliers have.",
+  "Photos of the works, the laboratory and the three people, to replace the initials and to sit beside the 'Check us' facts.",
   "Social media links (old site links to generic facebook.com / linkedin.com pages).",
 ];
 

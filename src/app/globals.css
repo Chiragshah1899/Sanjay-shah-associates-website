@@ -278,3 +278,111 @@ html[data-three-d="on"] .story-beat {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ── The instrument (src/components/world/PageWorld.tsx) ──────────
+   The 3D world is seen as through a colour-measuring instrument: corner
+   brackets frame the sample now under the lamp, one scan line passes when a
+   new sample comes up, and a readout names the light source and the scene.
+   Everything here is real: the illuminant follows the header switch, the
+   spectrum bar is the visible range and marks how far through the page's
+   scenes you are. Decorative, so it sits behind the text. */
+.hud-reticle {
+  --tone: color-mix(in srgb, var(--accent) 75%, transparent);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hud-reticle[data-tone="ssa"] {
+  --tone: var(--ssa);
+}
+.hud-reticle[data-tone="tfi"] {
+  --tone: var(--tfi-mark);
+}
+.hud-reticle.is-ready.is-on {
+  opacity: 1;
+}
+.hud-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid var(--tone);
+  transition: border-color 0.6s ease;
+}
+.hud-corner.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.hud-corner.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.hud-corner.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.hud-corner.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+/* The lamp strikes: on the world's first frame the brackets close in on the sample. */
+.hud-reticle.is-ready .hud-corner {
+  animation: hud-close 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes hud-close {
+  from { transform: scale(1.6); opacity: 0; }
+}
+.hud-corner.tl { transform-origin: 100% 100%; }
+.hud-corner.tr { transform-origin: 0 100%; }
+.hud-corner.bl { transform-origin: 100% 0; }
+.hud-corner.br { transform-origin: 0 0; }
+.hud-scan-clip {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
+}
+.hud-scan {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--tone) 14%, transparent) 10px, var(--tone) 11px, transparent 12px);
+}
+.hud-readout {
+  position: absolute;
+  top: 4.6rem;
+  left: 1rem;
+  right: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.hud-readout > p:last-child {
+  grid-column: 1 / -1;
+}
+.hud-spectrum {
+  position: relative;
+  height: 3px;
+  container-type: inline-size;
+  /* The visible spectrum, 400 to 700 nm, as an approximate sRGB rendering. */
+  background: linear-gradient(90deg, #6a00b8 0%, #2b2bff 15%, #00a6ff 30%, #00d18a 40%, #6fdc00 52%, #f2e200 62%, #ff9a00 73%, #ff3a00 85%, #a30000 100%);
+}
+.hud-marker {
+  position: absolute;
+  top: -4px;
+  left: -1px;
+  width: 2px;
+  height: 11px;
+  background: var(--ink);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (min-width: 768px) {
+  .hud-readout {
+    top: 5rem;
+    left: 52%;
+    right: 1.5rem;
+    grid-template-columns: auto minmax(6rem, 1fr) auto;
+  }
+  .hud-readout > p:last-child {
+    grid-column: auto;
+  }
+}
+@media (min-width: 1024px) {
+  .hud-readout {
+    right: 2.5rem;
+  }
+}

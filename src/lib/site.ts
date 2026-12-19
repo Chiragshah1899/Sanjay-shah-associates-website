@@ -13,6 +13,8 @@ export const SITE = {
   phone: { display: "+91 70169 27135", tel: "+917016927135" },
   whatsapp: { display: "+91 97143 35596", number: "919714335596" },
   emails: ["karan@sanjayshahassociates.com", "sanjay@sanjayshahassociates.com"],
+  /** Registration numbers a buyer can look up (GST portal, Udyam portal). Shown once the owner sends them. */
+  legal: { gstin: null as string | null, udyam: null as string | null },
 };
 
 export function whatsappHref(product?: string | null) {
