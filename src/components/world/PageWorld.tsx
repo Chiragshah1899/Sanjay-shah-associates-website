@@ -122,10 +122,11 @@ export function PageWorld() {
         y = slot.top - scrollY;
       } else {
         const fit = src.frame[k]?.fit ?? 0.85;
-        const s = wide ? Math.min(fit * VH * 0.95, W * 0.44) : Math.min(W * 0.78, VH * 0.42);
+        const s = wide ? Math.min(fit * VH * 0.95, W * 0.44) : Math.min(W * 0.62, VH * 0.3);
         w = h = s;
         x = (wide ? (src.frame[k]?.x ?? 0.7) * W : W / 2) - s / 2;
-        y = (wide ? VH / 2 : VH * 0.3) - s / 2;
+        // Phones: just below the readout, above the caption.
+        y = wide ? VH / 2 - s / 2 : Math.max(118, VH * 0.3 - s / 2);
       }
       const ws = `${Math.round(w)}px`;
       if (r.style.width !== ws) r.style.width = ws;
